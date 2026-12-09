@@ -599,7 +599,7 @@ address span {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: clamp(0.75rem, 1.6vw, 1.25rem);
 }
 
@@ -612,7 +612,7 @@ address span {
 
 .trip-list img {
   width: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
   margin-bottom: 0.75rem;
 }
@@ -634,6 +634,141 @@ address span {
 .trip-list a:hover strong {
   text-decoration: underline;
   text-underline-offset: 0.2em;
+}
+
+/* The hills follow the temples as one run of day trips. */
+.hills {
+  padding-top: 0;
+}
+
+/* ── Auto-scrolling rows ─────────────────────────────────── */
+
+.marquee {
+  position: relative;
+  min-width: 0;
+}
+
+.marquee-scroller {
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+  cursor: grab;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5%, #000 97.5%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 2.5%, #000 97.5%, transparent);
+}
+
+.marquee-scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.marquee-scroller.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* Each copy ends with one gap, so two copies are exactly two loops wide. */
+.marquee-set {
+  --gap: 0.85rem;
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--gap) 0 0;
+  display: flex;
+  gap: var(--gap);
+  flex: none;
+}
+
+.marquee-set li {
+  flex: none;
+}
+
+.marquee-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  width: min(100% - 2 * var(--gutter), var(--wrap));
+  margin: 1rem auto 0;
+}
+
+.marquee-nav button {
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  color: inherit;
+  font: 400 1.15rem/1 var(--body);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.marquee-nav button:hover {
+  background: var(--maroon);
+  border-color: var(--maroon);
+  color: var(--paper);
+}
+
+/* Photo rows: every photo the same height, its own width. */
+.photo-marquee {
+  --photo-h: clamp(13rem, 30vw, 21rem);
+  max-width: 1600px;
+  margin-inline: auto;
+}
+
+.photo-marquee img {
+  height: var(--photo-h);
+  width: auto;
+  max-width: none;
+  background: var(--sand);
+  -webkit-user-drag: none;
+}
+
+.photo-marquee button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.review-marquee .marquee-nav {
+  width: auto;
+}
+
+/* ── Home photo strip ────────────────────────────────────── */
+
+.strip {
+  background: var(--walnut);
+  color: var(--paper);
+  padding-block: clamp(3rem, 6vw, 4.5rem);
+}
+
+.strip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-bottom: 1.75rem;
+}
+
+.strip-head h2 {
+  color: var(--paper);
+}
+
+.strip-head a {
+  color: var(--brass);
+}
+
+.strip .photo-marquee img {
+  background: var(--walnut-soft);
+}
+
+.strip .marquee-nav button:hover {
+  background: var(--brass);
+  border-color: var(--brass);
+  color: var(--walnut);
 }
 
 /* ── Comforts ────────────────────────────────────────────── */
@@ -743,22 +878,14 @@ address span {
   font-size: 0.95rem;
 }
 
-.review-row {
-  list-style: none;
-  margin: 0;
-  padding: 0 0 1rem;
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: min(22rem, 82vw);
-  gap: 1rem;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scrollbar-width: thin;
-  scrollbar-color: var(--brass-deep) transparent;
+.review-marquee .marquee-set {
+  --gap: 1rem;
 }
 
 .review-card {
-  scroll-snap-align: start;
+  width: min(22rem, 80vw);
+  height: 100%;
+  margin: 0;
   display: grid;
   grid-template-rows: auto 1fr auto;
   gap: 1rem;
@@ -828,16 +955,31 @@ address span {
   border-left: 3px solid var(--brass-deep);
 }
 
-.location-grid iframe,
-.contact-map {
-  width: 100%;
-  height: 24rem;
+.location-visual {
+  display: flex;
+  gap: 0.85rem;
+}
+
+/* The building as you will see it from the road, beside the map. */
+.location-visual img {
+  flex: none;
+  width: auto;
+  height: clamp(16rem, 34vw, 24rem);
+}
+
+.location-visual iframe {
+  flex: 1;
+  min-width: 0;
+  height: clamp(16rem, 34vw, 24rem);
   border: 0;
   background: var(--sand);
 }
 
 .contact-map {
+  width: 100%;
   height: 26rem;
+  border: 0;
+  background: var(--sand);
 }
 
 /* ── Inner pages ─────────────────────────────────────────── */
@@ -948,53 +1090,17 @@ address span {
 
 /* ── Gallery ─────────────────────────────────────────────── */
 
-.filter-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 2rem;
+/* One heading and one moving row per group. */
+.gallery {
+  padding-block: clamp(2rem, 5vw, 3.5rem) var(--section);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 4rem);
 }
 
-.filter-row button {
-  background: transparent;
-  border: 1.5px solid var(--line);
-  border-radius: 3px;
-  padding: 0.5rem 1rem;
-  font: 500 0.98rem var(--body);
-  color: var(--ink);
-  cursor: pointer;
-}
-
-.filter-row button.is-active {
-  background: var(--walnut);
-  border-color: var(--walnut);
-  color: var(--paper);
-}
-
-.gallery-grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  columns: 4 240px;
-  column-gap: 0.85rem;
-}
-
-.gallery-grid li {
-  break-inside: avoid;
-  margin-bottom: 0.85rem;
-}
-
-.gallery-grid button {
-  display: block;
-  width: 100%;
-  padding: 0;
-  border: 0;
-  background: var(--sand);
-  cursor: zoom-in;
-}
-
-.gallery-grid img {
-  width: 100%;
+.gallery-band h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  margin-bottom: 1.25rem;
 }
 
 .lightbox {
@@ -1381,14 +1487,6 @@ address span {
     height: 2.7rem;
   }
 
-  .gallery-grid {
-    columns: 2;
-    column-gap: 0.6rem;
-  }
-
-  .gallery-grid li {
-    margin-bottom: 0.6rem;
-  }
 
   .fact-list li,
   .list-pair,

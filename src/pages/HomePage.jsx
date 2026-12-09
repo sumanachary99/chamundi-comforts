@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import {
   HASANAMBA,
+  HOME_STRIP,
   HOTEL,
   HOTEL_SERVICES,
   IN_ROOM,
@@ -11,9 +12,27 @@ import {
 } from '../config/site';
 import { GOOGLE_RATING } from '../config/googleReviews';
 import HeroFilm from '../components/HeroFilm';
+import Marquee from '../components/Marquee';
 import Photo from '../components/Photo';
 import Reviews from '../components/Reviews';
 import { PhoneIcon, PinIcon, Stars, WhatsAppIcon } from '../components/Icons';
+
+function TripList({ kind }) {
+  return (
+    <ol className="trip-list">
+      {PLACES.filter((place) => place.kind === kind).map((place) => (
+        <li key={place.id}>
+          <Link to={`/explore#${place.id}`}>
+            <Photo name={place.photo} alt={place.alt} cropFrom={place.cropFrom} sizes="(max-width: 720px) 60vw, 280px" />
+            <span className="trip-km">{place.distance}</span>
+            <strong>{place.name}</strong>
+            <span>{place.what}</span>
+          </Link>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 export default function HomePage() {
   return (
@@ -155,19 +174,35 @@ export default function HomePage() {
               your room before dinner.
             </p>
           </div>
-          <ol className="trip-list">
-            {PLACES.map((place) => (
-              <li key={place.id}>
-                <Link to={`/explore#${place.id}`}>
-                  <Photo name={place.photo} alt={place.alt} cropFrom={place.cropFrom} sizes="(max-width: 720px) 60vw, 240px" />
-                  <span className="trip-km">{place.distance}</span>
-                  <strong>{place.name}</strong>
-                  <span>{place.what}</span>
-                </Link>
-              </li>
-            ))}
-          </ol>
+          <TripList kind="heritage" />
         </div>
+      </section>
+
+      <section className="section hills" aria-labelledby="hills-title">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="hills-title">And an hour west, the Ghats turn green</h2>
+            <p>
+              Past Sakleshpur the road climbs into coffee estates, grass hills and rainforest. Keep a day for it,
+              and carry a jacket: it is cooler up there than in Hassan.
+            </p>
+          </div>
+          <TripList kind="hills" />
+        </div>
+      </section>
+
+      <section className="strip" aria-labelledby="strip-title">
+        <div className="wrap strip-head">
+          <h2 id="strip-title">A look inside</h2>
+          <Link to="/gallery">See the full gallery</Link>
+        </div>
+        <Marquee
+          className="photo-marquee"
+          label="Photos of the hotel"
+          items={HOME_STRIP}
+          itemKey={(item) => item.photo}
+          renderItem={(item) => <Photo name={item.photo} alt={item.alt} sizes="420px" />}
+        />
       </section>
 
       <section className="section comforts" aria-labelledby="comforts-title">
@@ -229,12 +264,15 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <iframe
-            title="Map showing Chamundi Comforts in Hassan"
-            src={HOTEL.mapsEmbed}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-          />
+          <div className="location-visual">
+            <Photo name="photos/facade-night" alt="The Chamundi Comforts building lit up at night" sizes="240px" />
+            <iframe
+              title="Map showing Chamundi Comforts in Hassan"
+              src={HOTEL.mapsEmbed}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
         </div>
       </section>
     </>

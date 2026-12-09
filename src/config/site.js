@@ -143,6 +143,7 @@ export const HASANAMBA = {
 export const PLACES = [
   {
     id: 'belur',
+    kind: 'heritage',
     name: 'Belur',
     what: 'Chennakeshava Temple',
     distance: '38 km',
@@ -153,6 +154,7 @@ export const PLACES = [
   },
   {
     id: 'halebidu',
+    kind: 'heritage',
     name: 'Halebidu',
     what: 'Hoysaleswara Temple',
     distance: '31 km',
@@ -163,6 +165,7 @@ export const PLACES = [
   },
   {
     id: 'shravanabelagola',
+    kind: 'heritage',
     name: 'Shravanabelagola',
     what: 'Gommateshwara statue',
     distance: '52 km',
@@ -174,6 +177,7 @@ export const PLACES = [
   },
   {
     id: 'shettihalli',
+    kind: 'heritage',
     name: 'Shettihalli',
     what: 'Rosary Church',
     distance: '22 km',
@@ -183,14 +187,48 @@ export const PLACES = [
     alt: 'The ruined Shettihalli Rosary Church beside the Hemavathi reservoir in the evening',
   },
   {
-    id: 'manjarabad',
+    id: 'sakleshpur',
+    kind: 'hills',
     name: 'Sakleshpur',
-    what: 'Manjarabad Fort',
+    what: 'Coffee hills of the Western Ghats',
+    distance: '40 km',
+    drive: 'about 50 minutes',
+    body: 'Where the plains end and the Ghats begin. Coffee, pepper and cardamom estates, open grass hills, and mist most mornings from June to January.',
+    photo: 'places/sakleshpur',
+    alt: 'Grass hills and forest seen from Agani peak near Sakleshpur',
+  },
+  {
+    id: 'manjarabad',
+    kind: 'hills',
+    name: 'Manjarabad',
+    what: 'Star fort above Sakleshpur',
     distance: '45 km',
     drive: 'about 1 hour',
-    body: 'An eight-pointed star fort built by Tipu Sultan above the coffee estates of the Western Ghats. Best on a clear morning.',
+    body: 'An eight-pointed star fort built by Tipu Sultan above the coffee estates. Best on a clear morning, before the mist the fort is named after rolls in.',
     photo: 'places/manjarabad',
     alt: 'The star-shaped Manjarabad Fort near Sakleshpur seen from above',
+  },
+  {
+    id: 'bisle',
+    kind: 'hills',
+    name: 'Bisle Ghat',
+    what: 'Rainforest viewpoint',
+    distance: 'about 95 km',
+    drive: 'about 2½ hours',
+    body: 'A forest road through some of the thickest rainforest in the Ghats, ending at a viewpoint that looks across the hills of three districts. Go between October and February; in the monsoon the leeches get there first.',
+    photo: 'places/bisle',
+    alt: 'Cloud over the forested peaks of Bisle Ghat',
+  },
+  {
+    id: 'kaginahare',
+    kind: 'hills',
+    name: 'Kaginahare',
+    what: 'Forest village and hill fort',
+    distance: 'about 75 km',
+    drive: 'about 2 hours',
+    body: 'A quiet village deep in the Kagenari forest beyond Sakleshpur. A short climb leads to the ruins of a hill fort and a view of unbroken green. The road is narrow, so keep a full day for it.',
+    photo: 'places/kaginahare',
+    alt: 'The Kempuhole river running through the Kagenari forest, seen from the air',
   },
 ];
 
@@ -213,21 +251,35 @@ export const GALLERY = [
   { photo: 'photos/lobby-night', group: 'Lobby & reception', alt: 'Lobby at night looking out to the street' },
   { photo: 'photos/lounge-above', group: 'Lobby & reception', alt: 'Lounge chairs and spiral coffee table seen from above' },
   { photo: 'photos/corridor', group: 'Lobby & reception', alt: 'Guest floor corridor with warm strip lighting' },
-  { photo: 'photos/chamundi-idol', group: 'Details', alt: 'Carved wooden idol of goddess Chamundeshwari with a flower urli' },
-  { photo: 'photos/flower-urli', group: 'Details', alt: 'Brass urli filled with marigolds and roses' },
-  { photo: 'photos/idol-full', group: 'Details', alt: 'Chamundeshwari idol at the hotel entrance' },
-  { photo: 'photos/shrine', group: 'Details', alt: 'Decorated shrine with lamps and marigold garlands' },
-  { photo: 'photos/welcome-tray', group: 'Details', alt: 'Welcome tray with tea, coffee, biscuits, fruit and water' },
-  { photo: 'photos/work-desk', group: 'Details', alt: 'Leather chair at the in-room desk' },
-  { photo: 'photos/towels', group: 'Details', alt: 'Folded towels on a freshly made bed' },
-  { photo: 'photos/facade-night', group: 'The building', alt: 'Chamundi Comforts lit up at night' },
-  { photo: 'photos/facade-day', group: 'The building', alt: 'Chamundi Comforts building in daylight' },
-  { photo: 'photos/restaurant-front', group: 'The building', alt: 'The family restaurant on the ground floor at night' },
-  { photo: 'photos/restaurant-door', group: 'The building', alt: 'Entrance to the in-house restaurant' },
+  { photo: 'photos/chamundi-idol', group: 'Details & the building', alt: 'Carved wooden idol of goddess Chamundeshwari with a flower urli' },
+  { photo: 'photos/flower-urli', group: 'Details & the building', alt: 'Brass urli filled with marigolds and roses' },
+  { photo: 'photos/idol-full', group: 'Details & the building', alt: 'Chamundeshwari idol at the hotel entrance' },
+  { photo: 'photos/shrine', group: 'Details & the building', alt: 'Decorated shrine with lamps and marigold garlands' },
+  { photo: 'photos/welcome-tray', group: 'Details & the building', alt: 'Welcome tray with tea, coffee, biscuits, fruit and water' },
+  { photo: 'photos/work-desk', group: 'Details & the building', alt: 'Leather chair at the in-room desk' },
+  { photo: 'photos/towels', group: 'Details & the building', alt: 'Folded towels on a freshly made bed' },
+  { photo: 'photos/facade-night', group: 'Details & the building', alt: 'Chamundi Comforts lit up at night' },
+  { photo: 'photos/facade-day', group: 'Details & the building', alt: 'Chamundi Comforts building in daylight' },
+  { photo: 'photos/restaurant-front', group: 'Details & the building', alt: 'The family restaurant on the ground floor at night' },
+  { photo: 'photos/restaurant-door', group: 'Details & the building', alt: 'Entrance to the in-house restaurant' },
 ];
 
-// The filter buttons on the gallery page: 'All', then each group in the order it first appears.
-export const GALLERY_GROUPS = ['All', ...new Set(GALLERY.map((item) => item.group))];
+// One auto-scrolling row per group on the gallery page, in the order each group first appears.
+export const GALLERY_GROUPS = [...new Set(GALLERY.map((item) => item.group))];
+
+// The strip of photos on the home page.
+export const HOME_STRIP = [
+  'photos/reception',
+  'photos/suite',
+  'photos/lobby-lounge',
+  'photos/chamundi-idol',
+  'photos/king-room',
+  'photos/facade-night',
+  'photos/bathroom-tub',
+  'photos/flower-urli',
+  'photos/twin-room-wide',
+  'photos/corridor',
+].map((photo) => GALLERY.find((item) => item.photo === photo));
 
 // Photos of places we did not take ourselves. All from Wikimedia Commons
 // under the licence shown; the licence asks for this credit to be kept.
@@ -239,4 +291,7 @@ export const PHOTO_CREDITS = [
   { subject: 'Gommateshwara statue', author: 'Rohit14400', licence: 'CC BY-SA 4.0' },
   { subject: 'Shettihalli Rosary Church', author: 'Deepak TL', licence: 'CC BY-SA 4.0' },
   { subject: 'Manjarabad Fort', author: 'JakeerHussainVisuals', licence: 'CC BY-SA 4.0' },
+  { subject: 'Hills near Sakleshpur', author: 'Shanmugamp7', licence: 'CC BY-SA 4.0' },
+  { subject: 'Bisle Ghat', author: 'Keerthanambharadwaj', licence: 'CC BY-SA 4.0' },
+  { subject: 'Kagenari forest', author: 'Kalyanvarma', licence: 'CC BY-SA 4.0' },
 ];

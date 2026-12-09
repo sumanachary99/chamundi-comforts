@@ -142,5 +142,17 @@
  "photos/facade-day": {
   "w": 924,
   "h": 1600
+ },
+ "places/bisle": {
+  "w": 1600,
+  "h": 1200
+ },
+ "places/sakleshpur": {
+  "w": 1600,
+  "h": 900
+ },
+ "places/kaginahare": {
+  "w": 1600,
+  "h": 1200
  }
 }

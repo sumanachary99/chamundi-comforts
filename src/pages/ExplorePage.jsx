@@ -2,6 +2,35 @@ import { HASANAMBA, PLACES, whatsappLink } from '../config/site';
 import Photo from '../components/Photo';
 import { PinIcon, WhatsAppIcon } from '../components/Icons';
 
+function PlaceSection({ kind, title, intro }) {
+  return (
+    <section className={`section places-${kind}`} aria-labelledby={`${kind}-title`}>
+      <div className="wrap">
+        <div className="section-head">
+          <h2 id={`${kind}-title`}>{title}</h2>
+          <p>{intro}</p>
+        </div>
+        <div className="place-list">
+          {PLACES.filter((place) => place.kind === kind).map((place) => (
+            <article key={place.id} id={place.id} className="place">
+              <Photo name={place.photo} alt={place.alt} cropFrom={place.cropFrom} sizes="(max-width: 720px) 100vw, 420px" />
+              <div>
+                <p className="place-km">
+                  {place.distance}, {place.drive}
+                </p>
+                <h3>
+                  {place.name}: {place.what}
+                </h3>
+                <p>{place.body}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function ExplorePage() {
   return (
     <>
@@ -47,33 +76,16 @@ export default function ExplorePage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="nearby-title">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="nearby-title">Day trips from the hotel</h2>
-            <p>
-              Distances are by road from Hassan town. The front desk can arrange a car and driver for any of these;
-              tell us the evening before.
-            </p>
-          </div>
-          <div className="place-list">
-            {PLACES.map((place) => (
-              <article key={place.id} id={place.id} className="place">
-                <Photo name={place.photo} alt={place.alt} cropFrom={place.cropFrom} sizes="(max-width: 720px) 100vw, 420px" />
-                <div>
-                  <p className="place-km">
-                    {place.distance}, {place.drive}
-                  </p>
-                  <h3>
-                    {place.name}: {place.what}
-                  </h3>
-                  <p>{place.body}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <PlaceSection
+        kind="heritage"
+        title="Temples and old stone"
+        intro="Distances are by road from Hassan town. The front desk can arrange a car and driver for any of these; tell us the evening before."
+      />
+      <PlaceSection
+        kind="hills"
+        title="Hills, forest and coffee country"
+        intro="West of Hassan the Western Ghats begin. These are full-day outings on winding roads, so leave early and plan to be back before dark."
+      />
     </>
   );
 }

@@ -1,7 +1,8 @@
 import { GOOGLE_RATING, REVIEWS } from '../config/googleReviews';
 import { Stars } from './Icons';
+import Marquee from './Marquee';
 
-/** The Google rating beside a row of real reviews the reader scrolls by hand. */
+/** The Google rating beside a slowly moving row of real reviews. */
 export default function Reviews() {
   return (
     <section className="section reviews" aria-labelledby="reviews-title">
@@ -20,12 +21,17 @@ export default function Reviews() {
           </a>
         </div>
 
-        <ul className="review-row" tabIndex={0} aria-label="Guest reviews, scroll sideways for more">
-          {REVIEWS.map((r) => (
-            <li key={r.id} className="review-card">
+        <Marquee
+          className="review-marquee"
+          label="Guest reviews"
+          speed={26}
+          items={REVIEWS}
+          itemKey={(r) => r.id}
+          renderItem={(r) => (
+            <figure className="review-card">
               <Stars count={r.rating} />
               <blockquote>{r.text}</blockquote>
-              <p className="review-who">
+              <figcaption className="review-who">
                 <span className="monogram" aria-hidden="true">
                   {r.name[0]}
                 </span>
@@ -36,10 +42,10 @@ export default function Reviews() {
                     {r.when}
                   </small>
                 </span>
-              </p>
-            </li>
-          ))}
-        </ul>
+              </figcaption>
+            </figure>
+          )}
+        />
       </div>
     </section>
   );

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Chamundi Comforts</title>
+    <script>
+      // GitHub Pages serves static files only, so a direct request to a page
+      // such as /rooms has no matching file and lands here. This rewrites the
+      // path into a query string and sends the browser to index.html, where a
+      // matching script restores the real URL before the app starts.
+      // Technique: github.com/rafgraph/spa-github-pages
+      // Path segments to keep: 1 on a project site (/chamundi-comforts/),
+      // 0 on a custom domain.
+      var l = window.location;
+      var keep = l.hostname.indexOf('github.io') > -1 ? 1 : 0;
+      l.replace(
+        l.protocol + '//' + l.host +
+        l.pathname.split('/').slice(0, 1 + keep).join('/') + '/?/' +
+        l.pathname.slice(1).split('/').slice(keep).join('/').replace(/&/g, '~and~') +
+        (l.search ? '&' + l.search.slice(1).replace(/&/g, '~and~') : '') +
+        l.hash
+      );
+    </script>
+  </head>
+  <body></body>
+</html>

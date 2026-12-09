@@ -1,0 +1,146 @@
+{
+ "photos/bathroom-tub": {
+  "w": 1200,
+  "h": 1600
+ },
+ "photos/chamundi-idol": {
+  "w": 1200,
+  "h": 1600
+ },
+ "photos/corridor": {
+  "w": 1200,
+  "h": 1600
+ },
+ "photos/double-bed": {
+  "w": 1200,
+  "h": 1600
+ },
+ "photos/facade-night": {
+  "w": 900,
+  "h": 1600
+ },
+ "photos/family-room-wide": {
+  "w": 900,
+  "h": 1600
+ },
+ "photos/family-room": {
+  "w": 1200,
+  "h": 1600
+ },
+ "photos/flower-urli": {
+  "w": 1600,
+  "h": 900
+ },
+ "photos/idol-full": {
+  "w": 900,
+  "h": 1600
+ },
+ "photos/king-bed": {
+  "w": 1200,
+  "h": 1600
+ },
+ "photos/king-room-wardrobe": {
+  "w": 1200,
+  "h": 1600
+ },
+ "photos/king-room": {
+  "w": 1200,
+  "h": 1600
+ },
+ "photos/lobby-lounge": {
+  "w": 1200,
+  "h": 1600
+ },
+ "photos/lobby-night": {
+  "w": 900,
+  "h": 1600
+ },
+ "photos/lobby-wide": {
+  "w": 1200,
+  "h": 1600
+ },
+ "photos/lounge-above": {
+  "w": 900,
+  "h": 1600
+ },
+ "photos/reception-emblem": {
+  "w": 900,
+  "h": 1600
+ },
+ "photos/reception": {
+  "w": 1200,
+  "h": 1600
+ },
+ "photos/restaurant-door": {
+  "w": 1200,
+  "h": 1600
+ },
+ "photos/restaurant-front": {
+  "w": 900,
+  "h": 1600
+ },
+ "photos/room-tv": {
+  "w": 1200,
+  "h": 1600
+ },
+ "photos/shrine": {
+  "w": 900,
+  "h": 1600
+ },
+ "photos/suite": {
+  "w": 1600,
+  "h": 1200
+ },
+ "photos/towels": {
+  "w": 900,
+  "h": 1600
+ },
+ "photos/twin-room-wide": {
+  "w": 1600,
+  "h": 1200
+ },
+ "photos/twin-room": {
+  "w": 1200,
+  "h": 1600
+ },
+ "photos/welcome-tray": {
+  "w": 1200,
+  "h": 1600
+ },
+ "photos/work-desk": {
+  "w": 1200,
+  "h": 1600
+ },
+ "places/belur": {
+  "w": 1400,
+  "h": 942
+ },
+ "places/halebidu": {
+  "w": 1400,
+  "h": 788
+ },
+ "places/hasanamba-front": {
+  "w": 788,
+  "h": 1400
+ },
+ "places/hasanamba": {
+  "w": 972,
+  "h": 704
+ },
+ "places/manjarabad": {
+  "w": 1120,
+  "h": 1400
+ },
+ "places/shettihalli": {
+  "w": 1400,
+  "h": 788
+ },
+ "places/shravanabelagola": {
+  "w": 934,
+  "h": 1400
+ },
+ "photos/facade-day": {
+  "w": 924,
+  "h": 1600
+ }
+}

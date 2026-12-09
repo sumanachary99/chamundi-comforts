@@ -1,0 +1,242 @@
+import { Link } from 'react-router-dom';
+import {
+  HASANAMBA,
+  HOTEL,
+  HOTEL_SERVICES,
+  IN_ROOM,
+  PLACES,
+  ROOMS,
+  STAY_FACTS,
+  whatsappLink,
+} from '../config/site';
+import { GOOGLE_RATING } from '../config/googleReviews';
+import HeroFilm from '../components/HeroFilm';
+import Photo from '../components/Photo';
+import Reviews from '../components/Reviews';
+import { PhoneIcon, PinIcon, Stars, WhatsAppIcon } from '../components/Icons';
+
+export default function HomePage() {
+  return (
+    <>
+      <section className="hero">
+        <div className="wrap hero-grid">
+          <div className="hero-copy">
+            <p className="kannada" lang="kn">
+              {HOTEL.nameKannada}
+            </p>
+            <h1>
+              <span>Temples by day.</span> <span>Comfort by night.</span>
+            </h1>
+            <p className="hero-lede">
+              A new hotel opposite Hassan’s KSRTC bus stand, about 1 km from Hasanamba Temple and under an hour
+              from Belur and Halebidu.
+            </p>
+            <div className="hero-actions">
+              <a className="btn btn-brass" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+                <WhatsAppIcon />
+                Check availability
+              </a>
+              <a className="btn btn-ghost" href={HOTEL.phoneHref}>
+                <PhoneIcon />
+                Call {HOTEL.phoneDisplay}
+              </a>
+            </div>
+            <a className="hero-rating" href={GOOGLE_RATING.profileUrl} target="_blank" rel="noopener noreferrer">
+              <Stars count={5} label={`Rated ${GOOGLE_RATING.score} out of 5`} />
+              <span>
+                {GOOGLE_RATING.score} from {GOOGLE_RATING.total} Google reviews
+              </span>
+            </a>
+          </div>
+
+          <div className="hero-visual">
+            <div className="jaali hero-jaali" aria-hidden="true" />
+            <HeroFilm />
+          </div>
+        </div>
+
+        <dl className="wrap stay-facts">
+          {STAY_FACTS.map((fact) => (
+            <div key={fact.label}>
+              <dt>{fact.label}</dt>
+              <dd>{fact.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="section" aria-labelledby="rooms-title">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="rooms-title">Three ways to stay</h2>
+            <p>
+              Every room is air-conditioned and comes with breakfast, Wi-Fi and hot water round the clock. Pick the
+              one that fits who you are travelling with.
+            </p>
+          </div>
+          <div className="room-trio">
+            {ROOMS.map((room, i) => (
+              <Link key={room.id} to={`/rooms#${room.id}`} className={`room-card room-card-${i}`}>
+                <Photo
+                  name={room.photos[0]}
+                  alt={room.alts[0]}
+                  sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 420px"
+                />
+                <span className="room-card-text">
+                  <strong>{room.name}</strong>
+                  <span>
+                    {room.bed}. {room.sleeps}.
+                  </span>
+                </span>
+              </Link>
+            ))}
+          </div>
+          <p className="offer">
+            {HOTEL.directOffer}{' '}
+            <a href={whatsappLink('Hello Chamundi Comforts, I would like the direct booking rate.')} target="_blank" rel="noopener noreferrer">
+              Ask for today’s rate
+            </a>
+          </p>
+        </div>
+      </section>
+
+      <section className="hasanamba" aria-labelledby="hasanamba-title">
+        <div className="wrap hasanamba-grid">
+          <div className="hasanamba-photo">
+            <Photo
+              name="places/hasanamba-front"
+              alt="The entrance tower of Hasanamba Temple in Hassan"
+              sizes="(max-width: 900px) 100vw, 40vw"
+            />
+            <p className="distance-tag">
+              <PinIcon />
+              {HASANAMBA.distance}
+            </p>
+          </div>
+          <div>
+            <h2 id="hasanamba-title">The temple that opens once a year is our neighbour</h2>
+            <p className="hasanamba-lede">
+              For a few days around Deepavali, lakhs of devotees come to Hassan for one darshan of Hasanamba. From
+              our door it is a short auto ride, or a walk if you start before the queues do.
+            </p>
+            <ul className="fact-list">
+              {HASANAMBA.facts.map((fact) => (
+                <li key={fact.title}>
+                  <strong>{fact.title}</strong>
+                  <span>{fact.body}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="hasanamba-note">{HASANAMBA.note}</p>
+            <div className="hero-actions">
+              <a
+                className="btn btn-brass"
+                href={whatsappLink('Hello Chamundi Comforts, I would like to book a room for the Hasanamba festival.')}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <WhatsAppIcon />
+                Ask about festival stays
+              </a>
+              <Link className="btn btn-ghost" to="/explore">
+                More about Hasanamba
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="trips-title">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="trips-title">Hoysala country, an hour in any direction</h2>
+            <p>
+              Hassan sits in the middle of it all. Leave after breakfast, see a 900-year-old temple, and be back in
+              your room before dinner.
+            </p>
+          </div>
+          <ol className="trip-list">
+            {PLACES.map((place) => (
+              <li key={place.id}>
+                <Link to={`/explore#${place.id}`}>
+                  <Photo name={place.photo} alt={place.alt} cropFrom={place.cropFrom} sizes="(max-width: 720px) 60vw, 240px" />
+                  <span className="trip-km">{place.distance}</span>
+                  <strong>{place.name}</strong>
+                  <span>{place.what}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="section comforts" aria-labelledby="comforts-title">
+        <div className="wrap comforts-grid">
+          <div className="comforts-photos">
+            <Photo name="photos/welcome-tray" alt="Welcome tray with tea, coffee, biscuits, fruit and water" sizes="(max-width: 900px) 50vw, 300px" />
+            <Photo name="photos/reception" alt="Reception desk with a lattice front and the hotel’s elephant emblem" sizes="(max-width: 900px) 50vw, 300px" />
+          </div>
+          <div>
+            <h2 id="comforts-title">The small things are already in the room</h2>
+            <p>
+              Guests tell us it is the details they remember: a kettle and tea waiting on the desk, a spotless
+              bathroom, someone at the front desk whatever time the bus gets in.
+            </p>
+            <div className="list-pair">
+              <div>
+                <h3>In every room</h3>
+                <ul className="tick-list">
+                  {IN_ROOM.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3>Around the hotel</h3>
+                <ul className="tick-list">
+                  {HOTEL_SERVICES.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <Reviews />
+
+      <section className="section location" aria-labelledby="location-title">
+        <div className="wrap location-grid">
+          <div>
+            <h2 id="location-title">Step off the bus and you are here</h2>
+            <p>
+              We are opposite the new KSRTC bus stand, in Channapatna Housing Board Colony. Close enough to walk
+              with your bags, and on a street quiet enough to sleep.
+            </p>
+            <address>
+              {HOTEL.addressLines.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
+            </address>
+            <div className="hero-actions">
+              <a className="btn btn-maroon" href={HOTEL.mapsUrl} target="_blank" rel="noopener noreferrer">
+                <PinIcon />
+                Get directions
+              </a>
+              <Link className="btn btn-outline" to="/contact">
+                Send an enquiry
+              </Link>
+            </div>
+          </div>
+          <iframe
+            title="Map showing Chamundi Comforts in Hassan"
+            src={HOTEL.mapsEmbed}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+          />
+        </div>
+      </section>
+    </>
+  );
+}

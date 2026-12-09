@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Chamundi Comforts is a new hotel opposite the KSRTC bus stand in Hassan, about 1 km from Hasanamba Temple. Clean air-conditioned rooms, breakfast included, rated 4.6 on Google."
+    />
+    <meta name="theme-color" content="#fffdfa" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="geo.region" content="IN-KA" />
+    <meta name="geo.placename" content="Hassan, Karnataka" />
+    <meta name="geo.position" content="12.9964886;76.1011588" />
+    <title>Chamundi Comforts | Hotel near Hasanamba Temple and KSRTC Bus Stand, Hassan</title>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Chamundi Comforts" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="Chamundi Comforts | Hotel in Hassan" />
+    <meta
+      property="og:description"
+      content="Temples by day. Comfort by night. A new hotel opposite Hassan's KSRTC bus stand, about 1 km from Hasanamba Temple."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="%BASE_URL%favicon.png" type="image/png" />
+
+    <!-- Fonts load without blocking the first paint: the page renders in the
+         fallback face and swaps when the stylesheet arrives. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Marcellus&family=Noto+Serif+Kannada:wght@500&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Marcellus&family=Noto+Serif+Kannada:wght@500&display=swap"
+      />
+    </noscript>
+  </head>
+  <body>
+    <!-- Pairs with public/404.html: GitHub Pages has no server-side routing,
+         so a direct visit to /rooms lands on 404.html, which redirects here
+         with the path packed into the query string. This puts it back before
+         React Router starts. Technique: github.com/rafgraph/spa-github-pages -->
+    <script>
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search
+            .slice(1)
+            .split('&')
+            .map(function (s) {
+              return s.replace(/~and~/g, '&');
+            })
+            .join('?');
+          window.history.replaceState(null, null, l.pathname.slice(0, -1) + decoded + l.hash);
+        }
+      })(window.location);
+    </script>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

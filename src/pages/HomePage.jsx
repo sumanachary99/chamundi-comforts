@@ -123,8 +123,8 @@ export default function HomePage() {
         <div className="wrap hasanamba-grid">
           <div className="hasanamba-photo">
             <Photo
-              name="places/hasanamba-front"
-              alt="The entrance tower of Hasanamba Temple in Hassan"
+              name="places/hasanamba-lit"
+              alt="The entrance tower of Hasanamba Temple covered in lights for the festival"
               sizes="(max-width: 900px) 100vw, 40vw"
             />
             <p className="distance-tag">

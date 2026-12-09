@@ -167,6 +167,7 @@ address span {
   font: 600 1rem/1.2 var(--body);
   text-decoration: none;
   cursor: pointer;
+  touch-action: manipulation;
   transition: background-color 0.18s, color 0.18s, border-color 0.18s;
 }
 
@@ -1003,6 +1004,7 @@ address span {
   color: var(--paper);
   max-width: min(94vw, 1000px);
   max-height: 96vh;
+  overscroll-behavior: contain;
 }
 
 .lightbox::backdrop {
@@ -1342,7 +1344,7 @@ address span {
 
   /* Leave room for the pinned call bar. */
   body {
-    padding-bottom: 4rem;
+    padding-bottom: calc(4rem + env(safe-area-inset-bottom));
   }
 
   .mobile-bar {
@@ -1353,6 +1355,7 @@ address span {
     grid-template-columns: 1fr 1.2fr;
     background: var(--walnut);
     border-top: 1px solid rgba(208, 170, 90, 0.4);
+    padding-bottom: env(safe-area-inset-bottom);
   }
 
   .mobile-bar a {

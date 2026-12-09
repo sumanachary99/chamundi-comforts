@@ -46,22 +46,22 @@ export default function EnquiryForm() {
     <form className="enquiry" onSubmit={submit}>
       <label>
         Your name
-        <input type="text" value={form.name} onChange={set('name')} autoComplete="name" required />
+        <input type="text" name="name" value={form.name} onChange={set('name')} autoComplete="name" required />
       </label>
       <div className="field-pair">
         <label>
           Check-in
-          <input type="date" value={form.checkIn} min={today()} onChange={set('checkIn')} required />
+          <input type="date" name="checkIn" value={form.checkIn} min={today()} onChange={set('checkIn')} required />
         </label>
         <label>
           Check-out
-          <input type="date" value={form.checkOut} min={form.checkIn || today()} onChange={set('checkOut')} required />
+          <input type="date" name="checkOut" value={form.checkOut} min={form.checkIn || today()} onChange={set('checkOut')} required />
         </label>
       </div>
       <div className="field-pair">
         <label>
           Guests
-          <select value={form.guests} onChange={set('guests')}>
+          <select name="guests" value={form.guests} onChange={set('guests')}>
             {['1', '2', '3', '4', '5', '6 or more'].map((n) => (
               <option key={n}>{n}</option>
             ))}
@@ -69,7 +69,7 @@ export default function EnquiryForm() {
         </label>
         <label>
           Room
-          <select value={form.room} onChange={set('room')}>
+          <select name="room" value={form.room} onChange={set('room')}>
             <option value="">Any room</option>
             {ROOMS.map((r) => (
               <option key={r.id}>{r.name}</option>

@@ -24,6 +24,7 @@ export default function Photo({ name, alt, sizes = '(max-width: 720px) 100vw, 50
       height={h}
       alt={alt}
       loading={eager ? 'eager' : 'lazy'}
+      fetchPriority={eager ? 'high' : undefined}
       decoding="async"
     />
   );

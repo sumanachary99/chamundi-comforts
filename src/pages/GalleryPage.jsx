@@ -4,8 +4,14 @@ import Marquee from '../components/Marquee';
 import Photo from '../components/Photo';
 import { photoUrl } from '../config/photoUrl';
 
+// How long each photo stays up while the slideshow is playing.
+const SLIDE_MS = 3500;
+
 export default function GalleryPage() {
   const [openIndex, setOpenIndex] = useState(null);
+  // The open photo moves on by itself, like a slideshow, unless the visitor asked for less motion.
+  const [playing, setPlaying] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const swipeStart = useRef(null);
   const dialogRef = useRef(null);
   const current = openIndex === null ? null : GALLERY[openIndex];
 
@@ -16,6 +22,20 @@ export default function GalleryPage() {
   }, [current]);
 
   const step = (delta) => setOpenIndex((i) => (i + delta + GALLERY.length) % GALLERY.length);
+
+  useEffect(() => {
+    if (openIndex === null) return undefined;
+    const next = GALLERY[(openIndex + 1) % GALLERY.length];
+    new Image().src = photoUrl(next.photo);
+    if (!playing) return undefined;
+    const timer = setTimeout(() => step(1), SLIDE_MS);
+    return () => clearTimeout(timer);
+  }, [openIndex, playing]);
+
+  const onSwipeEnd = (e) => {
+    const dx = e.clientX - swipeStart.current;
+    if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1);
+  };
 
   const onKeyDown = (e) => {
     if (e.key === 'ArrowRight') step(1);
@@ -61,11 +81,28 @@ export default function GalleryPage() {
       <dialog ref={dialogRef} className="lightbox" onClose={() => setOpenIndex(null)} onKeyDown={onKeyDown}>
         {current ? (
           <>
-            <img src={photoUrl(current.photo)} alt={current.alt} />
-            <p>{current.alt}</p>
+            <img
+              key={current.photo}
+              src={photoUrl(current.photo)}
+              alt={current.alt}
+              draggable={false}
+              onPointerDown={(e) => {
+                swipeStart.current = e.clientX;
+              }}
+              onPointerUp={onSwipeEnd}
+            />
+            <p>
+              {current.alt}
+              <span className="lightbox-count">
+                {openIndex + 1} of {GALLERY.length}
+              </span>
+            </p>
             <div className="lightbox-controls">
               <button type="button" onClick={() => step(-1)}>
                 Previous
+              </button>
+              <button type="button" onClick={() => setPlaying((p) => !p)} aria-pressed={playing}>
+                {playing ? 'Pause' : 'Play'}
               </button>
               <button type="button" onClick={() => setOpenIndex(null)}>
                 Close

@@ -166,5 +166,69 @@
  "photos/name-wall": {
   "w": 928,
   "h": 1141
+ },
+ "photos/suite-wide": {
+  "w": 1448,
+  "h": 1086
+ },
+ "photos/double-wardrobe": {
+  "w": 1086,
+  "h": 1448
+ },
+ "photos/suite-bath": {
+  "w": 1086,
+  "h": 1448
+ },
+ "photos/queen-wide": {
+  "w": 1448,
+  "h": 1086
+ },
+ "photos/queen-front": {
+  "w": 1448,
+  "h": 1086
+ },
+ "photos/tv-desk": {
+  "w": 1086,
+  "h": 1448
+ },
+ "photos/twin-front": {
+  "w": 1448,
+  "h": 1086
+ },
+ "photos/bathroom": {
+  "w": 1136,
+  "h": 1386
+ },
+ "photos/tea-corner": {
+  "w": 1166,
+  "h": 1350
+ },
+ "photos/amenity-tray": {
+  "w": 1448,
+  "h": 1086
+ },
+ "photos/corridor-warm": {
+  "w": 1086,
+  "h": 1448
+ },
+ "photos/lobby-warm": {
+  "w": 1080,
+  "h": 1350
+ },
+ "photos/suite-poster": {
+  "w": 1120,
+  "h": 1408
+ },
+ "places/yagachi": {
+  "w": 1600,
+  "h": 960
+ },
+ "places/gorur": {
+  "w": 1600,
+  "h": 1200
+ },
+ "places/hemavathi": {
+  "w": 1600,
+  "h": 900
  }
 }

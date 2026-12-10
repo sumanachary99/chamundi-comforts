@@ -27,7 +27,7 @@ export default function Header() {
             <PhoneIcon />
             <span>{HOTEL.phoneDisplay}</span>
           </a>
-          <a className="btn btn-maroon" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+          <a className="btn btn-dark" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon />
             <span>Book on WhatsApp</span>
           </a>

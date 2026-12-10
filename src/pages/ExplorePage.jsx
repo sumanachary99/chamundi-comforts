@@ -75,7 +75,7 @@ export default function ExplorePage() {
             </ul>
             <p className="hasanamba-note">{HASANAMBA.note}</p>
             <a
-              className="btn btn-brass"
+              className="btn btn-gold"
               href={whatsappLink('Hello Chamundi Comforts, I would like to book a room for the Hasanamba festival.')}
               target="_blank"
               rel="noopener noreferrer"
@@ -91,6 +91,11 @@ export default function ExplorePage() {
         kind="heritage"
         title="Temples and old stone"
         intro="Distances are by road from Hassan town. The front desk can arrange a car and driver for any of these; tell us the evening before."
+      />
+      <PlaceSection
+        kind="water"
+        title="Dams and the Hemavathi"
+        intro="The closest outings on this page. All three are at their best from July to September, when the monsoon has filled the reservoirs."
       />
       <PlaceSection
         kind="hills"

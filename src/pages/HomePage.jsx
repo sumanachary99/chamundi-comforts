@@ -14,6 +14,8 @@ import { GOOGLE_RATING } from '../config/googleReviews';
 import HeroFilm from '../components/HeroFilm';
 import Marquee from '../components/Marquee';
 import Photo from '../components/Photo';
+import heroWide from '../assets/photos/suite-wide.webp';
+import heroTall from '../assets/photos/double-wardrobe.webp';
 import PlacePhoto from '../components/PlacePhoto';
 import Reviews from '../components/Reviews';
 import { PhoneIcon, PinIcon, Stars, WhatsAppIcon } from '../components/Icons';
@@ -40,51 +42,52 @@ export default function HomePage() {
   return (
     <>
       <section className="hero">
-        <div className="wrap hero-grid">
-          <div className="hero-copy">
-            <p className="kannada" lang="kn">
-              {HOTEL.nameKannada}
-            </p>
-            <h1>
-              <span>Temples by day.</span> <span>Comfort by night.</span>
-            </h1>
-            <p className="hero-lede">
-              A new hotel opposite Hassan’s KSRTC bus stand and a short auto ride from the railway station. Hasanamba
-              Temple is about 1 km away; Belur and Halebidu are under an hour.
-            </p>
-            <div className="hero-actions">
-              <a className="btn btn-brass" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-                <WhatsAppIcon />
-                Check availability
-              </a>
-              <a className="btn btn-ghost" href={HOTEL.phoneHref}>
-                <PhoneIcon />
-                Call {HOTEL.phoneDisplay}
-              </a>
-            </div>
-            <a className="hero-rating" href={GOOGLE_RATING.profileUrl} target="_blank" rel="noopener noreferrer">
-              <Stars count={5} label={`Rated ${GOOGLE_RATING.score} out of 5`} />
-              <span>
-                {GOOGLE_RATING.score} from {GOOGLE_RATING.total} Google reviews
-              </span>
+        <picture className="hero-photo">
+          <source media="(max-width: 720px)" srcSet={heroTall} />
+          <img
+            src={heroWide}
+            alt="A suite at Chamundi Comforts: king-size bed, two armchairs and warm cove lighting"
+            width="1448"
+            height="1086"
+            fetchPriority="high"
+          />
+        </picture>
+        <div className="wrap hero-copy">
+          <p className="kannada" lang="kn">
+            {HOTEL.nameKannada}
+          </p>
+          <h1>Temples by day. Comfort by night.</h1>
+          <p className="hero-lede">
+            A new hotel opposite Hassan’s KSRTC bus stand and a short auto ride from the railway station. Hasanamba
+            Temple is about 1 km away; Belur and Halebidu are under an hour.
+          </p>
+          <div className="hero-actions">
+            <a className="btn btn-gold" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+              <WhatsAppIcon />
+              Check availability
+            </a>
+            <a className="btn btn-ghost" href={HOTEL.phoneHref}>
+              <PhoneIcon />
+              Call {HOTEL.phoneDisplay}
             </a>
           </div>
-
-          <div className="hero-visual">
-            <div className="jaali hero-jaali" aria-hidden="true" />
-            <HeroFilm />
-          </div>
+          <a className="hero-rating" href={GOOGLE_RATING.profileUrl} target="_blank" rel="noopener noreferrer">
+            <Stars count={5} label={`Rated ${GOOGLE_RATING.score} out of 5`} />
+            <span>
+              {GOOGLE_RATING.score} from {GOOGLE_RATING.total} Google reviews
+            </span>
+          </a>
         </div>
-
-        <dl className="wrap stay-facts">
-          {STAY_FACTS.map((fact) => (
-            <div key={fact.label}>
-              <dt>{fact.label}</dt>
-              <dd>{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
+
+      <dl className="wrap stay-facts">
+        {STAY_FACTS.map((fact) => (
+          <div key={fact.label}>
+            <dt>{fact.label}</dt>
+            <dd>{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
 
       <section className="section" aria-labelledby="rooms-title">
         <div className="wrap">
@@ -155,7 +158,7 @@ export default function HomePage() {
             <p className="hasanamba-note">{HASANAMBA.note}</p>
             <div className="hero-actions">
               <a
-                className="btn btn-brass"
+                className="btn btn-gold"
                 href={whatsappLink('Hello Chamundi Comforts, I would like to book a room for the Hasanamba festival.')}
                 target="_blank"
                 rel="noopener noreferrer"
@@ -193,7 +196,20 @@ export default function HomePage() {
               carry a jacket: it is cooler up there than in Hassan.
             </p>
           </div>
-          <TripList kind="hills">
+          <TripList kind="hills" />
+        </div>
+      </section>
+
+      <section className="section hills" aria-labelledby="water-title">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="water-title">Two dams and a river, all within the hour</h2>
+            <p>
+              The Hemavathi and the Yagachi both run through this district. Go when the monsoon has filled them, from
+              July to September, and you will see the dam gates open.
+            </p>
+          </div>
+          <TripList kind="water">
             <li className="trip-ask">
               <a
                 href={whatsappLink('Hello Chamundi Comforts, I would like to arrange a car and driver for a day trip.')}
@@ -230,13 +246,13 @@ export default function HomePage() {
         <div className="wrap comforts-grid">
           <div className="comforts-photos">
             <Photo
-              name="photos/welcome-tray"
-              alt="Welcome tray with tea, coffee, biscuits, fruit and water"
+              name="photos/tea-corner"
+              alt="Tea corner with a kettle, cups, bottled water and a tray of snacks"
               sizes="(max-width: 900px) 50vw, 300px"
             />
             <Photo
-              name="photos/reception"
-              alt="Reception desk with a lattice front and the hotel’s elephant emblem"
+              name="photos/amenity-tray"
+              alt="Chamundi Comforts toiletries on a tray beside the wash basin"
               sizes="(max-width: 900px) 50vw, 300px"
             />
           </div>
@@ -285,7 +301,7 @@ export default function HomePage() {
               ))}
             </address>
             <div className="hero-actions">
-              <a className="btn btn-maroon" href={HOTEL.mapsUrl} target="_blank" rel="noopener noreferrer">
+              <a className="btn btn-dark" href={HOTEL.mapsUrl} target="_blank" rel="noopener noreferrer">
                 <PinIcon />
                 Get directions
               </a>
@@ -295,7 +311,7 @@ export default function HomePage() {
             </div>
           </div>
           <div className="location-visual">
-            <Photo name="photos/facade-night" alt="The Chamundi Comforts building lit up at night" sizes="240px" />
+            <HeroFilm />
             <iframe
               title="Map showing Chamundi Comforts in Hassan"
               src={HOTEL.mapsEmbed}

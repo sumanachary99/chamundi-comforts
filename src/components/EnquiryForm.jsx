@@ -82,7 +82,7 @@ export default function EnquiryForm() {
           {error}
         </p>
       ) : null}
-      <button type="submit" className="btn btn-maroon">
+      <button type="submit" className="btn btn-dark">
         <WhatsAppIcon />
         Send enquiry on WhatsApp
       </button>

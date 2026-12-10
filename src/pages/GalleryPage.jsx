@@ -48,8 +48,7 @@ export default function GalleryPage() {
         <div className="wrap">
           <h1>Gallery</h1>
           <p>
-            Every photograph here was taken inside Chamundi Comforts. Nothing is a stock picture. Tap any photo to
-            see it larger.
+            Rooms, the lobby and the small details of Chamundi Comforts. Tap any photo to see it larger.
           </p>
         </div>
       </section>

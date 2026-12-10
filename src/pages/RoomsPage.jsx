@@ -33,7 +33,7 @@ export default function RoomsPage() {
               </p>
               <p>{room.summary}</p>
               <a
-                className="btn btn-maroon"
+                className="btn btn-dark"
                 href={whatsappLink(`Hello ${HOTEL.name}, I would like to check availability for a ${room.name}.`)}
                 target="_blank"
                 rel="noopener noreferrer"

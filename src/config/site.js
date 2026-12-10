@@ -158,7 +158,6 @@ export const HASANAMBA = {
 export const PLACES = [
   {
     id: 'belur',
-    instagramTag: 'belur',
     map: 'Chennakeshava Temple, Belur',
     kind: 'heritage',
     name: 'Belur',
@@ -171,7 +170,6 @@ export const PLACES = [
   },
   {
     id: 'halebidu',
-    instagramTag: 'halebidu',
     map: 'Hoysaleswara Temple, Halebidu',
     kind: 'heritage',
     name: 'Halebidu',
@@ -184,7 +182,6 @@ export const PLACES = [
   },
   {
     id: 'shravanabelagola',
-    instagramTag: 'shravanabelagola',
     map: 'Gommateshwara Statue, Shravanabelagola',
     kind: 'heritage',
     name: 'Shravanabelagola',
@@ -198,7 +195,6 @@ export const PLACES = [
   },
   {
     id: 'shettihalli',
-    instagramTag: 'shettihallichurch',
     map: 'Shettihalli Rosary Church',
     kind: 'heritage',
     name: 'Shettihalli',
@@ -211,7 +207,8 @@ export const PLACES = [
   },
   {
     id: 'manjarabad',
-    instagramTag: 'manjarabadfort',
+    // A traveller's public Instagram post, shown through Instagram's own embed.
+    instagramPost: 'DcRVbypmXuS',
     map: 'Manjarabad Fort, Sakleshpur',
     kind: 'heritage',
     name: 'Manjarabad',
@@ -224,7 +221,6 @@ export const PLACES = [
   },
   {
     id: 'seegegudda',
-    instagramTag: 'seegegudda',
     kind: 'hills',
     name: 'Seege Gudda',
     what: 'Windmill hill and Shiva temple',
@@ -235,7 +231,8 @@ export const PLACES = [
   },
   {
     id: 'sakleshpur',
-    instagramTag: 'sakleshpur',
+    // A traveller's public Instagram post, shown through Instagram's own embed.
+    instagramPost: 'DQEw8HAEq7c',
     map: 'Sakleshpur, Karnataka',
     kind: 'hills',
     name: 'Sakleshpur',
@@ -248,7 +245,8 @@ export const PLACES = [
   },
   {
     id: 'bisle',
-    instagramTag: 'bisleghat',
+    // A traveller's public Instagram post, shown through Instagram's own embed.
+    instagramPost: 'DZPuk-6CYMQ',
     map: 'Bisle Ghat View Point',
     kind: 'hills',
     name: 'Bisle Ghat',
@@ -261,7 +259,8 @@ export const PLACES = [
   },
   {
     id: 'kaginahare',
-    instagramTag: 'kaginahare',
+    // A traveller's public Instagram post, shown through Instagram's own embed.
+    instagramPost: 'DMky3tDJRgT',
     map: 'Kaginahare, Karnataka',
     kind: 'hills',
     name: 'Kaginahare',

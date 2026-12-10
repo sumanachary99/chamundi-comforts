@@ -1,4 +1,5 @@
 import { HASANAMBA, PLACES, mapsLink, whatsappLink } from '../config/site';
+import InstagramPost from '../components/InstagramPost';
 import Photo from '../components/Photo';
 import PlacePhoto from '../components/PlacePhoto';
 import { PinIcon, WhatsAppIcon } from '../components/Icons';
@@ -25,19 +26,13 @@ function PlaceSection({ kind, title, intro }) {
                   {place.name}: {place.what}
                 </h3>
                 <p>{place.body}</p>
-                <p className="place-links">
+                <div className="place-links">
                   <a href={mapsLink(place.map)} target="_blank" rel="noopener noreferrer">
                     <PinIcon />
                     Open in Google Maps
                   </a>
-                  <a
-                    href={`https://www.instagram.com/explore/tags/${place.instagramTag}/`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    See reels on Instagram
-                  </a>
-                </p>
+                  {place.instagramPost ? <InstagramPost id={place.instagramPost} placeName={place.name} /> : null}
+                </div>
               </div>
             </article>
           ))}

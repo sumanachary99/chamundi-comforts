@@ -75,7 +75,7 @@ export default function ExplorePage() {
             </ul>
             <p className="hasanamba-note">{HASANAMBA.note}</p>
             <a
-              className="btn btn-gold"
+              className="btn btn-dark"
               href={whatsappLink('Hello Chamundi Comforts, I would like to book a room for the Hasanamba festival.')}
               target="_blank"
               rel="noopener noreferrer"

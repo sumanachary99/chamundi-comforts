@@ -63,7 +63,7 @@ export default function HomePage() {
             Temple is about 1 km away; Belur and Halebidu are under an hour.
           </p>
           <div className="hero-actions">
-            <a className="btn btn-gold" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
+            <a className="btn btn-dark" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon />
               Check availability
             </a>
@@ -159,7 +159,7 @@ export default function HomePage() {
             <p className="hasanamba-note">{HASANAMBA.note}</p>
             <div className="hero-actions">
               <a
-                className="btn btn-gold"
+                className="btn btn-dark"
                 href={whatsappLink('Hello Chamundi Comforts, I would like to book a room for the Hasanamba festival.')}
                 target="_blank"
                 rel="noopener noreferrer"

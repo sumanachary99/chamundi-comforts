@@ -33,6 +33,11 @@ export function whatsappLink(message) {
   return `https://wa.me/${HOTEL.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
 
+// A Google Maps link that finds a place by name.
+export function mapsLink(placeName) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(placeName)}`;
+}
+
 export const NAV = [
   { to: '/rooms', label: 'Rooms' },
   { to: '/explore', label: 'Hasanamba & nearby' },
@@ -83,9 +88,9 @@ export const ROOMS = [
     id: 'suite',
     name: 'Suite Room',
     sleeps: 'Sleeps 2',
-    bed: 'One king-size bed and a seating corner',
+    bed: 'One king-size bed, a seating corner and a bathtub',
     summary:
-      'Our largest room. There is space to sit and talk, a long desk for the kettle and your laptop, and room to spread out after a day of temples.',
+      'Our largest room, and the one with a bathtub. There is space to sit and talk, a long desk for the kettle and your laptop, and a hot soak waiting after a day of temples.',
     photos: ['photos/suite', 'photos/work-desk', 'photos/bathroom-tub', 'photos/room-tv'],
     alts: [
       'Suite room with a king-size bed, two armchairs, wardrobe and wall-mounted TV',
@@ -94,10 +99,20 @@ export const ROOMS = [
       'Wall-mounted TV and shelf opposite the bed',
     ],
   },
+  {
+    id: 'non-ac',
+    name: 'Non-AC Room',
+    sleeps: 'Sleeps 2',
+    bed: 'One queen-size bed',
+    summary:
+      'The same clean, new room without the air conditioning, and with a queen-size bed. Hassan stays mild for most of the year, so a fan is often all you need.',
+    photos: ['photos/towels'],
+    alts: ['Folded towels on a freshly made bed with a maroon runner'],
+  },
 ];
 
 export const IN_ROOM = [
-  'Air conditioning',
+  'Air conditioning (except Non-AC rooms)',
   'Free Wi-Fi',
   'LED TV',
   'Hot water, 24 hours',
@@ -143,6 +158,7 @@ export const HASANAMBA = {
 export const PLACES = [
   {
     id: 'belur',
+    map: 'Chennakeshava Temple, Belur',
     kind: 'heritage',
     name: 'Belur',
     what: 'Chennakeshava Temple',
@@ -154,6 +170,7 @@ export const PLACES = [
   },
   {
     id: 'halebidu',
+    map: 'Hoysaleswara Temple, Halebidu',
     kind: 'heritage',
     name: 'Halebidu',
     what: 'Hoysaleswara Temple',
@@ -165,6 +182,7 @@ export const PLACES = [
   },
   {
     id: 'shravanabelagola',
+    map: 'Gommateshwara Statue, Shravanabelagola',
     kind: 'heritage',
     name: 'Shravanabelagola',
     what: 'Gommateshwara statue',
@@ -177,6 +195,7 @@ export const PLACES = [
   },
   {
     id: 'shettihalli',
+    map: 'Shettihalli Rosary Church',
     kind: 'heritage',
     name: 'Shettihalli',
     what: 'Rosary Church',
@@ -187,7 +206,18 @@ export const PLACES = [
     alt: 'The ruined Shettihalli Rosary Church beside the Hemavathi reservoir in the evening',
   },
   {
+    id: 'seegegudda',
+    kind: 'hills',
+    name: 'Seege Gudda',
+    what: 'Windmill hill and Shiva temple',
+    distance: 'about 15 km',
+    drive: 'about 30 minutes',
+    body: 'A grass hill just outside Hassan, with wind turbines along the ridge and a Shiva temple at the top. Kannada film fans know it from Premada Oorali, which was shot here. Go for sunrise or sunset, and ask at the front desk first: entry is sometimes restricted when the crowds get large.',
+    map: 'Seege Gudda, Hassan, Karnataka',
+  },
+  {
     id: 'sakleshpur',
+    map: 'Sakleshpur, Karnataka',
     kind: 'hills',
     name: 'Sakleshpur',
     what: 'Coffee hills of the Western Ghats',
@@ -199,6 +229,7 @@ export const PLACES = [
   },
   {
     id: 'manjarabad',
+    map: 'Manjarabad Fort, Sakleshpur',
     kind: 'hills',
     name: 'Manjarabad',
     what: 'Star fort above Sakleshpur',
@@ -210,6 +241,7 @@ export const PLACES = [
   },
   {
     id: 'bisle',
+    map: 'Bisle Ghat View Point',
     kind: 'hills',
     name: 'Bisle Ghat',
     what: 'Rainforest viewpoint',
@@ -221,6 +253,7 @@ export const PLACES = [
   },
   {
     id: 'kaginahare',
+    map: 'Kaginahare, Karnataka',
     kind: 'hills',
     name: 'Kaginahare',
     what: 'Forest village and hill fort',

@@ -9,8 +9,8 @@ export default function RoomsPage() {
         <div className="wrap">
           <h1>Rooms</h1>
           <p>
-            Three kinds of room, all new, all air-conditioned. Check-in is from {HOTEL.checkIn} and check-out is by{' '}
-            {HOTEL.checkOut}. Breakfast is included.
+            Four kinds of room, all new: three air-conditioned and one Non-AC. Check-in is from {HOTEL.checkIn} and
+            check-out is by {HOTEL.checkOut}. Breakfast is included.
           </p>
         </div>
       </section>

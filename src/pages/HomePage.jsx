@@ -14,6 +14,7 @@ import { GOOGLE_RATING } from '../config/googleReviews';
 import HeroFilm from '../components/HeroFilm';
 import Marquee from '../components/Marquee';
 import Photo from '../components/Photo';
+import PlacePhoto from '../components/PlacePhoto';
 import Reviews from '../components/Reviews';
 import { PhoneIcon, PinIcon, Stars, WhatsAppIcon } from '../components/Icons';
 
@@ -23,7 +24,7 @@ function TripList({ kind }) {
       {PLACES.filter((place) => place.kind === kind).map((place) => (
         <li key={place.id}>
           <Link to={`/explore#${place.id}`}>
-            <Photo name={place.photo} alt={place.alt} cropFrom={place.cropFrom} sizes="(max-width: 720px) 60vw, 280px" />
+            <PlacePhoto place={place} sizes="(max-width: 720px) 60vw, 280px" />
             <span className="trip-km">{place.distance}</span>
             <strong>{place.name}</strong>
             <span>{place.what}</span>
@@ -47,8 +48,8 @@ export default function HomePage() {
               <span>Temples by day.</span> <span>Comfort by night.</span>
             </h1>
             <p className="hero-lede">
-              A new hotel opposite Hassan’s KSRTC bus stand, about 1 km from Hasanamba Temple and under an hour
-              from Belur and Halebidu.
+              A new hotel opposite Hassan’s KSRTC bus stand, about 1 km from Hasanamba Temple and under an hour from
+              Belur and Halebidu.
             </p>
             <div className="hero-actions">
               <a className="btn btn-brass" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
@@ -87,19 +88,19 @@ export default function HomePage() {
       <section className="section" aria-labelledby="rooms-title">
         <div className="wrap">
           <div className="section-head">
-            <h2 id="rooms-title">Three ways to stay</h2>
+            <h2 id="rooms-title">Four ways to stay</h2>
             <p>
-              Every room is air-conditioned and comes with breakfast, Wi-Fi and hot water round the clock. Pick the
-              one that fits who you are travelling with.
+              Every room comes with breakfast, Wi-Fi and hot water round the clock. Pick the one that fits who you are
+              travelling with.
             </p>
           </div>
-          <div className="room-trio">
-            {ROOMS.map((room, i) => (
-              <Link key={room.id} to={`/rooms#${room.id}`} className={`room-card room-card-${i}`}>
+          <div className="room-cards">
+            {ROOMS.map((room) => (
+              <Link key={room.id} to={`/rooms#${room.id}`} className="room-card">
                 <Photo
                   name={room.photos[0]}
                   alt={room.alts[0]}
-                  sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 420px"
+                  sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 300px"
                 />
                 <span className="room-card-text">
                   <strong>{room.name}</strong>
@@ -112,7 +113,11 @@ export default function HomePage() {
           </div>
           <p className="offer">
             {HOTEL.directOffer}{' '}
-            <a href={whatsappLink('Hello Chamundi Comforts, I would like the direct booking rate.')} target="_blank" rel="noopener noreferrer">
+            <a
+              href={whatsappLink('Hello Chamundi Comforts, I would like the direct booking rate.')}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               Ask for today’s rate
             </a>
           </p>
@@ -135,8 +140,8 @@ export default function HomePage() {
           <div>
             <h2 id="hasanamba-title">The temple that opens once a year is our neighbour</h2>
             <p className="hasanamba-lede">
-              For a few days around Deepavali, lakhs of devotees come to Hassan for one darshan of Hasanamba. From
-              our door it is a short auto ride, or a walk if you start before the queues do.
+              For a few days around Deepavali, lakhs of devotees come to Hassan for one darshan of Hasanamba. From our
+              door it is a short auto ride, or a walk if you start before the queues do.
             </p>
             <ul className="fact-list">
               {HASANAMBA.facts.map((fact) => (
@@ -170,8 +175,8 @@ export default function HomePage() {
           <div className="section-head">
             <h2 id="trips-title">Hoysala country, an hour in any direction</h2>
             <p>
-              Hassan sits in the middle of it all. Leave after breakfast, see a 900-year-old temple, and be back in
-              your room before dinner.
+              Hassan sits in the middle of it all. Leave after breakfast, see a 900-year-old temple, and be back in your
+              room before dinner.
             </p>
           </div>
           <TripList kind="heritage" />
@@ -183,8 +188,8 @@ export default function HomePage() {
           <div className="section-head">
             <h2 id="hills-title">And an hour west, the Ghats turn green</h2>
             <p>
-              Past Sakleshpur the road climbs into coffee estates, grass hills and rainforest. Keep a day for it,
-              and carry a jacket: it is cooler up there than in Hassan.
+              Past Sakleshpur the road climbs into coffee estates, grass hills and rainforest. Keep a day for it, and
+              carry a jacket: it is cooler up there than in Hassan.
             </p>
           </div>
           <TripList kind="hills" />
@@ -208,14 +213,22 @@ export default function HomePage() {
       <section className="section comforts" aria-labelledby="comforts-title">
         <div className="wrap comforts-grid">
           <div className="comforts-photos">
-            <Photo name="photos/welcome-tray" alt="Welcome tray with tea, coffee, biscuits, fruit and water" sizes="(max-width: 900px) 50vw, 300px" />
-            <Photo name="photos/reception" alt="Reception desk with a lattice front and the hotel’s elephant emblem" sizes="(max-width: 900px) 50vw, 300px" />
+            <Photo
+              name="photos/welcome-tray"
+              alt="Welcome tray with tea, coffee, biscuits, fruit and water"
+              sizes="(max-width: 900px) 50vw, 300px"
+            />
+            <Photo
+              name="photos/reception"
+              alt="Reception desk with a lattice front and the hotel’s elephant emblem"
+              sizes="(max-width: 900px) 50vw, 300px"
+            />
           </div>
           <div>
             <h2 id="comforts-title">The small things are already in the room</h2>
             <p>
-              Guests tell us it is the details they remember: a kettle and tea waiting on the desk, a spotless
-              bathroom, someone at the front desk whatever time the bus gets in.
+              Guests tell us it is the details they remember: a kettle and tea waiting on the desk, a spotless bathroom,
+              someone at the front desk whatever time the bus gets in.
             </p>
             <div className="list-pair">
               <div>
@@ -246,8 +259,8 @@ export default function HomePage() {
           <div>
             <h2 id="location-title">Step off the bus and you are here</h2>
             <p>
-              We are opposite the new KSRTC bus stand, in Channapatna Housing Board Colony. Close enough to walk
-              with your bags, and on a street quiet enough to sleep.
+              We are opposite the new KSRTC bus stand, in Channapatna Housing Board Colony. Close enough to walk with
+              your bags, and on a street quiet enough to sleep.
             </p>
             <address>
               {HOTEL.addressLines.map((line) => (

@@ -460,9 +460,9 @@ address span {
 
 /* ── Rooms on the home page ──────────────────────────────── */
 
-.room-trio {
+.room-cards {
   display: grid;
-  grid-template-columns: 1.25fr 1fr 1fr;
+  grid-template-columns: repeat(4, 1fr);
   gap: clamp(1rem, 2vw, 1.5rem);
 }
 
@@ -599,7 +599,8 @@ address span {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: clamp(0.75rem, 1.6vw, 1.25rem);
 }
 
@@ -610,9 +611,10 @@ address span {
   text-decoration: none;
 }
 
-.trip-list img {
+.trip-list img,
+.trip-list .place-nophoto {
   width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
   margin-bottom: 0.75rem;
 }
@@ -1070,8 +1072,53 @@ address span {
 
 .place img {
   width: 100%;
-  aspect-ratio: 3 / 2;
+  max-height: 32rem;
   object-fit: cover;
+}
+
+.place .place-nophoto {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+}
+
+/* Stands in for a photo: the lattice on walnut, with the place name. */
+.place-nophoto {
+  display: grid;
+  place-items: center;
+  background-color: var(--walnut);
+  color: var(--brass);
+  font: 400 1.5rem var(--display);
+  text-align: center;
+}
+
+.place-nophoto {
+  position: relative;
+}
+
+.place-nophoto::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--jaali) 0 0 / 44px 44px;
+  opacity: 0.16;
+}
+
+.place-nophoto span {
+  position: relative;
+}
+
+.place-map {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  color: var(--maroon);
+  font-weight: 500;
+}
+
+.place-map svg {
+  width: 1.1rem;
+  height: 1.1rem;
 }
 
 .place-km {
@@ -1084,7 +1131,7 @@ address span {
   margin-block: 0.35rem 0.85rem;
 }
 
-.place p:last-child {
+.place div > p:last-of-type {
   color: var(--ink-soft);
 }
 
@@ -1448,17 +1495,10 @@ address span {
     border-bottom: 0;
   }
 
-  .room-trio {
+  .room-cards {
     grid-template-columns: 1fr 1fr;
   }
 
-  .room-card-0 {
-    grid-column: 1 / -1;
-  }
-
-  .room-card-0 img {
-    aspect-ratio: 4 / 3;
-  }
 
   .room-detail.is-flipped .room-photos {
     order: 0;
@@ -1527,7 +1567,7 @@ address span {
     gap: 1.1rem;
   }
 
-  .room-trio {
+  .room-cards {
     grid-template-columns: 1fr;
   }
 

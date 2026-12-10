@@ -1,5 +1,6 @@
-import { HASANAMBA, PLACES, whatsappLink } from '../config/site';
+import { HASANAMBA, PLACES, mapsLink, whatsappLink } from '../config/site';
 import Photo from '../components/Photo';
+import PlacePhoto from '../components/PlacePhoto';
 import { PinIcon, WhatsAppIcon } from '../components/Icons';
 
 function PlaceSection({ kind, title, intro }) {
@@ -13,7 +14,9 @@ function PlaceSection({ kind, title, intro }) {
         <div className="place-list">
           {PLACES.filter((place) => place.kind === kind).map((place) => (
             <article key={place.id} id={place.id} className="place">
-              <Photo name={place.photo} alt={place.alt} cropFrom={place.cropFrom} sizes="(max-width: 720px) 100vw, 420px" />
+              <a href={mapsLink(place.map)} target="_blank" rel="noopener noreferrer" aria-label={`${place.name} on Google Maps`}>
+                <PlacePhoto place={place} sizes="(max-width: 720px) 100vw, 420px" />
+              </a>
               <div>
                 <p className="place-km">
                   {place.distance}, {place.drive}
@@ -22,6 +25,10 @@ function PlaceSection({ kind, title, intro }) {
                   {place.name}: {place.what}
                 </h3>
                 <p>{place.body}</p>
+                <a className="place-map" href={mapsLink(place.map)} target="_blank" rel="noopener noreferrer">
+                  <PinIcon />
+                  Open in Google Maps
+                </a>
               </div>
             </article>
           ))}

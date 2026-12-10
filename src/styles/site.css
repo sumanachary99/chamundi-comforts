@@ -504,8 +504,8 @@ address span {
 /* ── Hasanamba ───────────────────────────────────────────── */
 
 .hasanamba {
-  background: var(--night);
-  color: var(--paper);
+  background: var(--paper);
+  border-block: 1px solid var(--line);
   padding-block: var(--section);
 }
 
@@ -548,14 +548,14 @@ address span {
 .hasanamba-lede {
   margin-top: 1.25rem;
   font-size: 1.15rem;
-  color: rgba(255, 253, 250, 0.86);
+  color: var(--ink-soft);
 }
 
 .fact-list {
   list-style: none;
   margin: 2rem 0 0;
   padding: 0;
-  border-top: 1px solid rgba(208, 170, 90, 0.4);
+  border-top: 1px solid var(--line);
 }
 
 .fact-list li {
@@ -563,25 +563,36 @@ address span {
   grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
   gap: 1.25rem;
   padding-block: 1.1rem;
-  border-bottom: 1px solid rgba(208, 170, 90, 0.4);
+  border-bottom: 1px solid var(--line);
 }
 
 .fact-list strong {
   font: 400 1.25rem/1.25 var(--display);
-  color: var(--gold);
+  color: var(--gold-deep);
 }
 
 .fact-list span {
-  color: rgba(255, 253, 250, 0.86);
+  color: var(--ink-soft);
 }
 
 .hasanamba-note {
   margin-top: 1.5rem;
-  color: rgba(255, 253, 250, 0.86);
+  color: var(--ink-soft);
 }
 
 .hasanamba-page .btn {
   margin-top: 2rem;
+}
+
+/* The outline button was drawn for dark bands; on this light one it takes ink. */
+.hasanamba .btn-ghost {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.hasanamba .btn-ghost:hover {
+  background: var(--ink);
+  color: var(--paper);
 }
 
 /* ── Day trips ───────────────────────────────────────────── */

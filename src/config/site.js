@@ -49,7 +49,7 @@ export const STAY_FACTS = [
   { label: 'Check-in', value: HOTEL.checkIn },
   { label: 'Check-out', value: HOTEL.checkOut },
   { label: 'Breakfast', value: 'Included' },
-  { label: 'Front desk', value: 'Open 24 hours' },
+  { label: 'Bus stand', value: 'Across the road' },
   { label: 'Parking & Wi-Fi', value: 'Free' },
 ];
 
@@ -237,7 +237,7 @@ export const PLACES = [
     drive: 'about 50 minutes',
     body: 'Where the plains end and the Ghats begin. Coffee, pepper and cardamom estates, open grass hills, and mist most mornings from June to January.',
     photo: 'places/sakleshpur',
-    alt: 'Grass hills and forest seen from Agani peak near Sakleshpur',
+    alt: 'A railway bridge and tunnel in thick forest on the green route near Sakleshpur',
   },
   {
     id: 'bisle',
@@ -249,7 +249,7 @@ export const PLACES = [
     drive: 'about 2½ hours',
     body: 'A forest road through some of the thickest rainforest in the Ghats, ending at a viewpoint that looks across the hills of three districts. Go between October and February; in the monsoon the leeches get there first.',
     photo: 'places/bisle',
-    alt: 'Cloud over the forested peaks of Bisle Ghat',
+    alt: 'Unbroken rainforest covering the slopes of Bisle reserve forest',
   },
   {
     id: 'kaginahare',
@@ -324,7 +324,7 @@ export const PHOTO_CREDITS = [
   { subject: 'Gommateshwara statue', author: 'Rohit14400', licence: 'CC BY-SA 4.0' },
   { subject: 'Shettihalli Rosary Church', author: 'Deepak TL', licence: 'CC BY-SA 4.0' },
   { subject: 'Manjarabad Fort', author: 'JakeerHussainVisuals', licence: 'CC BY-SA 4.0' },
-  { subject: 'Hills near Sakleshpur', author: 'Shanmugamp7', licence: 'CC BY-SA 4.0' },
-  { subject: 'Bisle Ghat', author: 'Keerthanambharadwaj', licence: 'CC BY-SA 4.0' },
+  { subject: 'Railway near Sakleshpur', author: 'WestCoastMusketeer', licence: 'CC BY-SA 4.0' },
+  { subject: 'Bisle reserve forest', author: 'Manu gangadhar', licence: 'CC BY-SA 4.0' },
   { subject: 'Kagenari forest', author: 'Kalyanvarma', licence: 'CC BY-SA 4.0' },
 ];

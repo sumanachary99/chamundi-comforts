@@ -49,8 +49,8 @@ export default function HomePage() {
               <span>Temples by day.</span> <span>Comfort by night.</span>
             </h1>
             <p className="hero-lede">
-              A new hotel opposite Hassan’s KSRTC bus stand, about 1 km from Hasanamba Temple and under an hour from
-              Belur and Halebidu.
+              A new hotel opposite Hassan’s KSRTC bus stand and a short auto ride from the railway station. Hasanamba
+              Temple is about 1 km away; Belur and Halebidu are under an hour.
             </p>
             <div className="hero-actions">
               <a className="btn btn-brass" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
@@ -273,10 +273,11 @@ export default function HomePage() {
       <section className="section location" aria-labelledby="location-title">
         <div className="wrap location-grid">
           <div>
-            <h2 id="location-title">Step off the bus and you are here</h2>
+            <h2 id="location-title">Step off the bus or the train and you are here</h2>
             <p>
-              We are opposite the new KSRTC bus stand, in Channapatna Housing Board Colony. Close enough to walk with
-              your bags, and on a street quiet enough to sleep.
+              We are opposite the new KSRTC bus stand, in Channapatna Housing Board Colony: close enough to walk with
+              your bags. Hassan Junction railway station is a short auto ride away. And the street is quiet enough to
+              sleep.
             </p>
             <address>
               {HOTEL.addressLines.map((line) => (

@@ -25,7 +25,8 @@ export const HOTEL = {
   mapsEmbed:
     'https://www.google.com/maps?q=Chamundi+Comforts,+Hassan&ll=12.9964886,76.1011588&z=16&output=embed',
   instagram: 'https://www.instagram.com/chamundicomforts/',
-  directOffer: 'Book direct with the hotel and get 10% off the room rate.',
+  directOffer:
+    'Book direct with the hotel and get 10% off the room rate, plus 24-hour check-in and check-out: arrive at any hour and keep the room for a full 24 hours.',
 };
 
 export function whatsappLink(message) {
@@ -147,7 +148,7 @@ export const FAQ = [
   },
   {
     q: 'What are the check-in and check-out times?',
-    a: `Check-in is from ${HOTEL.checkIn} and check-out is by ${HOTEL.checkOut}. If you need to arrive earlier or leave later, ask the front desk; it depends on which rooms are free that day.`,
+    a: `Check-in is from ${HOTEL.checkIn} and check-out is by ${HOTEL.checkOut}. Guests who book direct with the hotel get 24-hour check-in and check-out instead: arrive at any hour and keep the room for a full 24 hours.`,
   },
   {
     q: 'Is breakfast included in the room rate?',
@@ -155,7 +156,7 @@ export const FAQ = [
   },
   {
     q: 'How far is the hotel from the bus stand and the railway station?',
-    a: 'The new KSRTC bus stand is across the road, a short walk with your bags. Hassan Junction railway station is a short auto ride away.',
+    a: 'The new KSRTC bus stand, one of the largest in Karnataka, is across the road: a short walk with your bags. Hassan Junction railway station is a short auto ride away.',
   },
   {
     q: 'How far is Hasanamba Temple?',
@@ -176,6 +177,10 @@ export const FAQ = [
   {
     q: 'Can you arrange a car for Belur, Halebidu or Sakleshpur?',
     a: 'Yes. Tell the front desk the evening before and we will arrange a car and driver for the day.',
+  },
+  {
+    q: 'What do I get for booking direct?',
+    a: 'Book by phone or WhatsApp instead of through a travel site and you get 10% off the room rate, plus 24-hour check-in and check-out: arrive at any hour and keep the room for a full 24 hours.',
   },
   {
     q: 'How do I book?',

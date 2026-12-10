@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import {
+  FAQ,
   HASANAMBA,
   HOME_STRIP,
   HOTEL,
@@ -94,8 +95,8 @@ export default function HomePage() {
           <div className="section-head">
             <h2 id="rooms-title">Four ways to stay</h2>
             <p>
-              Every room comes with breakfast, Wi-Fi and hot water round the clock. Pick the one that fits who you are
-              travelling with.
+              Every room comes with Wi-Fi and hot water round the clock, and the restaurant is downstairs. Pick the one
+              that fits who you are travelling with.
             </p>
           </div>
           <div className="room-cards">
@@ -285,6 +286,23 @@ export default function HomePage() {
       </section>
 
       <Reviews />
+
+      <section className="section faq" aria-labelledby="faq-title">
+        <div className="wrap faq-grid">
+          <div>
+            <h2 id="faq-title">Before you book</h2>
+            <p>The questions guests ask us most. For anything else, message the front desk on WhatsApp.</p>
+          </div>
+          <div className="faq-list">
+            {FAQ.map((item) => (
+              <details key={item.q}>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="section location" aria-labelledby="location-title">
         <div className="wrap location-grid">

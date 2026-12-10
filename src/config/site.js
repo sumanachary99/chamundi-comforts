@@ -48,7 +48,7 @@ export const NAV = [
 export const STAY_FACTS = [
   { label: 'Check-in', value: HOTEL.checkIn },
   { label: 'Check-out', value: HOTEL.checkOut },
-  { label: 'Breakfast', value: 'Included' },
+  { label: 'Restaurant', value: 'In the building' },
   { label: 'Bus stand', value: 'Across the road' },
   { label: 'Parking & Wi-Fi', value: 'Free' },
 ];
@@ -123,8 +123,7 @@ export const IN_ROOM = [
 ];
 
 export const HOTEL_SERVICES = [
-  'Complimentary breakfast',
-  'In-house family restaurant',
+  'In-house family restaurant, open from breakfast',
   'Room service',
   'Front desk, 24 hours',
   'Lift to every floor',
@@ -133,6 +132,55 @@ export const HOTEL_SERVICES = [
   'Free parking',
   'CCTV in common areas',
   'Cards and cash accepted',
+];
+
+// Questions guests ask before they book. Shown on the home page and given
+// to search engines as an FAQ.
+export const FAQ = [
+  {
+    q: 'Are unmarried couples allowed?',
+    a: 'Yes. Married and unmarried couples are both welcome, as long as each guest is 21 or older and carries a valid photo ID.',
+  },
+  {
+    q: 'What ID do I need at check-in?',
+    a: 'Every adult guest needs an original government photo ID, such as an Aadhaar card, driving licence, voter ID or passport.',
+  },
+  {
+    q: 'What are the check-in and check-out times?',
+    a: `Check-in is from ${HOTEL.checkIn} and check-out is by ${HOTEL.checkOut}. If you need to arrive earlier or leave later, ask the front desk; it depends on which rooms are free that day.`,
+  },
+  {
+    q: 'Is breakfast included in the room rate?',
+    a: 'No. The room rate covers the room. Our family restaurant on the ground floor serves breakfast, lunch and dinner, and you pay for what you order.',
+  },
+  {
+    q: 'How far is the hotel from the bus stand and the railway station?',
+    a: 'The new KSRTC bus stand is across the road, a short walk with your bags. Hassan Junction railway station is a short auto ride away.',
+  },
+  {
+    q: 'How far is Hasanamba Temple?',
+    a: 'About 1 km. It is a short auto ride, or a walk if you start early.',
+  },
+  {
+    q: 'Do you have both AC and Non-AC rooms?',
+    a: 'Yes. Double, family and suite rooms are air-conditioned. We also have Non-AC rooms with a queen-size bed.',
+  },
+  {
+    q: 'Is there parking?',
+    a: 'Yes, parking at the hotel is free for guests.',
+  },
+  {
+    q: 'How can I pay?',
+    a: 'We accept cards and cash.',
+  },
+  {
+    q: 'Can you arrange a car for Belur, Halebidu or Sakleshpur?',
+    a: 'Yes. Tell the front desk the evening before and we will arrange a car and driver for the day.',
+  },
+  {
+    q: 'How do I book?',
+    a: `Message us on WhatsApp or call ${HOTEL.phoneDisplay}. Tell us your dates and how many guests, and we will reply with availability and the rate.`,
+  },
 ];
 
 export const HASANAMBA = {

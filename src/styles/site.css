@@ -943,6 +943,63 @@ address span {
   flex: none;
 }
 
+/* ── Questions ───────────────────────────────────────────── */
+
+.faq {
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.faq-grid h2 + p {
+  margin-top: 1rem;
+  color: var(--ink-soft);
+}
+
+.faq-list {
+  border-top: 1px solid var(--line);
+}
+
+.faq-list details {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-list summary {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary::after {
+  content: '+';
+  flex: none;
+  font: 400 1.5rem/1 var(--display);
+  color: var(--gold-deep);
+}
+
+.faq-list details[open] summary::after {
+  content: '−';
+}
+
+.faq-list p {
+  padding-bottom: 1.25rem;
+  color: var(--ink-soft);
+}
+
 /* ── Location ────────────────────────────────────────────── */
 
 .location {
@@ -1495,6 +1552,7 @@ address span {
   }
 
   .hasanamba-grid,
+  .faq-grid,
   .comforts-grid,
   .location-grid,
   .room-detail-grid,

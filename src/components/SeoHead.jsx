@@ -1,18 +1,18 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { HOTEL } from '../config/site';
+import { FAQ, HOTEL } from '../config/site';
 import { GOOGLE_RATING } from '../config/googleReviews';
 
 const PAGE_SEO = {
   '/': {
     title: 'Chamundi Comforts | Hotel near Hasanamba Temple and KSRTC Bus Stand, Hassan',
     description:
-      'A new hotel opposite the KSRTC bus stand in Hassan, about 1 km from Hasanamba Temple. Clean air-conditioned rooms, breakfast included, rated 4.6 on Google.',
+      'A new hotel opposite the KSRTC bus stand in Hassan, about 1 km from Hasanamba Temple. Clean air-conditioned rooms, an in-house restaurant, rated 4.6 on Google.',
   },
   '/rooms': {
     title: 'Rooms and suites in Hassan | Chamundi Comforts',
     description:
-      'AC and Non-AC double rooms, family rooms and a suite with bathtub in Hassan, with free Wi-Fi, hot water and breakfast included.',
+      'AC and Non-AC double rooms, family rooms and a suite with bathtub in Hassan, with free Wi-Fi, hot water and an in-house restaurant.',
   },
   '/explore': {
     title: 'Hasanamba Temple, Belur and Halebidu from Hassan | Chamundi Comforts',
@@ -88,7 +88,16 @@ export default function SeoHead() {
   useEffect(() => {
     const script = document.createElement('script');
     script.type = 'application/ld+json';
-    script.textContent = JSON.stringify(hotelSchema());
+    const faqSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: FAQ.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    };
+    script.textContent = JSON.stringify([hotelSchema(), faqSchema]);
     document.head.appendChild(script);
     return () => script.remove();
   }, []);

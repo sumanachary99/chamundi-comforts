@@ -356,7 +356,7 @@ address span {
 .hero-visual {
   position: relative;
   justify-self: end;
-  width: min(100%, 24rem);
+  width: min(100%, 27rem);
 }
 
 .hero-jaali {
@@ -741,8 +741,8 @@ address span {
 /* ── Home photo strip ────────────────────────────────────── */
 
 .strip {
-  background: var(--walnut);
-  color: var(--paper);
+  background: var(--paper);
+  border-block: 1px solid var(--line);
   padding-block: clamp(3rem, 6vw, 4.5rem);
 }
 
@@ -755,22 +755,40 @@ address span {
   margin-bottom: 1.75rem;
 }
 
-.strip-head h2 {
+.strip-head a {
+  color: var(--maroon);
+}
+
+/* The last tile of the hills row: an offer in place of a photo. */
+.trip-ask a {
+  height: 100%;
+  align-content: center;
+  gap: 0.6rem;
+  padding: 1.25rem;
+  background: var(--maroon-deep);
   color: var(--paper);
 }
 
-.strip-head a {
+.trip-ask strong {
+  font: 400 1.5rem/1.2 var(--display);
+}
+
+.trip-list .trip-ask a > span {
+  color: rgba(255, 253, 250, 0.85);
+}
+
+.trip-list .trip-ask .trip-ask-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
   color: var(--brass);
+  font-weight: 600;
 }
 
-.strip .photo-marquee img {
-  background: var(--walnut-soft);
-}
-
-.strip .marquee-nav button:hover {
-  background: var(--brass);
-  border-color: var(--brass);
-  color: var(--walnut);
+.trip-ask svg {
+  width: 1.1rem;
+  height: 1.1rem;
 }
 
 /* ── Comforts ────────────────────────────────────────────── */
@@ -1567,8 +1585,18 @@ address span {
     gap: 1.1rem;
   }
 
+  /* Four tall cards in a column is a lot of thumb; swipe them sideways instead. */
   .room-cards {
-    grid-template-columns: 1fr;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 74vw;
+    overflow-x: auto;
+    padding-bottom: 0.75rem;
+    scroll-snap-type: x proximity;
+  }
+
+  .room-card {
+    scroll-snap-align: start;
   }
 
   .footer-grid {

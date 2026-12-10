@@ -18,7 +18,7 @@ import PlacePhoto from '../components/PlacePhoto';
 import Reviews from '../components/Reviews';
 import { PhoneIcon, PinIcon, Stars, WhatsAppIcon } from '../components/Icons';
 
-function TripList({ kind }) {
+function TripList({ kind, children }) {
   return (
     <ol className="trip-list">
       {PLACES.filter((place) => place.kind === kind).map((place) => (
@@ -31,6 +31,7 @@ function TripList({ kind }) {
           </Link>
         </li>
       ))}
+      {children}
     </ol>
   );
 }
@@ -192,7 +193,22 @@ export default function HomePage() {
               carry a jacket: it is cooler up there than in Hassan.
             </p>
           </div>
-          <TripList kind="hills" />
+          <TripList kind="hills">
+            <li className="trip-ask">
+              <a
+                href={whatsappLink('Hello Chamundi Comforts, I would like to arrange a car and driver for a day trip.')}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <strong>Want a car and driver?</strong>
+                <span>Tell the front desk the evening before and we will arrange one for the day.</span>
+                <span className="trip-ask-cta">
+                  <WhatsAppIcon />
+                  Ask on WhatsApp
+                </span>
+              </a>
+            </li>
+          </TripList>
         </div>
       </section>
 

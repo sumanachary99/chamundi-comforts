@@ -3,7 +3,7 @@ import film from '../assets/video/hero.mp4';
 import poster from '../assets/video/hero-poster.webp';
 
 /**
- * A 20-second silent walk through the hotel. The poster paints at once; the
+ * An 18-second silent walk through the hotel. The poster paints at once; the
  * 2.5 MB film is only requested after the page has finished loading, and not
  * at all for visitors who ask for reduced motion or are on data-saver.
  */

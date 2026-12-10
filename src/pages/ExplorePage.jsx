@@ -25,10 +25,19 @@ function PlaceSection({ kind, title, intro }) {
                   {place.name}: {place.what}
                 </h3>
                 <p>{place.body}</p>
-                <a className="place-map" href={mapsLink(place.map)} target="_blank" rel="noopener noreferrer">
-                  <PinIcon />
-                  Open in Google Maps
-                </a>
+                <p className="place-links">
+                  <a href={mapsLink(place.map)} target="_blank" rel="noopener noreferrer">
+                    <PinIcon />
+                    Open in Google Maps
+                  </a>
+                  <a
+                    href={`https://www.instagram.com/explore/tags/${place.instagramTag}/`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    See reels on Instagram
+                  </a>
+                </p>
               </div>
             </article>
           ))}

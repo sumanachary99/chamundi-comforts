@@ -158,5 +158,13 @@
  "places/kaginahare": {
   "w": 1600,
   "h": 1200
+ },
+ "photos/queen-room": {
+  "w": 1600,
+  "h": 1200
+ },
+ "photos/name-wall": {
+  "w": 928,
+  "h": 1141
  }
 }

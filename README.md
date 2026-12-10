@@ -35,6 +35,10 @@ Bookings go through WhatsApp and phone. The enquiry form sends nothing to a serv
 2. Add `public/CNAME` containing `chamundicomforts.com`.
 3. Point the domain's DNS at GitHub Pages and set the custom domain in the repository's Pages settings.
 
+## Originals
+
+`originals/` holds the full-size photographs the hotel supplied, untouched. The site itself serves the WebP copies in `src/assets/photos/`, which are made from these at the same pixel size.
+
 ## Photo credits
 
 Hotel photographs and film belong to Chamundi Comforts. Photographs of nearby places are from Wikimedia Commons under the licences listed in `PHOTO_CREDITS` in `src/config/site.js`.

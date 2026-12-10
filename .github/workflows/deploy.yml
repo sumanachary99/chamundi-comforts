@@ -3,6 +3,8 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Lets a deploy be started by hand when GitHub's artifact service fails a run.
+  workflow_dispatch:
 
 permissions:
   contents: read

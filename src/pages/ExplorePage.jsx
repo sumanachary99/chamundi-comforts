@@ -1,7 +1,6 @@
 import { HASANAMBA, PLACES, mapsLink, whatsappLink } from '../config/site';
 import InstagramPost from '../components/InstagramPost';
 import Photo from '../components/Photo';
-import PlacePhoto from '../components/PlacePhoto';
 import { PinIcon, WhatsAppIcon } from '../components/Icons';
 
 function PlaceSection({ kind, title, intro }) {
@@ -15,9 +14,24 @@ function PlaceSection({ kind, title, intro }) {
         <div className="place-list">
           {PLACES.filter((place) => place.kind === kind).map((place) => (
             <article key={place.id} id={place.id} className="place">
-              <a href={mapsLink(place.map)} target="_blank" rel="noopener noreferrer" aria-label={`${place.name} on Google Maps`}>
-                <PlacePhoto place={place} sizes="(max-width: 720px) 100vw, 420px" />
-              </a>
+              {place.photo ? (
+                <a
+                  href={mapsLink(place.map)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${place.name} on Google Maps`}
+                >
+                  <Photo name={place.photo} alt={place.alt} sizes="(max-width: 720px) 100vw, 420px" />
+                </a>
+              ) : (
+                <iframe
+                  className="place-map"
+                  title={`Satellite map of ${place.name}`}
+                  src={`https://www.google.com/maps?q=${encodeURIComponent(place.map)}&t=k&z=15&output=embed`}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                />
+              )}
               <div>
                 <p className="place-km">
                   {place.distance}, {place.drive}

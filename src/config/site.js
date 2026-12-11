@@ -294,7 +294,7 @@ export const PLACES = [
     drive: 'about 50 minutes',
     body: 'Where the plains end and the Ghats begin. Coffee, pepper and cardamom estates, open grass hills, and mist most mornings from June to January.',
     photo: 'places/sakleshpur',
-    alt: 'A railway bridge and tunnel in thick forest on the green route near Sakleshpur',
+    alt: 'Mist rising between forested ridges of the Western Ghats near Sakleshpur',
   },
   {
     id: 'bisle',
@@ -478,7 +478,7 @@ export const PHOTO_CREDITS = [
   { subject: 'Gommateshwara statue', author: 'Rohit14400', licence: 'CC BY-SA 4.0' },
   { subject: 'Shettihalli Rosary Church', author: 'Deepak TL', licence: 'CC BY-SA 4.0' },
   { subject: 'Manjarabad Fort', author: 'JakeerHussainVisuals', licence: 'CC BY-SA 4.0' },
-  { subject: 'Railway near Sakleshpur', author: 'WestCoastMusketeer', licence: 'CC BY-SA 4.0' },
+  { subject: 'Hills near Sakleshpur', author: 'Harshithh42', licence: 'CC BY-SA 4.0' },
   { subject: 'Bisle reserve forest', author: 'Manu gangadhar', licence: 'CC BY-SA 4.0' },
   { subject: 'Kagenari forest', author: 'Kalyanvarma', licence: 'CC BY-SA 4.0' },
   { subject: 'Hemavathi dam, Gorur', author: 'Technofreak', licence: 'CC BY-SA 2.0' },

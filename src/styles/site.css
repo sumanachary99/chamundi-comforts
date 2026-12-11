@@ -602,8 +602,7 @@ address span {
   text-decoration: none;
 }
 
-.trip-list img,
-.trip-list .place-nophoto {
+.trip-list img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
@@ -1141,35 +1140,12 @@ address span {
   object-fit: cover;
 }
 
-.place .place-nophoto {
+/* Where we have no photograph we may use, the place is shown from above. */
+.place-map {
   width: 100%;
   aspect-ratio: 3 / 2;
-}
-
-/* Stands in for a photo: the lattice on black, with the place name. */
-.place-nophoto {
-  display: grid;
-  place-items: center;
-  background-color: var(--night);
-  color: var(--gold);
-  font: 400 1.5rem var(--display);
-  text-align: center;
-}
-
-.place-nophoto {
-  position: relative;
-}
-
-.place-nophoto::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--jaali) 0 0 / 44px 44px;
-  opacity: 0.16;
-}
-
-.place-nophoto span {
-  position: relative;
+  border: 0;
+  background: var(--stone);
 }
 
 .place-links {

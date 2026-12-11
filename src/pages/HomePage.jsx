@@ -17,17 +17,16 @@ import Marquee from '../components/Marquee';
 import Photo from '../components/Photo';
 import heroWide from '../assets/photos/suite-wide.webp';
 import heroTall from '../assets/photos/double-wardrobe.webp';
-import PlacePhoto from '../components/PlacePhoto';
 import Reviews from '../components/Reviews';
 import { PhoneIcon, PinIcon, Stars, WhatsAppIcon } from '../components/Icons';
 
 function TripList({ kind, children }) {
   return (
     <ol className="trip-list">
-      {PLACES.filter((place) => place.kind === kind).map((place) => (
+      {PLACES.filter((place) => place.kind === kind && place.photo).map((place) => (
         <li key={place.id}>
           <Link to={`/explore#${place.id}`}>
-            <PlacePhoto place={place} sizes="(max-width: 720px) 60vw, 280px" />
+            <Photo name={place.photo} alt={place.alt} sizes="(max-width: 720px) 60vw, 280px" />
             <span className="trip-km">{place.distance}</span>
             <strong>{place.name}</strong>
             <span>{place.what}</span>

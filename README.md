@@ -2,7 +2,7 @@
 
 Website for Chamundi Comforts, a hotel opposite the KSRTC bus stand in Hassan, Karnataka.
 
-Live: https://sumanachary99.github.io/chamundi-comforts/
+Live: https://chamundicomforts.com/
 
 ## Run it
 

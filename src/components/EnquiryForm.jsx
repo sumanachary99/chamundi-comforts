@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { HOTEL, ROOMS, whatsappLink } from '../config/site';
-import { WhatsAppIcon } from './Icons';
 
 const today = () => new Date().toISOString().slice(0, 10);
 
@@ -83,8 +82,7 @@ export default function EnquiryForm() {
         </p>
       ) : null}
       <button type="submit" className="btn btn-dark">
-        <WhatsAppIcon />
-        Send enquiry on WhatsApp
+        Send enquiry
       </button>
       <p className="form-note">
         This opens WhatsApp with your details filled in. We reply with availability and the rate.

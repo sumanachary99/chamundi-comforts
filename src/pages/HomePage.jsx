@@ -18,7 +18,7 @@ import Photo from '../components/Photo';
 import heroWide from '../assets/photos/suite-wide.webp';
 import heroTall from '../assets/photos/double-wardrobe.webp';
 import Reviews from '../components/Reviews';
-import { PhoneIcon, PinIcon, Stars, WhatsAppIcon } from '../components/Icons';
+import { PinIcon, Stars } from '../components/Icons';
 
 function TripList({ kind, children }) {
   return (
@@ -63,11 +63,9 @@ export default function HomePage() {
           </p>
           <div className="hero-actions">
             <a className="btn btn-dark" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-              <WhatsAppIcon />
               Check availability
             </a>
             <a className="btn btn-ghost" href={HOTEL.phoneHref}>
-              <PhoneIcon />
               Call {HOTEL.phoneDisplay}
             </a>
           </div>
@@ -163,7 +161,6 @@ export default function HomePage() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <WhatsAppIcon />
                 Ask about festival stays
               </a>
               <Link className="btn btn-ghost" to="/explore">
@@ -219,8 +216,7 @@ export default function HomePage() {
                 <strong>Want a car and driver?</strong>
                 <span>Tell the front desk the evening before and we will arrange one for the day.</span>
                 <span className="trip-ask-cta">
-                  <WhatsAppIcon />
-                  Ask on WhatsApp
+                  Arrange a car
                 </span>
               </a>
             </li>

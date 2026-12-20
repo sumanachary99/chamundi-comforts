@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { HOTEL, NAV, whatsappLink } from '../config/site';
 import logo from '../assets/logo.webp';
-import { MenuIcon, PhoneIcon, WhatsAppIcon } from './Icons';
+import { MenuIcon, PhoneIcon } from './Icons';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -28,8 +28,7 @@ export default function Header() {
             <span>{HOTEL.phoneDisplay}</span>
           </a>
           <a className="btn btn-dark" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
-            <WhatsAppIcon />
-            <span>Book on WhatsApp</span>
+            Book a stay
           </a>
           <button
             type="button"

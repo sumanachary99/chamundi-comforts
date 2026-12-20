@@ -1,7 +1,7 @@
 import { HASANAMBA, PLACES, mapsLink, whatsappLink } from '../config/site';
 import InstagramPost from '../components/InstagramPost';
 import Photo from '../components/Photo';
-import { PinIcon, WhatsAppIcon } from '../components/Icons';
+import { PinIcon } from '../components/Icons';
 
 function PlaceSection({ kind, title, intro }) {
   return (
@@ -94,7 +94,6 @@ export default function ExplorePage() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <WhatsAppIcon />
               Ask about festival stays
             </a>
           </div>

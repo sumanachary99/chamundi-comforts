@@ -1,6 +1,5 @@
 import { HOTEL, HOTEL_SERVICES, IN_ROOM, ROOMS, whatsappLink } from '../config/site';
 import Photo from '../components/Photo';
-import { WhatsAppIcon } from '../components/Icons';
 
 export default function RoomsPage() {
   return (
@@ -38,8 +37,7 @@ export default function RoomsPage() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <WhatsAppIcon />
-                Check {room.name.toLowerCase()} availability
+                Book this room
               </a>
             </div>
           </div>

@@ -158,57 +158,65 @@ address span {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  min-height: 3rem;
-  padding: 0.75rem 1.6rem;
+  min-height: 3.1rem;
+  padding: 0 2rem;
   border: 1px solid transparent;
-  font: 500 0.98rem/1.2 var(--body);
-  letter-spacing: 0.01em;
+  font: 600 0.78rem/1 var(--body);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
   touch-action: manipulation;
-  transition: background-color 0.18s, color 0.18s, border-color 0.18s;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
 
-.btn svg {
-  flex: none;
-}
-
-/* The one filled button: ink on light sections, ivory over the hero photo. */
+/* Filled: ink on light sections, ivory over the hero photo. */
 .btn-dark {
   background: var(--ink);
+  border-color: var(--ink);
   color: var(--paper);
 }
 
 .btn-dark:hover {
-  background: #3b342c;
+  background: var(--night-soft);
+  border-color: var(--night-soft);
 }
 
 .hero .btn-dark {
   background: var(--ivory);
+  border-color: var(--ivory);
   color: var(--ink);
 }
 
 .hero .btn-dark:hover {
   background: var(--paper);
+  border-color: var(--paper);
 }
 
-/* Second choices are plain links with a gold rule under them, not boxes. */
+/* Second choice: a thin outline that fills on hover. */
 .btn-ghost,
 .btn-outline {
-  min-height: 3rem;
-  padding-inline: 0.35rem;
+  background: transparent;
+  border-color: var(--ink);
   color: var(--ink);
-  background: linear-gradient(var(--gold), var(--gold)) 0 calc(100% - 0.7rem) / 100% 1px no-repeat;
 }
 
 .btn-ghost:hover,
 .btn-outline:hover {
-  background-size: 100% 2px;
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .hero .btn-ghost {
+  border-color: rgba(255, 255, 255, 0.7);
   color: var(--paper);
+}
+
+.hero .btn-ghost:hover {
+  background: var(--paper);
+  border-color: var(--paper);
+  color: var(--ink);
 }
 
 /* ── Header ──────────────────────────────────────────────── */
@@ -270,9 +278,8 @@ address span {
 }
 
 .header-actions .btn {
-  min-height: 2.6rem;
-  padding: 0.5rem 1rem;
-  font-size: 0.95rem;
+  min-height: 2.75rem;
+  padding: 0 1.5rem;
 }
 
 .menu-toggle {
@@ -768,17 +775,12 @@ address span {
 }
 
 .trip-list .trip-ask .trip-ask-cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin-top: 0.4rem;
+  margin-top: 0.6rem;
   color: var(--gold);
+  font-size: 0.78rem;
   font-weight: 600;
-}
-
-.trip-ask svg {
-  width: 1.1rem;
-  height: 1.1rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
 }
 
 /* ── Comforts ────────────────────────────────────────────── */
@@ -1593,11 +1595,12 @@ address span {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
     min-height: 3.75rem;
     color: var(--paper);
+    font-size: 0.8rem;
     font-weight: 600;
-    font-size: 0.98rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
     text-decoration: none;
   }
 

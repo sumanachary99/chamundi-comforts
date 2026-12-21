@@ -45,7 +45,7 @@ export const REVIEWS = [
     rating: 5,
     when: '4 months ago',
     trip: null,
-    text: 'The rooms were clean, staff was very friendly, and location was perfect. Check-in was smooth and breakfast had good variety …',
+    text: 'The rooms were clean, staff was very friendly, and location was perfect …',
   },
   {
     id: 'sunitha',

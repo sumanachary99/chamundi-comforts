@@ -124,7 +124,7 @@ export const IN_ROOM = [
 ];
 
 export const HOTEL_SERVICES = [
-  'In-house family restaurant, open from breakfast',
+  'In-house family restaurant',
   'Room service',
   'Front desk, 24 hours',
   'Lift to every floor',
@@ -149,10 +149,6 @@ export const FAQ = [
   {
     q: 'What are the check-in and check-out times?',
     a: `Check-in is from ${HOTEL.checkIn} and check-out is by ${HOTEL.checkOut}. Guests who book direct with the hotel get 24-hour check-in and check-out instead: arrive at any hour and keep the room for a full 24 hours.`,
-  },
-  {
-    q: 'Is breakfast included in the room rate?',
-    a: 'No. The room rate covers the room. Our family restaurant on the ground floor serves breakfast, lunch and dinner, and you pay for what you order.',
   },
   {
     q: 'How far is the hotel from the bus stand and the railway station?',

@@ -176,7 +176,7 @@ export default function HomePage() {
           <div className="section-head">
             <h2 id="trips-title">Hoysala country, an hour in any direction</h2>
             <p>
-              Hassan sits in the middle of it all. Leave after breakfast, see a 900-year-old temple, and be back in your
+              Hassan sits in the middle of it all. Leave in the morning, see a 900-year-old temple, and be back in your
               room before dinner.
             </p>
           </div>

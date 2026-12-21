@@ -151,6 +151,10 @@ export const FAQ = [
     a: `Check-in is from ${HOTEL.checkIn} and check-out is by ${HOTEL.checkOut}. Guests who book direct with the hotel get 24-hour check-in and check-out instead: arrive at any hour and keep the room for a full 24 hours.`,
   },
   {
+    q: 'Is breakfast included in the room rate?',
+    a: 'No, breakfast is chargeable. Our family restaurant on the ground floor serves it, and you pay for what you order.',
+  },
+  {
     q: 'How far is the hotel from the bus stand and the railway station?',
     a: 'The new KSRTC bus stand, one of the largest in Karnataka, is across the road: a short walk with your bags. Hassan Junction railway station is a short auto ride away.',
   },

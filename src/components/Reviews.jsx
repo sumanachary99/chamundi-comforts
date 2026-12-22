@@ -12,7 +12,7 @@ export default function Reviews() {
           <p className="rating-score">
             <span>{GOOGLE_RATING.score}</span> out of 5
           </p>
-          <Stars count={5} label={`Rated ${GOOGLE_RATING.score} out of 5`} />
+          <Stars count={GOOGLE_RATING.score} label={`Rated ${GOOGLE_RATING.score} out of 5`} />
           <p className="rating-meta">
             From {GOOGLE_RATING.total} Google reviews, as of {GOOGLE_RATING.lastSynced}.
           </p>
@@ -32,16 +32,11 @@ export default function Reviews() {
               <Stars count={r.rating} />
               <blockquote>{r.text}</blockquote>
               <figcaption className="review-who">
-                <span className="monogram" aria-hidden="true">
-                  {r.name[0]}
-                </span>
-                <span>
-                  <strong>{r.name}</strong>
-                  <small>
-                    {r.trip ? `${r.trip}, ` : ''}
-                    {r.when}
-                  </small>
-                </span>
+                <strong>{r.name}</strong>
+                <small>
+                  {r.trip ? `${r.trip}, ` : ''}
+                  {r.when}
+                </small>
               </figcaption>
             </figure>
           )}

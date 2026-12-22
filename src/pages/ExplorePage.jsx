@@ -21,7 +21,12 @@ function PlaceSection({ kind, title, intro }) {
                   rel="noopener noreferrer"
                   aria-label={`${place.name} on Google Maps`}
                 >
-                  <Photo name={place.photo} alt={place.alt} sizes="(max-width: 720px) 100vw, 420px" />
+                  <Photo
+                    name={place.photo}
+                    alt={place.alt}
+                    cropFrom={place.cropFrom}
+                    sizes="(max-width: 720px) 100vw, 420px"
+                  />
                 </a>
               ) : (
                 <iframe
@@ -33,12 +38,12 @@ function PlaceSection({ kind, title, intro }) {
                 />
               )}
               <div>
-                <p className="place-km">
-                  {place.distance}, {place.drive}
-                </p>
                 <h3>
                   {place.name}: {place.what}
                 </h3>
+                <p className="place-km">
+                  {place.distance}, {place.drive}
+                </p>
                 <p>{place.body}</p>
                 <div className="place-links">
                   <a href={mapsLink(place.map)} target="_blank" rel="noopener noreferrer">

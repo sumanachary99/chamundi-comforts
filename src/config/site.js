@@ -62,12 +62,12 @@ export const ROOMS = [
     bed: 'One king-size bed',
     summary:
       'A quiet, air-conditioned room with a king-size bed, a full wardrobe and a writing desk by the window.',
-    photos: ['photos/double-wardrobe', 'photos/king-room', 'photos/double-bed', 'photos/king-bed'],
+    photos: ['photos/double-wardrobe', 'photos/king-room', 'photos/double-bed', 'photos/room-tv'],
     alts: [
       'Double room with a king-size bed, a full wardrobe and a desk in the window alcove',
       'Double room with a king-size bed, maroon runner and wooden headboard wall',
       'Double bed made up with fresh towels',
-      'King-size bed seen from the foot of the room',
+      'Wall-mounted TV facing the bed, with the window alcove beyond',
     ],
   },
   {
@@ -456,7 +456,7 @@ export const GALLERY_GROUPS = [...new Set(GALLERY.map((item) => item.group))];
 export const HOME_STRIP = [
   'photos/lobby-warm',
   'photos/suite-wide',
-  'photos/name-wall',
+  'photos/reception-emblem',
   'photos/twin-front',
   'photos/corridor-warm',
   'photos/tea-corner',

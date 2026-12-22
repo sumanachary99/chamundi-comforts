@@ -26,10 +26,15 @@ function TripList({ kind, children }) {
       {PLACES.filter((place) => place.kind === kind && place.photo).map((place) => (
         <li key={place.id}>
           <Link to={`/explore#${place.id}`}>
-            <Photo name={place.photo} alt={place.alt} sizes="(max-width: 720px) 60vw, 280px" />
-            <span className="trip-km">{place.distance}</span>
+            <Photo
+              name={place.photo}
+              alt={place.alt}
+              cropFrom={place.cropFrom}
+              sizes="(max-width: 720px) 60vw, 380px"
+            />
             <strong>{place.name}</strong>
             <span>{place.what}</span>
+            <span className="trip-km">{place.distance}</span>
           </Link>
         </li>
       ))}
@@ -70,7 +75,7 @@ export default function HomePage() {
             </a>
           </div>
           <a className="hero-rating" href={GOOGLE_RATING.profileUrl} target="_blank" rel="noopener noreferrer">
-            <Stars count={5} label={`Rated ${GOOGLE_RATING.score} out of 5`} />
+            <Stars count={GOOGLE_RATING.score} label={`Rated ${GOOGLE_RATING.score} out of 5`} />
             <span>
               {GOOGLE_RATING.score} from {GOOGLE_RATING.total} Google reviews
             </span>
@@ -113,8 +118,8 @@ export default function HomePage() {
               </Link>
             ))}
           </div>
-          <p className="offer">
-            {HOTEL.directOffer}{' '}
+          <div className="offer">
+            <p>{HOTEL.directOffer}</p>
             <a
               href={whatsappLink('Hello Chamundi Comforts, I would like the direct booking rate.')}
               target="_blank"
@@ -122,7 +127,7 @@ export default function HomePage() {
             >
               Ask for today’s rate
             </a>
-          </p>
+          </div>
         </div>
       </section>
 
@@ -215,9 +220,7 @@ export default function HomePage() {
               >
                 <strong>Want a car and driver?</strong>
                 <span>Tell the front desk the evening before and we will arrange one for the day.</span>
-                <span className="trip-ask-cta">
-                  Arrange a car
-                </span>
+                <span className="trip-ask-cta">Arrange a car</span>
               </a>
             </li>
           </TripList>
@@ -244,12 +247,12 @@ export default function HomePage() {
             <Photo
               name="photos/tea-corner"
               alt="Tea corner with a kettle, cups, bottled water and a tray of snacks"
-              sizes="(max-width: 900px) 50vw, 300px"
+              sizes="(max-width: 900px) 50vw, 500px"
             />
             <Photo
               name="photos/amenity-tray"
               alt="Chamundi Comforts toiletries on a tray beside the wash basin"
-              sizes="(max-width: 900px) 50vw, 300px"
+              sizes="(max-width: 900px) 50vw, 500px"
             />
           </div>
           <div>
@@ -315,7 +318,6 @@ export default function HomePage() {
             </address>
             <div className="hero-actions">
               <a className="btn btn-dark" href={HOTEL.mapsUrl} target="_blank" rel="noopener noreferrer">
-                <PinIcon />
                 Get directions
               </a>
               <Link className="btn btn-outline" to="/contact">

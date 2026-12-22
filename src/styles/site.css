@@ -311,6 +311,14 @@ address span {
   object-fit: cover;
 }
 
+/* The photo's left edge is a strip of bare wall; enlarge it just past that. */
+@media (min-width: 721px) {
+  .hero-photo img {
+    transform: scale(1.035);
+    transform-origin: 100% 50%;
+  }
+}
+
 /* Darkens the side the words sit on and leaves the room itself clear. */
 .hero::after {
   content: '';
@@ -467,44 +475,51 @@ address span {
 .room-card {
   position: relative;
   display: block;
-  color: var(--paper);
+  color: var(--ink);
   text-decoration: none;
-  overflow: hidden;
-  background: var(--night);
 }
 
 .room-card img {
   width: 100%;
-  height: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.room-card:hover img {
-  transform: scale(1.03);
 }
 
 .room-card-text {
-  position: absolute;
-  inset: auto 0 0 0;
   display: grid;
-  gap: 0.15rem;
-  padding: 3.5rem 1.25rem 1.2rem;
-  background: linear-gradient(transparent, rgba(30, 16, 10, 0.88));
+  gap: 0.35rem;
+  margin-top: 1rem;
+  color: var(--ink-soft);
   font-size: 0.98rem;
 }
 
 .room-card-text strong {
-  font: 400 1.6rem/1.15 var(--display);
+  font: 400 1.5rem/1.15 var(--display);
+  color: var(--ink);
+}
+
+.room-card:hover strong {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
 .offer {
-  margin-top: 2rem;
-  padding: 1rem 1.25rem;
-  max-width: none;
-  background: var(--stone);
-  border-left: 3px solid var(--gold-deep);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 3rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-block: 1.5rem;
+  border-block: 1px solid var(--line);
+}
+
+.offer p {
+  flex: 1 1 24rem;
+  max-width: 70ch;
 }
 
 /* ── Hasanamba ───────────────────────────────────────────── */
@@ -530,7 +545,6 @@ address span {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
-  border: 1px solid rgba(208, 170, 90, 0.55);
 }
 
 .distance-tag {
@@ -616,22 +630,28 @@ address span {
   margin-bottom: 0.75rem;
 }
 
-.trip-km {
-  font: 400 1.5rem/1 var(--display);
-  color: var(--gold-deep);
-}
-
 .trip-list strong {
-  font-weight: 600;
+  font: 400 1.35rem/1.2 var(--display);
 }
 
-.trip-list a > span:last-child {
+.trip-list a > span {
   color: var(--ink-soft);
   font-size: 0.95rem;
 }
 
+.trip-list a > .trip-km {
+  color: var(--gold-deep);
+}
+
+.trip-km::first-letter,
+.place-km::first-letter {
+  text-transform: uppercase;
+}
+
 .trip-list a:hover strong {
   text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
 }
 
@@ -652,8 +672,6 @@ address span {
   overflow-x: auto;
   scrollbar-width: none;
   cursor: grab;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 2.5%, #000 97.5%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 2.5%, #000 97.5%, transparent);
 }
 
 .marquee-scroller::-webkit-scrollbar {
@@ -694,7 +712,7 @@ address span {
   display: grid;
   place-items: center;
   background: transparent;
-  border: 1.5px solid currentColor;
+  border: 1px solid rgba(27, 24, 21, 0.35);
   border-radius: 50%;
   color: inherit;
   font: 400 1.15rem/1 var(--body);
@@ -711,8 +729,6 @@ address span {
 /* Photo rows: every photo the same height, its own width. */
 .photo-marquee {
   --photo-h: clamp(13rem, 30vw, 21rem);
-  max-width: 1600px;
-  margin-inline: auto;
 }
 
 .photo-marquee img {
@@ -723,7 +739,7 @@ address span {
   -webkit-user-drag: none;
 }
 
-.photo-marquee button {
+.photo-marquee .marquee-set button {
   display: block;
   padding: 0;
   border: 0;
@@ -731,8 +747,19 @@ address span {
   cursor: zoom-in;
 }
 
+/* The reviews run off the right edge of the screen, like the photo rows. */
+.reviews {
+  --edge: calc((100vw - min(100vw - 2 * var(--gutter), var(--wrap))) / 2);
+  overflow-x: clip;
+}
+
+.review-marquee {
+  margin-right: calc(-1 * var(--edge));
+}
+
 .review-marquee .marquee-nav {
   width: auto;
+  margin-right: var(--edge);
 }
 
 /* ── Home photo strip ────────────────────────────────────── */
@@ -803,18 +830,13 @@ address span {
 
 .comforts-photos {
   display: grid;
-  grid-template-columns: 1fr 1fr;
   gap: 1rem;
 }
 
 .comforts-photos img {
   width: 100%;
-  aspect-ratio: 3 / 4;
+  aspect-ratio: 3 / 2;
   object-fit: cover;
-}
-
-.comforts-photos img:last-child {
-  margin-top: 2.5rem;
 }
 
 .list-pair {
@@ -835,20 +857,8 @@ address span {
 }
 
 .tick-list li {
-  position: relative;
-  padding: 0.42rem 0 0.42rem 1.5rem;
+  padding-block: 0.5rem;
   border-bottom: 1px solid var(--line);
-}
-
-.tick-list li::before {
-  content: '';
-  position: absolute;
-  left: 0.1rem;
-  top: 0.95rem;
-  width: 0.5rem;
-  height: 0.5rem;
-  background: var(--gold);
-  transform: rotate(45deg);
 }
 
 /* ── Reviews ─────────────────────────────────────────────── */
@@ -915,32 +925,18 @@ address span {
   font-size: 1rem;
 }
 
-.review-who {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
 .review-who strong,
 .review-who small {
   display: block;
 }
 
+.review-who strong {
+  font-weight: 500;
+}
+
 .review-who small {
   color: var(--ink-soft);
   font-size: 0.875rem;
-}
-
-.monogram {
-  display: grid;
-  place-items: center;
-  width: 2.4rem;
-  height: 2.4rem;
-  border-radius: 50%;
-  background: var(--ink);
-  color: var(--paper);
-  font: 400 1.1rem var(--display);
-  flex: none;
 }
 
 /* ── Questions ───────────────────────────────────────────── */
@@ -975,7 +971,7 @@ address span {
   justify-content: space-between;
   gap: 1rem;
   padding-block: 1.1rem;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
   list-style: none;
 }
@@ -1020,8 +1016,6 @@ address span {
 
 .location-grid address {
   margin-top: 1.5rem;
-  padding-left: 1rem;
-  border-left: 3px solid var(--gold-deep);
 }
 
 .location-visual {
@@ -1079,8 +1073,14 @@ address span {
   align-items: center;
 }
 
-.room-detail.is-flipped .room-photos {
-  order: 2;
+@media (min-width: 901px) {
+  .room-detail.is-flipped .room-detail-grid {
+    grid-template-columns: minmax(0, 0.75fr) minmax(0, 1.25fr);
+  }
+
+  .room-detail.is-flipped .room-photos {
+    order: 2;
+  }
 }
 
 .room-photos > img {
@@ -1110,7 +1110,6 @@ address span {
 
 .room-meta {
   color: var(--gold-deep);
-  font-weight: 600;
 }
 
 .room-copy .btn {
@@ -1138,14 +1137,14 @@ address span {
 
 .place img {
   width: 100%;
-  max-height: 32rem;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
 }
 
 /* Where we have no photograph we may use, the place is shown from above. */
 .place-map {
   width: 100%;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 4 / 3;
   border: 0;
   background: var(--stone);
 }
@@ -1190,13 +1189,13 @@ address span {
 }
 
 .place-km {
-  font: 400 1.35rem var(--display);
   color: var(--gold-deep);
+  margin-bottom: 0.6rem;
 }
 
 .place h3 {
   font-size: clamp(1.5rem, 2.6vw, 2rem);
-  margin-block: 0.35rem 0.85rem;
+  margin-bottom: 0.35rem;
 }
 
 .place div > p:nth-of-type(2) {
@@ -1298,7 +1297,6 @@ address span {
   padding: clamp(1.25rem, 3vw, 2rem);
   background: var(--paper);
   border: 1px solid var(--line);
-  border-top: 3px solid var(--gold);
 }
 
 .enquiry label {
@@ -1408,9 +1406,6 @@ address span {
 .footer-logo {
   width: auto;
   height: 5.25rem;
-  padding: 0.55rem 0.9rem;
-  background: var(--paper);
-  border-radius: 3px;
 }
 
 .site-footer .kannada {
@@ -1427,7 +1422,7 @@ address span {
 }
 
 .site-footer h2 {
-  font: 600 0.95rem var(--body);
+  font-size: 1.2rem;
   color: var(--gold);
   margin-bottom: 0.75rem;
 }
@@ -1436,7 +1431,12 @@ address span {
   display: block;
   color: var(--paper);
   padding-block: 0.2rem;
-  text-decoration-color: rgba(255, 253, 250, 0.35);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
 }
 
 .site-footer address {
@@ -1480,7 +1480,9 @@ address span {
     grid-template-columns: none;
     grid-auto-columns: min(15rem, 62vw);
     overflow-x: auto;
-    padding-bottom: 1rem;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) 1rem;
+    scroll-padding-inline: var(--gutter);
     scroll-snap-type: x proximity;
   }
 
@@ -1563,12 +1565,16 @@ address span {
   }
 
 
-  .room-detail.is-flipped .room-photos {
-    order: 0;
+  .comforts-photos {
+    grid-template-columns: 1fr 1fr;
   }
 
-  .hasanamba-photo {
-    max-width: 26rem;
+  .comforts-photos img {
+    aspect-ratio: 1;
+  }
+
+  .review-marquee {
+    margin-left: calc(-1 * var(--edge));
   }
 
   .place {
@@ -1641,7 +1647,9 @@ address span {
     grid-auto-flow: column;
     grid-auto-columns: 74vw;
     overflow-x: auto;
-    padding-bottom: 0.75rem;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 0 var(--gutter) 0.75rem;
+    scroll-padding-inline: var(--gutter);
     scroll-snap-type: x proximity;
   }
 

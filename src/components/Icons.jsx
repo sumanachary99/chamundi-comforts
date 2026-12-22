@@ -46,12 +46,17 @@ export function MenuIcon({ open }) {
 
 const STAR = 'M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.31l-5.8 3.05 1.1-6.46-4.69-4.58 6.48-.94L12 2.5z';
 
-/** Five stars in one SVG; `count` of them are filled. */
+/** Five stars in one SVG, filled up to `count`, so 4.6 leaves the last one part empty. */
 export function Stars({ count = 5, label }) {
   return (
     <svg className="stars" viewBox="0 0 132 24" role="img" aria-label={label || `${count} out of 5 stars`}>
       {[0, 1, 2, 3, 4].map((i) => (
-        <path key={i} d={STAR} transform={`translate(${i * 27} 0)`} className={i < count ? 'star-on' : 'star-off'} />
+        <g key={i} transform={`translate(${i * 27} 0)`}>
+          <path d={STAR} className="star-off" />
+          <svg width={24 * Math.min(Math.max(count - i, 0), 1)} height="24">
+            <path d={STAR} className="star-on" />
+          </svg>
+        </g>
       ))}
     </svg>
   );

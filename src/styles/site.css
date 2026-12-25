@@ -6,6 +6,7 @@
 :root {
   --night: #16130f;
   --night-soft: #25201a;
+  --maroon: #4b1218;
   --gold: #c9a961;
   --gold-deep: #86672a;
   --ivory: #f7f5f0;
@@ -208,15 +209,17 @@ address span {
   color: var(--paper);
 }
 
-.hero .btn-ghost {
-  border-color: rgba(255, 255, 255, 0.7);
+.hero-call {
   color: var(--paper);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.4em;
 }
 
-.hero .btn-ghost:hover {
-  background: var(--paper);
-  border-color: var(--paper);
-  color: var(--ink);
+.hero-call:hover {
+  text-decoration-thickness: 2px;
 }
 
 /* ── Header ──────────────────────────────────────────────── */
@@ -296,9 +299,11 @@ address span {
 /* The words sit beside the photo, never on it, so the whole room is in view. */
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
-  min-height: min(84vh, 46rem);
-  background: var(--night);
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  /* Close to the photo's own shape, but always leaving the facts row in view. */
+  min-height: min(100svh - 11rem, 45vw);
+  /* The maroon of the logo and the bed runner in the photo. */
+  background: var(--maroon);
   color: var(--paper);
   overflow: hidden;
 }
@@ -309,7 +314,7 @@ address span {
   height: 100%;
   min-height: 0;
   object-fit: cover;
-  object-position: 20% 50%;
+  object-position: 100% 60%;
 }
 
 .hero-copy {
@@ -317,7 +322,7 @@ address span {
   align-self: center;
   padding-block: clamp(2.5rem, 5vw, 4rem);
   padding-left: max(var(--gutter), (100vw - var(--wrap)) / 2);
-  padding-right: clamp(1.5rem, 3.5vw, 3.5rem);
+  padding-right: clamp(1.25rem, 2.2vw, 2rem);
 }
 
 .hero-copy .kannada {
@@ -327,7 +332,7 @@ address span {
 }
 
 .hero h1 {
-  font-size: clamp(2.3rem, 3.5vw, 3.1rem);
+  font-size: clamp(2.3rem, 3.4vw, 3rem);
 }
 
 .hero-lede {
@@ -340,7 +345,8 @@ address span {
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.85rem;
+  align-items: center;
+  gap: 1.1rem 1.75rem;
   margin-top: 2rem;
 }
 

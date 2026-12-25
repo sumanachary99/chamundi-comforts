@@ -16,7 +16,7 @@ import { GOOGLE_RATING } from '../config/googleReviews';
 import HeroFilm from '../components/HeroFilm';
 import Marquee from '../components/Marquee';
 import Photo from '../components/Photo';
-import heroWide from '../assets/photos/suite-wide.webp';
+import heroWide from '../assets/photos/suite-hero.webp';
 import Reviews from '../components/Reviews';
 import { PinIcon, Stars } from '../components/Icons';
 
@@ -52,7 +52,7 @@ export default function HomePage() {
           className="hero-photo"
           src={heroWide}
           alt="A suite at Chamundi Comforts: king-size bed, two armchairs and warm cove lighting"
-          width="1448"
+          width="1404"
           height="1086"
           fetchPriority="high"
         />
@@ -72,7 +72,7 @@ export default function HomePage() {
             <a className="btn btn-dark" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
               Check availability
             </a>
-            <a className="btn btn-ghost" href={HOTEL.phoneHref}>
+            <a className="hero-call" href={HOTEL.phoneHref}>
               Call {HOTEL.phoneDisplay}
             </a>
           </div>

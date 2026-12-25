@@ -235,12 +235,12 @@
   "w": 1024,
   "h": 681
  },
- "places/agani-hills": {
-  "w": 1600,
-  "h": 1140
- },
  "places/mahamastakabhisheka": {
   "w": 1600,
   "h": 1067
+ },
+ "places/hulu-kolla": {
+  "w": 1024,
+  "h": 768
  }
 }

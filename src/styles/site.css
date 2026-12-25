@@ -293,46 +293,31 @@ address span {
 
 /* ── Hero ────────────────────────────────────────────────── */
 
+/* The words sit beside the photo, never on it, so the whole room is in view. */
 .hero {
-  position: relative;
   display: grid;
-  align-items: end;
-  min-height: min(88vh, 48rem);
+  grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+  min-height: min(84vh, 46rem);
   background: var(--night);
   color: var(--paper);
   overflow: hidden;
 }
 
-.hero-photo img {
-  position: absolute;
-  inset: 0;
+.hero-photo {
+  grid-area: 1 / 2;
   width: 100%;
   height: 100%;
+  min-height: 0;
   object-fit: cover;
-}
-
-/* The photo's left edge is a strip of bare wall; enlarge it just past that. */
-@media (min-width: 721px) {
-  .hero-photo img {
-    transform: scale(1.035);
-    transform-origin: 100% 50%;
-  }
-}
-
-/* Darkens the side the words sit on and leaves the room itself clear. */
-.hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(14, 11, 8, 0.84) 0%, rgba(14, 11, 8, 0.55) 42%, rgba(14, 11, 8, 0) 72%),
-    linear-gradient(0deg, rgba(14, 11, 8, 0.5), rgba(14, 11, 8, 0) 40%);
+  object-position: 20% 50%;
 }
 
 .hero-copy {
-  position: relative;
-  z-index: 1;
-  padding-block: clamp(7rem, 16vw, 11rem) clamp(2.5rem, 6vw, 4.5rem);
+  grid-area: 1 / 1;
+  align-self: center;
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+  padding-left: max(var(--gutter), (100vw - var(--wrap)) / 2);
+  padding-right: clamp(1.5rem, 3.5vw, 3.5rem);
 }
 
 .hero-copy .kannada {
@@ -342,7 +327,7 @@ address span {
 }
 
 .hero h1 {
-  max-width: 11em;
+  font-size: clamp(2.3rem, 3.5vw, 3.1rem);
 }
 
 .hero-lede {
@@ -690,8 +675,10 @@ address span {
   margin: 0;
   padding: 0 var(--gap) 0 0;
   display: flex;
+  justify-content: space-around;
   gap: var(--gap);
   flex: none;
+  min-width: 100%; /* a short row must still fill the screen, or the loop shows its end */
 }
 
 .marquee-set li {
@@ -726,15 +713,17 @@ address span {
   color: var(--paper);
 }
 
-/* Photo rows: every photo the same height, its own width. */
+/* Photo rows: about half the screen high, each photo its own width. On a phone
+   a wide photo is trimmed so the edge of the next one still shows. */
 .photo-marquee {
-  --photo-h: clamp(13rem, 30vw, 21rem);
+  --photo-h: clamp(18rem, 54svh, 36rem);
 }
 
 .photo-marquee img {
   height: var(--photo-h);
   width: auto;
-  max-width: none;
+  max-width: 84vw;
+  object-fit: cover;
   background: var(--stone);
   -webkit-user-drag: none;
 }
@@ -1540,8 +1529,21 @@ address span {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .hero::after {
-    background: linear-gradient(0deg, rgba(14, 11, 8, 0.92) 0%, rgba(14, 11, 8, 0.66) 55%, rgba(14, 11, 8, 0.38) 100%);
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .hero-photo {
+    grid-area: auto;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-position: 60% 50%;
+  }
+
+  .hero-copy {
+    grid-area: auto;
+    padding: 2rem var(--gutter) 2.5rem;
   }
 
   .stay-facts {

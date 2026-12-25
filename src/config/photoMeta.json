@@ -141,19 +141,19 @@
  },
  "places/shravanabelagola": {
   "w": 934,
-  "h": 1400
+  "h": 1120
  },
  "photos/facade-day": {
   "w": 924,
   "h": 1600
  },
  "places/bisle": {
-  "w": 1600,
-  "h": 1066
+  "w": 1200,
+  "h": 1600
  },
  "places/sakleshpur": {
   "w": 1600,
-  "h": 1066
+  "h": 1200
  },
  "places/kaginahare": {
   "w": 1600,
@@ -229,6 +229,14 @@
  },
  "places/hemavathi": {
   "w": 1600,
-  "h": 900
+  "h": 1200
+ },
+ "photos/non-ac-room": {
+  "w": 1600,
+  "h": 1200
+ },
+ "photos/chamundeshwari": {
+  "w": 1088,
+  "h": 1344
  }
 }

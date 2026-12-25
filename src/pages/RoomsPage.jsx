@@ -1,4 +1,4 @@
-import { HOTEL, HOTEL_SERVICES, IN_ROOM, ROOMS, whatsappLink } from '../config/site';
+import { EXTRA_BED, HOTEL, HOTEL_SERVICES, IN_ROOM, ROOMS, whatsappLink } from '../config/site';
 import Photo from '../components/Photo';
 
 export default function RoomsPage() {
@@ -9,7 +9,8 @@ export default function RoomsPage() {
           <h1>Rooms</h1>
           <p>
             Four kinds of room, all new: three air-conditioned and one Non-AC. Check-in is from {HOTEL.checkIn} and
-            check-out is by {HOTEL.checkOut}. The restaurant downstairs serves breakfast.
+            check-out is by {HOTEL.checkOut}. The restaurant downstairs serves breakfast.{' '}
+            {EXTRA_BED}
           </p>
         </div>
       </section>

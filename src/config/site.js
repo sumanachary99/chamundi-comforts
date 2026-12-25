@@ -51,7 +51,7 @@ export const STAY_FACTS = [
   { label: 'Check-out', value: HOTEL.checkOut },
   { label: 'Restaurant', value: 'In the building' },
   { label: 'Bus stand', value: 'Across the road' },
-  { label: 'Parking & Wi-Fi', value: 'Free' },
+  { label: 'Parking', value: 'Free' },
 ];
 
 export const ROOMS = [
@@ -62,12 +62,12 @@ export const ROOMS = [
     bed: 'One king-size bed',
     summary:
       'A quiet, air-conditioned room with a king-size bed, a full wardrobe and a writing desk by the window.',
-    photos: ['photos/double-wardrobe', 'photos/king-room', 'photos/double-bed', 'photos/room-tv'],
+    photos: ['photos/double-wardrobe', 'photos/king-room', 'photos/room-tv', 'photos/bathroom'],
     alts: [
       'Double room with a king-size bed, a full wardrobe and a desk in the window alcove',
       'Double room with a king-size bed, maroon runner and wooden headboard wall',
-      'Double bed made up with fresh towels',
       'Wall-mounted TV facing the bed, with the window alcove beyond',
+      'Washroom with a wash basin, shower and towel rack',
     ],
   },
   {
@@ -77,27 +77,27 @@ export const ROOMS = [
     bed: 'Two beds, side by side',
     summary:
       'Two beds in one room, so parents and children, or friends travelling together, stay under one roof without booking twice.',
-    photos: ['photos/twin-front', 'photos/family-room', 'photos/twin-room', 'photos/family-room-wide'],
+    photos: ['photos/twin-front', 'photos/family-room', 'photos/twin-room', 'photos/bathroom'],
     alts: [
       'Family room with two beds side by side under a lit feature wall',
       'Family room with a double bed and a single bed',
       'Two beds made up with maroon runners and cushions',
-      'Family room seen from the window, with the entrance beyond',
+      'Washroom with a wash basin, shower and towel rack',
     ],
   },
   {
     id: 'suite',
     name: 'Suite Room',
     sleeps: 'Sleeps 2',
-    bed: 'One king-size bed, a seating corner, a bathtub and a smart TV',
+    bed: 'One king-size bed, a seating corner and a bathtub',
     summary:
       'Our largest room, and the one with a bathtub. There is space to sit and talk, a long desk for the kettle and your laptop, and a hot soak waiting after a day of temples.',
-    photos: ['photos/suite-wide', 'photos/suite-bath', 'photos/tv-desk', 'photos/work-desk'],
+    photos: ['photos/suite-wide', 'photos/suite-bath', 'photos/work-desk', 'photos/amenity-tray'],
     alts: [
       'Suite room with a king-size bed, two armchairs, wardrobe and wall-mounted TV',
       'Suite bathroom with a bathtub, rain shower and lit mirror',
-      'Wall-mounted TV above the desk, with a kettle and a leather chair',
       'Leather chair at the in-room desk with kettle and water bottles',
+      'Chamundi Comforts toiletries on a tray beside the wash basin',
     ],
   },
   {
@@ -107,19 +107,28 @@ export const ROOMS = [
     bed: 'One queen-size bed',
     summary:
       'The same clean, new room without the air conditioning, and with a queen-size bed. Hassan stays mild for most of the year, so a fan is often all you need.',
-    photos: ['photos/towels'],
-    alts: ['Folded towels on a freshly made bed with a maroon runner'],
+    photos: ['photos/non-ac-room', 'photos/tv-desk', 'photos/bathroom', 'photos/towels'],
+    alts: [
+      'Queen-size bed with a maroon runner, a ceiling fan, a desk with a kettle and a wall-mounted TV',
+      'Wall-mounted TV beside the desk, with a kettle and a leather chair',
+      'Washroom with a wash basin, shower and towel rack',
+      'Folded towels on a freshly made bed with a maroon runner',
+    ],
   },
 ];
 
+export const EXTRA_BED = 'An extra bed can be added to any room on request, at an extra charge.';
+
 export const IN_ROOM = [
   'Air conditioning (except Non-AC rooms)',
-  'Free Wi-Fi',
-  'LED TV',
+  'Free Wi-Fi (except Non-AC rooms)',
+  'Smart TV',
   'Hot water, 24 hours',
   'Electric kettle with tea and coffee',
   'Bottled water and biscuits',
-  'Fresh towels and toiletries',
+  'Fresh towels and fresh bed linen',
+  'Soap, shampoo, dental kit, shaving kit and comb',
+  'Telephone to call reception',
   'Wardrobe and writing desk',
 ];
 
@@ -132,7 +141,7 @@ export const HOTEL_SERVICES = [
   'Laundry service',
   'Free parking',
   'CCTV in common areas',
-  'Cards and cash accepted',
+  'Cards, cash and all digital payments',
 ];
 
 // Questions guests ask before they book. Shown on the home page and given
@@ -140,7 +149,7 @@ export const HOTEL_SERVICES = [
 export const FAQ = [
   {
     q: 'Are unmarried couples allowed?',
-    a: 'Yes. Married and unmarried couples are both welcome, as long as each guest is 21 or older and carries a valid photo ID.',
+    a: 'Yes. Married and unmarried couples are both welcome, as long as each guest is 25 or older and carries a valid photo ID.',
   },
   {
     q: 'What ID do I need at check-in?',
@@ -167,16 +176,52 @@ export const FAQ = [
     a: 'Yes. Double, family and suite rooms are air-conditioned. We also have Non-AC rooms with a queen-size bed.',
   },
   {
+    q: 'Do you have a room for a family or group of four?',
+    a: 'Yes. Our Family Room has two beds side by side and sleeps up to 4 people in one room.',
+  },
+  {
+    q: 'Can an extra person stay in the room?',
+    a: 'Yes. An extra person is allowed at an extra charge, along with an extra bed. Ask for it when you book.',
+  },
+  {
+    q: 'Do you have rooms with a bathtub?',
+    a: 'Yes. Our Suite Rooms have a private bathtub.',
+  },
+  {
+    q: 'Do you have rooms with a balcony?',
+    a: 'Yes, on request. Tell us when you book, so that we can keep a balcony room for you.',
+  },
+  {
+    q: 'What toiletries do you provide?',
+    a: 'Soap, shampoo, a dental kit, a shaving kit, a comb and a tissue roll, along with fresh towels.',
+  },
+  {
+    q: 'Is there a telephone in the room?',
+    a: 'Yes. You can call reception from the telephone in your room.',
+  },
+  {
+    q: 'Is outside food allowed?',
+    a: 'Yes, you can bring in or order food from outside. Our family restaurant is also on the ground floor.',
+  },
+  {
+    q: 'Do you take bulk bookings for a marriage or an event?',
+    a: 'Yes. We take group bookings for marriages and other events, at a special price for the group. Send us your dates and the number of rooms.',
+  },
+  {
     q: 'Is there parking?',
     a: 'Yes, parking at the hotel is free for guests.',
   },
   {
     q: 'How can I pay?',
-    a: 'We accept cards and cash.',
+    a: 'We accept cash, cards and all digital modes of payment. International cards are accepted too.',
   },
   {
     q: 'Can you arrange a car for Belur, Halebidu or Sakleshpur?',
     a: 'Yes. Tell the front desk the evening before and we will arrange a car and driver for the day.',
+  },
+  {
+    q: 'Is the hotel a good stop on the way to Dharmasthala or Subrahmanya?',
+    a: 'Yes, it is a good place to break the journey. The highway is close, about a 2-minute drive from the hotel, so you can rest the night here and leave early in the morning.',
   },
   {
     q: 'What do I get for booking direct?',
@@ -294,7 +339,7 @@ export const PLACES = [
     drive: 'about 50 minutes',
     body: 'Where the plains end and the Ghats begin. Coffee, pepper and cardamom estates, open grass hills, and mist most mornings from June to January.',
     photo: 'places/sakleshpur',
-    alt: 'Mist rising between forested ridges of the Western Ghats near Sakleshpur',
+    alt: 'Jenkal Gudda, a green grass peak above forested slopes near Sakleshpur',
   },
   {
     id: 'bisle',
@@ -308,7 +353,7 @@ export const PLACES = [
     drive: 'about 2½ hours',
     body: 'A forest road through some of the thickest rainforest in the Ghats, ending at a viewpoint that looks across the hills of three districts. Go between October and February; in the monsoon the leeches get there first.',
     photo: 'places/bisle',
-    alt: 'Unbroken rainforest covering the slopes of Bisle reserve forest',
+    alt: 'A stream running over rocks under the trees inside Bisle reserve forest',
   },
   {
     id: 'kaginahare',
@@ -358,7 +403,7 @@ export const PLACES = [
     drive: 'about 50 minutes',
     body: 'The Hemavathi rises in the Western Ghats, passes under the bridge at Sakleshpur and widens into the backwaters around Shettihalli before it reaches Gorur. The riverbank at Sakleshpur is the easiest place to sit beside it, and the evening light there is worth the drive.',
     photo: 'places/hemavathi',
-    alt: 'The Hemavathi river winding between wooded banks at sunset',
+    alt: 'The Hemavathi river rushing over rocks between thickly wooded banks',
   },
 ];
 
@@ -370,19 +415,24 @@ export const GALLERY = [
     group: 'Rooms',
     alt: 'Double room with a king-size bed, wardrobe and window desk',
   },
-  { photo: 'photos/queen-wide', group: 'Rooms', alt: 'Room with a grey headboard wall, desk and wall-mounted TV' },
   { photo: 'photos/tv-desk', group: 'Rooms', alt: 'Wall-mounted TV above the desk, with a kettle and a leather chair' },
-  { photo: 'photos/suite-bath', group: 'Rooms', alt: 'Suite bathroom with a bathtub and rain shower' },
   { photo: 'photos/queen-front', group: 'Rooms', alt: 'Bed with a maroon runner and fresh towels, seen from the foot' },
   { photo: 'photos/family-room', group: 'Rooms', alt: 'Family room with a double and a single bed' },
-  { photo: 'photos/bathroom', group: 'Rooms', alt: 'Bathroom with a wash basin, rain shower and towel rack' },
   { photo: 'photos/king-room', group: 'Rooms', alt: 'Double room with king-size bed and maroon runner' },
-  { photo: 'photos/twin-room', group: 'Rooms', alt: 'Two beds with maroon cushions' },
   {
-    photo: 'photos/queen-room',
+    photo: 'photos/non-ac-room',
     group: 'Rooms',
-    alt: 'Room with a double bed, a textured headboard wall and full-length curtains',
+    alt: 'Non-AC room with a queen-size bed, a ceiling fan, a desk and a wall-mounted TV',
   },
+  { photo: 'photos/room-tv', group: 'Rooms', alt: 'Wall-mounted TV facing the bed' },
+  { photo: 'photos/suite-bath', group: 'Washrooms', alt: 'Suite washroom with a bathtub and rain shower' },
+  { photo: 'photos/bathroom', group: 'Washrooms', alt: 'Washroom with a wash basin, shower and towel rack' },
+  {
+    photo: 'photos/amenity-tray',
+    group: 'Washrooms',
+    alt: 'Chamundi Comforts toiletries on a tray beside the wash basin',
+  },
+  { photo: 'photos/towels', group: 'Washrooms', alt: 'Fresh towels folded on the bed' },
   {
     photo: 'photos/lobby-warm',
     group: 'Lobby & reception',
@@ -403,7 +453,6 @@ export const GALLERY = [
     group: 'Lobby & reception',
     alt: 'Reception desk with a lattice front and the elephant emblem',
   },
-  { photo: 'photos/lobby-wide', group: 'Lobby & reception', alt: 'Lobby seating area beside the reception desk' },
   {
     photo: 'photos/reception-emblem',
     group: 'Lobby & reception',
@@ -421,17 +470,11 @@ export const GALLERY = [
     alt: 'Tea corner with a kettle, cups, bottled water and a tray of snacks',
   },
   {
-    photo: 'photos/amenity-tray',
+    photo: 'photos/chamundeshwari',
     group: 'Details & the building',
-    alt: 'Chamundi Comforts toiletries on a tray beside the wash basin',
-  },
-  {
-    photo: 'photos/chamundi-idol',
-    group: 'Details & the building',
-    alt: 'Carved wooden idol of goddess Chamundeshwari with a flower urli',
+    alt: 'Carved wooden idol of goddess Chamundeshwari beside a brass urli of flowers',
   },
   { photo: 'photos/flower-urli', group: 'Details & the building', alt: 'Brass urli filled with marigolds and roses' },
-  { photo: 'photos/idol-full', group: 'Details & the building', alt: 'Chamundeshwari idol at the hotel entrance' },
   { photo: 'photos/shrine', group: 'Details & the building', alt: 'Decorated shrine with lamps and marigold garlands' },
   { photo: 'photos/work-desk', group: 'Details & the building', alt: 'Leather chair at the in-room desk' },
   { photo: 'photos/facade-night', group: 'Details & the building', alt: 'Chamundi Comforts lit up at night' },
@@ -461,7 +504,7 @@ export const HOME_STRIP = [
   'photos/corridor-warm',
   'photos/tea-corner',
   'photos/double-wardrobe',
-  'photos/chamundi-idol',
+  'photos/chamundeshwari',
   'photos/suite-bath',
   'photos/facade-night',
   'photos/flower-urli',
@@ -478,10 +521,10 @@ export const PHOTO_CREDITS = [
   { subject: 'Gommateshwara statue', author: 'Rohit14400', licence: 'CC BY-SA 4.0' },
   { subject: 'Shettihalli Rosary Church', author: 'Deepak TL', licence: 'CC BY-SA 4.0' },
   { subject: 'Manjarabad Fort', author: 'JakeerHussainVisuals', licence: 'CC BY-SA 4.0' },
-  { subject: 'Hills near Sakleshpur', author: 'Harshithh42', licence: 'CC BY-SA 4.0' },
-  { subject: 'Bisle reserve forest', author: 'Manu gangadhar', licence: 'CC BY-SA 4.0' },
+  { subject: 'Jenkal Gudda, Sakleshpur', author: 'L. Shyamal', licence: 'CC BY-SA 3.0' },
+  { subject: 'Bisle reserve forest', author: 'VivekMalleshappa', licence: 'CC BY-SA 4.0' },
   { subject: 'Kagenari forest', author: 'Kalyanvarma', licence: 'CC BY-SA 4.0' },
   { subject: 'Hemavathi dam, Gorur', author: 'Technofreak', licence: 'CC BY-SA 2.0' },
   { subject: 'Yagachi reservoir', author: 'Harijibhv', licence: 'CC BY-SA 3.0' },
-  { subject: 'Hemavathi river', author: 'Prashanth H R', licence: 'CC BY-SA 4.0' },
+  { subject: 'Hemavathi river', author: 'Mahesh216252', licence: 'CC BY-SA 4.0' },
 ];

@@ -48,7 +48,7 @@ export default function GalleryPage() {
         <div className="wrap">
           <h1>Gallery</h1>
           <p>
-            Rooms, the lobby and the small details of Chamundi Comforts. Tap any photo to see it larger.
+            Rooms, washrooms, the lobby and the small details of Chamundi Comforts. Tap any photo to see it larger.
           </p>
         </div>
       </section>
@@ -69,7 +69,7 @@ export default function GalleryPage() {
                   onClick={() => setOpenIndex(GALLERY.indexOf(item))}
                   aria-label={`View larger: ${item.alt}`}
                 >
-                  <Photo name={item.photo} alt={item.alt} sizes="420px" />
+                  <Photo name={item.photo} alt={item.alt} sizes="(max-width: 720px) 84vw, 720px" />
                 </button>
               )}
             />

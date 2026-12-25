@@ -12,7 +12,7 @@ const PAGE_SEO = {
   '/rooms': {
     title: 'Rooms and suites in Hassan | Chamundi Comforts',
     description:
-      'AC and Non-AC double rooms, family rooms and a suite with bathtub in Hassan, with free Wi-Fi, hot water and an in-house restaurant.',
+      'AC and Non-AC double rooms, family rooms and a suite with bathtub in Hassan, with smart TV, hot water and an in-house restaurant.',
   },
   '/explore': {
     title: 'Hasanamba Temple, Belur and Halebidu from Hassan | Chamundi Comforts',

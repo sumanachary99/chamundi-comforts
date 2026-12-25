@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import {
+  EXTRA_BED,
   FAQ,
   HASANAMBA,
   HOME_STRIP,
@@ -16,7 +17,6 @@ import HeroFilm from '../components/HeroFilm';
 import Marquee from '../components/Marquee';
 import Photo from '../components/Photo';
 import heroWide from '../assets/photos/suite-wide.webp';
-import heroTall from '../assets/photos/double-wardrobe.webp';
 import Reviews from '../components/Reviews';
 import { PinIcon, Stars } from '../components/Icons';
 
@@ -47,21 +47,22 @@ export default function HomePage() {
   return (
     <>
       <section className="hero">
-        <picture className="hero-photo">
-          <source media="(max-width: 720px)" srcSet={heroTall} />
-          <img
-            src={heroWide}
-            alt="A suite at Chamundi Comforts: king-size bed, two armchairs and warm cove lighting"
-            width="1448"
-            height="1086"
-            fetchPriority="high"
-          />
-        </picture>
-        <div className="wrap hero-copy">
+        <img
+          className="hero-photo"
+          src={heroWide}
+          alt="A suite at Chamundi Comforts: king-size bed, two armchairs and warm cove lighting"
+          width="1448"
+          height="1086"
+          fetchPriority="high"
+        />
+        <div className="hero-copy">
           <p className="kannada" lang="kn">
             {HOTEL.nameKannada}
           </p>
-          <h1>Temples by day. Comfort by night.</h1>
+          <h1>
+            Temples by day. <br />
+            Comfort by night.
+          </h1>
           <p className="hero-lede">
             A new hotel opposite Hassan’s KSRTC bus stand and a short auto ride from the railway station. Hasanamba
             Temple is about 1 km away; Belur and Halebidu are under an hour.
@@ -97,8 +98,7 @@ export default function HomePage() {
           <div className="section-head">
             <h2 id="rooms-title">Four ways to stay</h2>
             <p>
-              Every room comes with Wi-Fi and hot water round the clock, and the restaurant is downstairs. Pick the one
-              that fits who you are travelling with.
+              Every room has a smart TV and hot water round the clock, and the restaurant is downstairs. {EXTRA_BED}
             </p>
           </div>
           <div className="room-cards">
@@ -237,7 +237,7 @@ export default function HomePage() {
           label="Photos of the hotel"
           items={HOME_STRIP}
           itemKey={(item) => item.photo}
-          renderItem={(item) => <Photo name={item.photo} alt={item.alt} sizes="420px" />}
+          renderItem={(item) => <Photo name={item.photo} alt={item.alt} sizes="(max-width: 720px) 84vw, 720px" />}
         />
       </section>
 

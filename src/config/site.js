@@ -40,6 +40,7 @@ export function mapsLink(placeName) {
 }
 
 export const NAV = [
+  { to: '/', label: 'Home' },
   { to: '/rooms', label: 'Rooms' },
   { to: '/explore', label: 'Hasanamba & nearby' },
   { to: '/gallery', label: 'Gallery' },
@@ -143,7 +144,8 @@ export const HOTEL_SERVICES = [
   'Laundry service',
   'Free parking',
   'CCTV in common areas',
-  'Cards, cash and all digital payments',
+  'Cash and all digital payments',
+  'Indian and international cards accepted',
 ];
 
 // Questions guests ask before they book. Shown on the home page and given
@@ -200,6 +202,10 @@ export const FAQ = [
   {
     q: 'Is there a telephone in the room?',
     a: 'Yes. You can call reception from the telephone in your room.',
+  },
+  {
+    q: 'Is smoking allowed inside the room?',
+    a: 'No. All our rooms are non-smoking rooms.',
   },
   {
     q: 'Is outside food allowed?',

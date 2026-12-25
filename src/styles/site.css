@@ -259,6 +259,13 @@ address span {
   border-bottom: 2px solid transparent;
 }
 
+.site-nav svg {
+  width: 1.05em;
+  height: 1.05em;
+  margin-right: 0.4em;
+  vertical-align: -0.12em;
+}
+
 .site-nav a:hover,
 .site-nav a.active {
   border-bottom-color: var(--gold);
@@ -1494,6 +1501,26 @@ address span {
 
 /* ── Smaller screens ─────────────────────────────────────── */
 
+/* Keep the menu on one line on small laptops and tablets. */
+@media (max-width: 1260px) {
+  .header-row {
+    gap: 1rem;
+  }
+
+  .site-nav {
+    gap: 1.1rem;
+  }
+
+  .site-nav a {
+    font-size: 0.94rem;
+    white-space: nowrap;
+  }
+
+  .header-actions .btn {
+    padding: 0 1rem;
+  }
+}
+
 @media (max-width: 1100px) {
   .header-phone span {
     display: none;
@@ -1674,20 +1701,14 @@ address span {
     gap: 1.1rem;
   }
 
-  /* Four tall cards in a column is a lot of thumb; swipe them sideways instead. */
-  .room-cards {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: 84vw;
-    overflow-x: auto;
-    margin-inline: calc(-1 * var(--gutter));
-    padding: 0 var(--gutter) 0.75rem;
-    scroll-padding-inline: var(--gutter);
-    scroll-snap-type: x proximity;
+  /* Two by two, so all four rooms are in view without swiping. */
+  .room-card-text {
+    margin-top: 0.7rem;
+    font-size: 0.9rem;
   }
 
-  .room-card {
-    scroll-snap-align: start;
+  .room-card-text strong {
+    font-size: 1.25rem;
   }
 
   .footer-grid {

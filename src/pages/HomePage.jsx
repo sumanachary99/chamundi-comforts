@@ -109,7 +109,7 @@ export default function HomePage() {
                   name={room.photos[0]}
                   alt={room.alts[0]}
                   cropFrom={room.cropFrom}
-                  sizes="(max-width: 720px) 84vw, (max-width: 1260px) 48vw, 580px"
+                  sizes="(max-width: 1260px) 48vw, 580px"
                 />
                 <span className="room-card-text">
                   <strong>{room.name}</strong>
@@ -261,7 +261,7 @@ export default function HomePage() {
             <h2 id="comforts-title">The small things are already in the room</h2>
             <p>
               Guests tell us it is the details they remember: a kettle and tea waiting on the desk, a spotless bathroom,
-              someone at the front desk whatever time the bus gets in.
+              and someone at the front desk to welcome you at any hour, day or night.
             </p>
             <div className="list-pair">
               <div>

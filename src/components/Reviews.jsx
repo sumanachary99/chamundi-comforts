@@ -2,6 +2,12 @@ import { GOOGLE_RATING, REVIEWS } from '../config/googleReviews';
 import { Stars } from './Icons';
 import Marquee from './Marquee';
 
+/** "Rajesh Acharya Dolpady" becomes "RD": first and last name only. */
+function initials(name) {
+  const words = name.split(' ');
+  return words[0][0] + words[words.length - 1][0];
+}
+
 /** The Google rating beside a slowly moving row of real reviews. */
 export default function Reviews() {
   return (
@@ -32,11 +38,16 @@ export default function Reviews() {
               <Stars count={r.rating} />
               <blockquote>{r.text}</blockquote>
               <figcaption className="review-who">
-                <strong>{r.name}</strong>
-                <small>
-                  {r.trip ? `${r.trip}, ` : ''}
-                  {r.when}
-                </small>
+                <span className="review-badge" aria-hidden="true">
+                  {initials(r.name)}
+                </span>
+                <span>
+                  <strong>{r.name}</strong>
+                  <small>
+                    {r.trip ? `${r.trip}, ` : ''}
+                    {r.when}
+                  </small>
+                </span>
               </figcaption>
             </figure>
           )}

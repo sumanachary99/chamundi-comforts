@@ -364,8 +364,10 @@ export const PLACES = [
   },
   {
     id: 'kaginahare',
-    // A traveller's public Instagram post, shown through Instagram's own embed.
-    instagramPost: 'DMky3tDJRgT',
+    // pra_tix's reel of the fort, through Instagram's own embed. It stands in
+    // for the photo on the Explore page, as no free photo of the fort exists.
+    instagramPost: 'DBLzPXlPCxJ',
+    instagramFirst: true,
     map: 'Kaginahare, Karnataka',
     kind: 'hills',
     name: 'Kaginahare',

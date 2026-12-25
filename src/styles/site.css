@@ -928,6 +928,25 @@ address span {
   font-size: 1rem;
 }
 
+.review-who {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.review-badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--maroon);
+  color: var(--paper);
+  font: 400 1rem/1 var(--display);
+  letter-spacing: 0.04em;
+}
+
 .review-who strong,
 .review-who small {
   display: block;
@@ -1179,9 +1198,11 @@ address span {
 }
 
 .insta-frame {
+  /* Tall enough at this width for the whole post, so nothing is cut off. */
   flex: 0 0 100%;
-  max-width: 25rem;
-  height: 40rem;
+  width: 100%;
+  max-width: 26rem;
+  height: min(45.75rem, 125vw + 11rem);
   border: 1px solid var(--line);
   background: var(--paper);
 }

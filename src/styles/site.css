@@ -375,7 +375,8 @@ address span {
 
 .hero-film {
   position: relative;
-  aspect-ratio: 9 / 14;
+  /* The film's own shape, so nothing is cut off. */
+  aspect-ratio: 9 / 16;
   background: var(--night-soft);
 }
 
@@ -1028,13 +1029,13 @@ address span {
 /* The walk in from the street, beside the map. */
 .location-visual .hero-film {
   flex: none;
-  height: clamp(16rem, 34vw, 24rem);
+  height: clamp(19rem, 38vw, 29rem);
 }
 
 .location-visual iframe {
   flex: 1;
   min-width: 0;
-  height: clamp(16rem, 34vw, 24rem);
+  height: clamp(19rem, 38vw, 29rem);
   border: 0;
   background: var(--stone);
 }

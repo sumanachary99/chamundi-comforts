@@ -1,5 +1,5 @@
 import { HASANAMBA, PLACES, mapsLink, whatsappLink } from '../config/site';
-import InstagramPost, { InstagramFrame } from '../components/InstagramPost';
+import InstagramPost from '../components/InstagramPost';
 import Photo from '../components/Photo';
 import { PinIcon } from '../components/Icons';
 
@@ -14,9 +14,7 @@ function PlaceSection({ kind, title, intro }) {
         <div className="place-list">
           {PLACES.filter((place) => place.kind === kind).map((place) => (
             <article key={place.id} id={place.id} className="place">
-              {place.instagramFirst ? (
-                <InstagramFrame id={place.instagramPost} placeName={place.name} />
-              ) : place.photo ? (
+              {place.photo ? (
                 <a
                   href={mapsLink(place.map)}
                   target="_blank"
@@ -47,15 +45,13 @@ function PlaceSection({ kind, title, intro }) {
                   {place.distance}, {place.drive}
                 </p>
                 <p>{place.body}</p>
-                {place.photoNote && !place.instagramFirst ? <p className="photo-note">{place.photoNote}</p> : null}
+                {place.photoNote ? <p className="photo-note">{place.photoNote}</p> : null}
                 <div className="place-links">
                   <a href={mapsLink(place.map)} target="_blank" rel="noopener noreferrer">
                     <PinIcon />
                     Open in Google Maps
                   </a>
-                  {place.instagramPost && !place.instagramFirst ? (
-                    <InstagramPost id={place.instagramPost} placeName={place.name} />
-                  ) : null}
+                  {place.instagramPost ? <InstagramPost id={place.instagramPost} placeName={place.name} /> : null}
                 </div>
               </div>
             </article>

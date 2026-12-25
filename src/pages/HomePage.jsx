@@ -108,7 +108,8 @@ export default function HomePage() {
                 <Photo
                   name={room.photos[0]}
                   alt={room.alts[0]}
-                  sizes="(max-width: 720px) 100vw, (max-width: 1100px) 50vw, 300px"
+                  cropFrom={room.cropFrom}
+                  sizes="(max-width: 720px) 84vw, (max-width: 1260px) 48vw, 580px"
                 />
                 <span className="room-card-text">
                   <strong>{room.name}</strong>

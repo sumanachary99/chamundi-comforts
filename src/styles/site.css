@@ -459,8 +459,8 @@ address span {
 
 .room-cards {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: clamp(1rem, 2vw, 1.5rem);
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(1.75rem, 3.5vw, 2.75rem) clamp(1rem, 2vw, 1.5rem);
 }
 
 .room-card {
@@ -473,7 +473,8 @@ address span {
 .room-card img {
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 5;
+  /* The shape the room photos were taken in, so no bed is cut off. */
+  aspect-ratio: 4 / 3;
   object-fit: cover;
 }
 
@@ -1099,7 +1100,7 @@ address span {
 
 .room-thumbs img {
   width: 100%;
-  aspect-ratio: 1;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
 }
 
@@ -1574,10 +1575,6 @@ address span {
     border-bottom: 0;
   }
 
-  .room-cards {
-    grid-template-columns: 1fr 1fr;
-  }
-
 
   .comforts-photos {
     grid-template-columns: 1fr 1fr;
@@ -1659,7 +1656,7 @@ address span {
   .room-cards {
     grid-template-columns: none;
     grid-auto-flow: column;
-    grid-auto-columns: 74vw;
+    grid-auto-columns: 84vw;
     overflow-x: auto;
     margin-inline: calc(-1 * var(--gutter));
     padding: 0 var(--gutter) 0.75rem;

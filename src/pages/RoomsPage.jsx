@@ -19,7 +19,13 @@ export default function RoomsPage() {
         <section key={room.id} id={room.id} className={`section room-detail${i % 2 ? ' is-flipped' : ''}`}>
           <div className="wrap room-detail-grid">
             <div className="room-photos">
-              <Photo name={room.photos[0]} alt={room.alts[0]} sizes="(max-width: 900px) 100vw, 55vw" eager={i === 0} />
+              <Photo
+                name={room.photos[0]}
+                alt={room.alts[0]}
+                cropFrom={room.cropFrom}
+                sizes="(max-width: 900px) 100vw, 55vw"
+                eager={i === 0}
+              />
               <div className="room-thumbs">
                 {room.photos.slice(1).map((photo, j) => (
                   <Photo key={photo} name={photo} alt={room.alts[j + 1]} sizes="(max-width: 900px) 33vw, 18vw" />

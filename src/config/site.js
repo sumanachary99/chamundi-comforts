@@ -62,6 +62,8 @@ export const ROOMS = [
     bed: 'One king-size bed',
     summary:
       'A quiet, air-conditioned room with a king-size bed, a full wardrobe and a writing desk by the window.',
+    // A tall photo in a wide frame: keep the whole bed in view, not the ceiling.
+    cropFrom: '50% 88%',
     photos: ['photos/double-wardrobe', 'photos/king-room', 'photos/room-tv', 'photos/bathroom'],
     alts: [
       'Double room with a king-size bed, a full wardrobe and a desk in the window alcove',
@@ -92,12 +94,12 @@ export const ROOMS = [
     bed: 'One king-size bed, a seating corner and a bathtub',
     summary:
       'Our largest room, and the one with a bathtub. There is space to sit and talk, a long desk for the kettle and your laptop, and a hot soak waiting after a day of temples.',
-    photos: ['photos/suite-wide', 'photos/suite-bath', 'photos/work-desk', 'photos/amenity-tray'],
+    photos: ['photos/suite-wide', 'photos/suite-bath', 'photos/work-desk', 'photos/tea-corner'],
     alts: [
       'Suite room with a king-size bed, two armchairs, wardrobe and wall-mounted TV',
       'Suite bathroom with a bathtub, rain shower and lit mirror',
       'Leather chair at the in-room desk with kettle and water bottles',
-      'Chamundi Comforts toiletries on a tray beside the wash basin',
+      'Kettle, cups, water bottles and snacks on the in-room desk',
     ],
   },
   {

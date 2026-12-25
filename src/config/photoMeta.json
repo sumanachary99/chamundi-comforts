@@ -155,10 +155,6 @@
   "w": 1600,
   "h": 1200
  },
- "places/kaginahare": {
-  "w": 1600,
-  "h": 1200
- },
  "photos/queen-room": {
   "w": 1600,
   "h": 1200
@@ -242,5 +238,9 @@
  "places/shiva": {
   "w": 1024,
   "h": 681
+ },
+ "places/agani-hills": {
+  "w": 1600,
+  "h": 1140
  }
 }

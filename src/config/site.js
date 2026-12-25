@@ -371,8 +371,10 @@ export const PLACES = [
     distance: 'about 75 km',
     drive: 'about 2 hours',
     body: 'A quiet village deep in the Kagenari forest beyond Sakleshpur. A short climb leads to the ruins of a hill fort and a view of unbroken green. The road is narrow, so keep a full day for it.',
-    photo: 'places/kaginahare',
-    alt: 'The Kempuhole river running through the Kagenari forest, seen from the air',
+    photo: 'places/agani-hills',
+    alt: 'Grass hills and forest valleys seen from Agani peak, near Sakleshpur',
+    // Not taken at Kaginahare, so the card says so.
+    photoNote: 'Photo: Agani peak, near Sakleshpur',
   },
   {
     id: 'gorur',
@@ -529,7 +531,7 @@ export const PHOTO_CREDITS = [
   { subject: 'Jenkal Gudda, Sakleshpur', author: 'L. Shyamal', licence: 'CC BY-SA 3.0' },
   { subject: 'Bisle reserve forest', author: 'VivekMalleshappa', licence: 'CC BY-SA 4.0' },
   { subject: 'Shiva statue, Murudeshwar', author: 'thejasp', licence: 'CC BY 2.0, Flickr' },
-  { subject: 'Kagenari forest', author: 'Kalyanvarma', licence: 'CC BY-SA 4.0' },
+  { subject: 'View from Agani peak, Sakleshpur', author: 'Shanmugamp7', licence: 'CC BY-SA 4.0' },
   { subject: 'Hemavathi dam, Gorur', author: 'Technofreak', licence: 'CC BY-SA 2.0' },
   { subject: 'Yagachi reservoir', author: 'Harijibhv', licence: 'CC BY-SA 3.0' },
   { subject: 'Hemavathi river', author: 'Mahesh216252', licence: 'CC BY-SA 4.0' },

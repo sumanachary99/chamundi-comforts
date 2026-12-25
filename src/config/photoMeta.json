@@ -238,5 +238,9 @@
  "photos/chamundeshwari": {
   "w": 1088,
   "h": 1344
+ },
+ "places/shiva": {
+  "w": 1024,
+  "h": 681
  }
 }

@@ -45,6 +45,7 @@ function PlaceSection({ kind, title, intro }) {
                   {place.distance}, {place.drive}
                 </p>
                 <p>{place.body}</p>
+                {place.photoNote ? <p className="photo-note">{place.photoNote}</p> : null}
                 <div className="place-links">
                   <a href={mapsLink(place.map)} target="_blank" rel="noopener noreferrer">
                     <PinIcon />

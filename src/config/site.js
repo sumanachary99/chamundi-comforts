@@ -326,6 +326,11 @@ export const PLACES = [
     drive: 'about 30 minutes',
     body: 'A grass hill just outside Hassan, with wind turbines along the ridge and a Shiva temple at the top. Kannada film fans know it from Premada Oorali, which was shot here. Go for sunrise or sunset, and ask at the front desk first: entry is sometimes restricted when the crowds get large.',
     map: 'Seege Gudda, Hassan, Karnataka',
+    photo: 'places/shiva',
+    alt: 'The Shiva statue at Murudeshwar, against an evening sky',
+    // Not taken at Seege Gudda, so the card says so.
+    photoNote: 'Photo: Shiva statue at Murudeshwar',
+    cropFrom: 'right',
   },
   {
     id: 'sakleshpur',
@@ -511,7 +516,7 @@ export const HOME_STRIP = [
   'photos/amenity-tray',
 ].map((photo) => GALLERY.find((item) => item.photo === photo));
 
-// Photos of places we did not take ourselves. All from Wikimedia Commons
+// Photos of places we did not take ourselves. From Wikimedia Commons and Flickr
 // under the licence shown; the licence asks for this credit to be kept.
 export const PHOTO_CREDITS = [
   { subject: 'Hasanamba Temple (front)', author: 'Kishore328', licence: 'CC0' },
@@ -523,6 +528,7 @@ export const PHOTO_CREDITS = [
   { subject: 'Manjarabad Fort', author: 'JakeerHussainVisuals', licence: 'CC BY-SA 4.0' },
   { subject: 'Jenkal Gudda, Sakleshpur', author: 'L. Shyamal', licence: 'CC BY-SA 3.0' },
   { subject: 'Bisle reserve forest', author: 'VivekMalleshappa', licence: 'CC BY-SA 4.0' },
+  { subject: 'Shiva statue, Murudeshwar', author: 'thejasp', licence: 'CC BY 2.0, Flickr' },
   { subject: 'Kagenari forest', author: 'Kalyanvarma', licence: 'CC BY-SA 4.0' },
   { subject: 'Hemavathi dam, Gorur', author: 'Technofreak', licence: 'CC BY-SA 2.0' },
   { subject: 'Yagachi reservoir', author: 'Harijibhv', licence: 'CC BY-SA 3.0' },

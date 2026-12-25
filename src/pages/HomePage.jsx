@@ -35,6 +35,7 @@ function TripList({ kind, children }) {
             <strong>{place.name}</strong>
             <span>{place.what}</span>
             <span className="trip-km">{place.distance}</span>
+            {place.photoNote ? <span className="photo-note">{place.photoNote}</span> : null}
           </Link>
         </li>
       ))}

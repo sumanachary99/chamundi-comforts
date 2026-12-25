@@ -628,6 +628,12 @@ address span {
   color: var(--gold-deep);
 }
 
+.trip-list a > .photo-note,
+.photo-note {
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}
+
 .trip-km::first-letter,
 .place-km::first-letter {
   text-transform: uppercase;

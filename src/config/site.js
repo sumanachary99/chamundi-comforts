@@ -65,10 +65,10 @@ export const ROOMS = [
       'A quiet, air-conditioned room with a king-size bed, a full wardrobe and a writing desk by the window.',
     // A tall photo in a wide frame: keep the whole bed in view, not the ceiling.
     cropFrom: '50% 88%',
-    photos: ['photos/double-wardrobe', 'photos/king-room', 'photos/room-tv', 'photos/bathroom'],
+    photos: ['photos/double-wardrobe', 'photos/double-bed', 'photos/room-tv', 'photos/bathroom'],
     alts: [
       'Double room with a king-size bed, a full wardrobe and a desk in the window alcove',
-      'Double room with a king-size bed, maroon runner and wooden headboard wall',
+      'Double room bed with a maroon runner and fresh towels, and the air conditioner on the wall beside it',
       'Wall-mounted TV facing the bed, with the window alcove beyond',
       'Washroom with a wash basin, shower and towel rack',
     ],

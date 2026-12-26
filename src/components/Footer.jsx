@@ -58,7 +58,7 @@ export default function Footer() {
           <summary>Photo credits</summary>
           <p>
             Hotel photographs and film belong to {HOTEL.name}. These photographs of nearby places are from Wikimedia
-            Commons and Flickr, some cropped or colour-corrected:{' '}
+            Commons, some cropped or colour-corrected:{' '}
             {PHOTO_CREDITS.map((c, i) => (
               <span key={c.subject}>
                 {c.subject} by {c.author} ({c.licence}){i < PHOTO_CREDITS.length - 1 ? '; ' : '.'}

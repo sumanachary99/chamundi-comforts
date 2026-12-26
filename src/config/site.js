@@ -337,7 +337,6 @@ export const PLACES = [
     // Supplied as a screenshot, photographer not known, so it is not in PHOTO_CREDITS.
     photo: 'places/seege-gudda',
     alt: 'The seated Shiva statue at Seege Gudda, with a Nandi beside it and the green hill behind',
-    cropFrom: 'left',
   },
   {
     id: 'sakleshpur',
@@ -364,8 +363,10 @@ export const PLACES = [
     distance: 'about 95 km',
     drive: 'about 2½ hours',
     body: 'A forest road through some of the thickest rainforest in the Ghats, ending at a viewpoint that looks across the hills of three districts. Go between October and February; in the monsoon the leeches get there first.',
-    photo: 'places/bisle',
-    alt: 'A stream running over rocks under the trees inside Bisle reserve forest',
+    // From My Holiday Happiness's Bisle Ghat page; which waterfall it is, and permission, not confirmed.
+    photo: 'places/bisle-falls',
+    alt: 'A wide waterfall in the forest, falling over dark rocks',
+    photoNote: 'Photo: My Holiday Happiness',
   },
   {
     id: 'kaginahare',
@@ -378,10 +379,10 @@ export const PLACES = [
     distance: 'about 75 km',
     drive: 'about 2 hours',
     body: 'A quiet village deep in the Kagenari forest beyond Sakleshpur. A short climb leads to the ruins of a hill fort and a view of unbroken green. The road is narrow, so keep a full day for it.',
-    photo: 'places/hulu-kolla',
-    alt: 'A trekking trail over green hills in the morning mist at Hulu Kolla, Sakleshpur',
-    // Not taken at Kaginahare, so the card says so.
-    photoNote: 'Photo: Hulu Kolla trail, Sakleshpur',
+    // From facebook.com/SundaraKarnatakaa/posts/1638350143018285; permission not yet asked.
+    photo: 'places/kaginahare',
+    alt: 'Kaginahare from the air: the small hill fort, a winding red track and green hills under low cloud',
+    photoNote: 'Photo: Sundara Karnataka, Facebook',
   },
   {
     id: 'gorur',
@@ -525,7 +526,7 @@ export const HOME_STRIP = [
   'photos/amenity-tray',
 ].map((photo) => GALLERY.find((item) => item.photo === photo));
 
-// Photos of places we did not take ourselves. From Wikimedia Commons and Flickr
+// Photos of places we did not take ourselves. From Wikimedia Commons
 // under the licence shown; the licence asks for this credit to be kept.
 export const PHOTO_CREDITS = [
   { subject: 'Hasanamba Temple (front)', author: 'Kishore328', licence: 'CC0' },
@@ -536,8 +537,6 @@ export const PHOTO_CREDITS = [
   { subject: 'Shettihalli Rosary Church', author: 'Deepak TL', licence: 'CC BY-SA 4.0' },
   { subject: 'Manjarabad Fort', author: 'JakeerHussainVisuals', licence: 'CC BY-SA 4.0' },
   { subject: 'Jenkal Gudda, Sakleshpur', author: 'L. Shyamal', licence: 'CC BY-SA 3.0' },
-  { subject: 'Bisle reserve forest', author: 'VivekMalleshappa', licence: 'CC BY-SA 4.0' },
-  { subject: 'Hulu Kolla, Sakleshpur', author: 'solarisgirl', licence: 'CC BY-SA 2.0, Flickr' },
   { subject: 'Hemavathi dam, Gorur', author: 'Technofreak', licence: 'CC BY-SA 2.0' },
   { subject: 'Yagachi reservoir', author: 'Harijibhv', licence: 'CC BY-SA 3.0' },
   { subject: 'Hemavathi river', author: 'Mahesh216252', licence: 'CC BY-SA 4.0' },

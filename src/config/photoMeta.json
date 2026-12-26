@@ -143,9 +143,9 @@
   "w": 924,
   "h": 1600
  },
- "places/bisle": {
-  "w": 1200,
-  "h": 1600
+ "places/bisle-falls": {
+  "w": 1000,
+  "h": 746
  },
  "places/sakleshpur": {
   "w": 1600,
@@ -232,15 +232,15 @@
   "h": 1344
  },
  "places/seege-gudda": {
-  "w": 1080,
-  "h": 908
+  "w": 1176,
+  "h": 900
  },
  "places/mahamastakabhisheka": {
   "w": 1600,
   "h": 1067
  },
- "places/hulu-kolla": {
-  "w": 1024,
-  "h": 768
+ "places/kaginahare": {
+  "w": 1284,
+  "h": 963
  }
 }

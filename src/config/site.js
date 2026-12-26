@@ -334,11 +334,10 @@ export const PLACES = [
     drive: 'about 30 minutes',
     body: 'A grass hill just outside Hassan, with wind turbines along the ridge and a Shiva temple at the top. Kannada film fans know it from Premada Oorali, which was shot here. Go for sunrise or sunset, and ask at the front desk first: entry is sometimes restricted when the crowds get large.',
     map: 'Seege Gudda, Hassan, Karnataka',
-    photo: 'places/shiva',
-    alt: 'The Shiva statue at Murudeshwar, against an evening sky',
-    // Not taken at Seege Gudda, so the card says so.
-    photoNote: 'Photo: Shiva statue at Murudeshwar',
-    cropFrom: 'right',
+    // Supplied as a screenshot, photographer not known, so it is not in PHOTO_CREDITS.
+    photo: 'places/seege-gudda',
+    alt: 'The seated Shiva statue at Seege Gudda, with a Nandi beside it and the green hill behind',
+    cropFrom: 'left',
   },
   {
     id: 'sakleshpur',
@@ -538,7 +537,6 @@ export const PHOTO_CREDITS = [
   { subject: 'Manjarabad Fort', author: 'JakeerHussainVisuals', licence: 'CC BY-SA 4.0' },
   { subject: 'Jenkal Gudda, Sakleshpur', author: 'L. Shyamal', licence: 'CC BY-SA 3.0' },
   { subject: 'Bisle reserve forest', author: 'VivekMalleshappa', licence: 'CC BY-SA 4.0' },
-  { subject: 'Shiva statue, Murudeshwar', author: 'thejasp', licence: 'CC BY 2.0, Flickr' },
   { subject: 'Hulu Kolla, Sakleshpur', author: 'solarisgirl', licence: 'CC BY-SA 2.0, Flickr' },
   { subject: 'Hemavathi dam, Gorur', author: 'Technofreak', licence: 'CC BY-SA 2.0' },
   { subject: 'Yagachi reservoir', author: 'Harijibhv', licence: 'CC BY-SA 3.0' },

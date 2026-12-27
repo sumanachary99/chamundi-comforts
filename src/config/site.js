@@ -397,6 +397,19 @@ export const PLACES = [
     photoNote: 'Photo: Sundara Karnataka, Facebook',
   },
   {
+    id: 'haluvagilu',
+    map: 'Haluvagilu Waterfalls, Hassan, Karnataka',
+    kind: 'water',
+    name: 'Haluvagilu Falls',
+    what: 'River weir close to town',
+    distance: 'about 7 km',
+    drive: 'about 15 minutes',
+    body: 'The closest water to the hotel. A long, curved weir crosses the river here, and after good rain the whole width of it turns white. It is best in and just after the monsoon, when the flow is strong. Enjoy it from the bank: the stone is slippery.',
+    // Forwarded by the client, photographer not known, so it is not in PHOTO_CREDITS.
+    photo: 'places/haluvagilu',
+    alt: 'The river spilling over the long curved weir at Haluvagilu under monsoon clouds',
+  },
+  {
     id: 'gorur',
     map: 'Gorur Dam, Hassan, Karnataka',
     kind: 'water',
@@ -407,6 +420,19 @@ export const PLACES = [
     body: 'The dam that holds back the Hemavathi, south of Hassan. Come between July and September, when the reservoir is full and the gates are opened: the water drops in white sheets and the spray reaches the viewing area. There is a garden below for the quieter months.',
     photo: 'places/gorur',
     alt: 'Water pouring through the open gates of the Hemavathi dam at Gorur',
+  },
+  {
+    id: 'konapura',
+    map: 'Sri Ranganatha Swamy Temple, Konapura Betta, Gorur, Karnataka',
+    kind: 'water',
+    name: 'Konapura',
+    what: 'Sri Ranganatha Swamy island temple',
+    distance: 'about 22 km',
+    drive: 'about 35 minutes',
+    body: 'A small temple to Sri Ranganatha on a wooded island in the Hemavathi backwaters, close to Gorur Dam. A single narrow road runs out to it with water on both sides, and steps lead up through the trees. Google lists it as open from 11 AM to 5 PM, so see it on the same trip as the dam.',
+    // Forwarded by the client, photographer not known, so it is not in PHOTO_CREDITS.
+    photo: 'places/konapura',
+    alt: 'Sri Ranganatha Swamy Temple on its wooded island near Gorur, with one straight road across the water',
   },
   {
     id: 'yagachi',

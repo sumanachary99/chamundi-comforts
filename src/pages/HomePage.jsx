@@ -264,20 +264,7 @@ export default function HomePage() {
               carry a jacket: it is cooler up there than in Hassan.
             </p>
           </div>
-          <TripList kind="hills" />
-        </div>
-      </section>
-
-      <section className="section hills" aria-labelledby="water-title">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="water-title">Two dams and a river, all within the hour</h2>
-            <p>
-              The Hemavathi and the Yagachi both run through this district. Go when the monsoon has filled them, from
-              July to September, and you will see the dam gates open.
-            </p>
-          </div>
-          <TripList kind="water">
+          <TripList kind="hills">
             <li className="trip-ask">
               <a
                 href={whatsappLink('Hello Chamundi Comforts, I would like to arrange a car and driver for a day trip.')}
@@ -290,6 +277,19 @@ export default function HomePage() {
               </a>
             </li>
           </TripList>
+        </div>
+      </section>
+
+      <section className="section hills" aria-labelledby="water-title">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="water-title">Dams, falls and an island temple, all within the hour</h2>
+            <p>
+              The Hemavathi and the Yagachi both run through this district. Go when the monsoon has filled them, from
+              July to September, and you will see the dam gates open.
+            </p>
+          </div>
+          <TripList kind="water" />
         </div>
       </section>
 

@@ -3,9 +3,9 @@ import film from '../assets/video/hero.mp4';
 import poster from '../assets/video/hero-poster.webp';
 
 /**
- * An 18-second silent walk through the hotel. The poster paints at once; the
- * 2.5 MB film is only requested after the page has finished loading, and not
- * at all for visitors who ask for reduced motion or are on data-saver.
+ * A 42-second silent walk through the hotel, most of it in the rooms. The 5 MB
+ * film is only requested when the visitor scrolls near it, and not at all for
+ * visitors who ask for reduced motion or are on data-saver.
  */
 export default function HeroFilm() {
   const ref = useRef(null);
@@ -17,13 +17,16 @@ export default function HeroFilm() {
     const saveData = navigator.connection?.saveData;
     if (reduced || saveData) return undefined;
 
-    const start = () => setAllowed(true);
-    if (document.readyState === 'complete') {
-      start();
-      return undefined;
-    }
-    window.addEventListener('load', start, { once: true });
-    return () => window.removeEventListener('load', start);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setAllowed(true);
+        observer.disconnect();
+      },
+      { rootMargin: '600px' },
+    );
+    observer.observe(ref.current);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -55,7 +58,7 @@ export default function HeroFilm() {
         preload="none"
         width="720"
         height="1280"
-        aria-label="A walk through Chamundi Comforts: the entrance at night, a guest room, the reception and the lobby"
+        aria-label="A walk through Chamundi Comforts: the entrance and reception, then the double and family rooms, a washroom and the bathtub"
       />
       {allowed ? (
         <button type="button" className="film-toggle" onClick={toggle}>

@@ -13,6 +13,8 @@ import {
   whatsappLink,
 } from '../config/site';
 import { GOOGLE_RATING } from '../config/googleReviews';
+import ContactDetails from '../components/ContactDetails';
+import EnquiryForm from '../components/EnquiryForm';
 import HeroFilm from '../components/HeroFilm';
 import Marquee from '../components/Marquee';
 import Photo from '../components/Photo';
@@ -133,6 +135,62 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="strip" aria-labelledby="strip-title">
+        <div className="wrap strip-head">
+          <h2 id="strip-title">A look inside</h2>
+          <Link to="/gallery">See the full gallery</Link>
+        </div>
+        <Marquee
+          className="photo-marquee"
+          label="Photos of the hotel"
+          items={HOME_STRIP}
+          itemKey={(item) => item.photo}
+          renderItem={(item) => <Photo name={item.photo} alt={item.alt} sizes="(max-width: 720px) 84vw, 720px" />}
+        />
+      </section>
+
+      <section className="section comforts" aria-labelledby="comforts-title">
+        <div className="wrap comforts-grid">
+          <div className="comforts-photos">
+            <Photo
+              name="photos/tea-corner"
+              alt="Tea corner with a kettle, cups, bottled water and a tray of snacks"
+              sizes="(max-width: 900px) 50vw, 500px"
+            />
+            <Photo
+              name="photos/amenity-tray"
+              alt="Chamundi Comforts toiletries on a tray beside the wash basin"
+              sizes="(max-width: 900px) 50vw, 500px"
+            />
+          </div>
+          <div>
+            <h2 id="comforts-title">The small things are already in the room</h2>
+            <p>
+              Guests tell us it is the details they remember: a kettle and tea waiting on the desk, a spotless bathroom,
+              and someone at the front desk to welcome you at any hour, day or night.
+            </p>
+            <div className="list-pair">
+              <div>
+                <h3>In every room</h3>
+                <ul className="tick-list">
+                  {IN_ROOM.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3>Around the hotel</h3>
+                <ul className="tick-list">
+                  {HOTEL_SERVICES.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="hasanamba" aria-labelledby="hasanamba-title">
         <div className="wrap hasanamba-grid">
           <div className="hasanamba-photo">
@@ -229,62 +287,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="strip" aria-labelledby="strip-title">
-        <div className="wrap strip-head">
-          <h2 id="strip-title">A look inside</h2>
-          <Link to="/gallery">See the full gallery</Link>
-        </div>
-        <Marquee
-          className="photo-marquee"
-          label="Photos of the hotel"
-          items={HOME_STRIP}
-          itemKey={(item) => item.photo}
-          renderItem={(item) => <Photo name={item.photo} alt={item.alt} sizes="(max-width: 720px) 84vw, 720px" />}
-        />
-      </section>
-
-      <section className="section comforts" aria-labelledby="comforts-title">
-        <div className="wrap comforts-grid">
-          <div className="comforts-photos">
-            <Photo
-              name="photos/tea-corner"
-              alt="Tea corner with a kettle, cups, bottled water and a tray of snacks"
-              sizes="(max-width: 900px) 50vw, 500px"
-            />
-            <Photo
-              name="photos/amenity-tray"
-              alt="Chamundi Comforts toiletries on a tray beside the wash basin"
-              sizes="(max-width: 900px) 50vw, 500px"
-            />
-          </div>
-          <div>
-            <h2 id="comforts-title">The small things are already in the room</h2>
-            <p>
-              Guests tell us it is the details they remember: a kettle and tea waiting on the desk, a spotless bathroom,
-              and someone at the front desk to welcome you at any hour, day or night.
-            </p>
-            <div className="list-pair">
-              <div>
-                <h3>In every room</h3>
-                <ul className="tick-list">
-                  {IN_ROOM.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-              <div>
-                <h3>Around the hotel</h3>
-                <ul className="tick-list">
-                  {HOTEL_SERVICES.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <Reviews />
 
       <section className="section faq" aria-labelledby="faq-title">
@@ -322,8 +324,8 @@ export default function HomePage() {
               <a className="btn btn-dark" href={HOTEL.mapsUrl} target="_blank" rel="noopener noreferrer">
                 Get directions
               </a>
-              <Link className="btn btn-outline" to="/contact">
-                Send an enquiry
+              <Link className="btn btn-outline" to="#book">
+                Book a room
               </Link>
             </div>
           </div>
@@ -335,6 +337,19 @@ export default function HomePage() {
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="book" aria-labelledby="book-title">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="book-title">Book a room</h2>
+            <p>Tell us your dates and we will reply on WhatsApp with availability and the rate.</p>
+          </div>
+          <div className="contact-grid">
+            <EnquiryForm />
+            <ContactDetails />
           </div>
         </div>
       </section>

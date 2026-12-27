@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import {
+  bookRoomLink,
   EXTRA_BED,
   FAQ,
   HASANAMBA,
@@ -106,20 +107,25 @@ export default function HomePage() {
           </div>
           <div className="room-cards">
             {ROOMS.map((room) => (
-              <Link key={room.id} to={`/rooms#${room.id}`} className="room-card">
-                <Photo
-                  name={room.photos[0]}
-                  alt={room.alts[0]}
-                  cropFrom={room.cropFrom}
-                  sizes="(max-width: 1260px) 48vw, 580px"
-                />
-                <span className="room-card-text">
-                  <strong>{room.name}</strong>
-                  <span>
-                    {room.bed}. {room.sleeps}.
+              <div key={room.id} className="room-card">
+                <Link to={`/rooms#${room.id}`} className="room-card-link">
+                  <Photo
+                    name={room.photos[0]}
+                    alt={room.alts[0]}
+                    cropFrom={room.cropFrom}
+                    sizes="(max-width: 1260px) 48vw, 580px"
+                  />
+                  <span className="room-card-text">
+                    <strong>{room.name}</strong>
+                    <span>
+                      {room.bed}. {room.sleeps}.
+                    </span>
                   </span>
-                </span>
-              </Link>
+                </Link>
+                <a className="btn btn-dark" href={bookRoomLink(room.name)} target="_blank" rel="noopener noreferrer">
+                  Book this room
+                </a>
+              </div>
             ))}
           </div>
           <div className="offer">

@@ -467,13 +467,21 @@ address span {
 
 .room-cards {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(1.75rem, 3.5vw, 2.75rem) clamp(1rem, 2vw, 1.5rem);
 }
 
 .room-card {
-  position: relative;
-  display: block;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.1rem;
+}
+
+/* Fills the card, so the buttons in a row line up. */
+.room-card-link {
+  flex: 1;
+  width: 100%;
   color: var(--ink);
   text-decoration: none;
 }
@@ -499,7 +507,7 @@ address span {
   color: var(--ink);
 }
 
-.room-card:hover strong {
+.room-card-link:hover strong {
   text-decoration: underline;
   text-decoration-color: var(--gold);
   text-decoration-thickness: 1px;
@@ -1705,6 +1713,12 @@ address span {
   .room-card-text {
     margin-top: 0.7rem;
     font-size: 0.9rem;
+  }
+
+  .room-card .btn {
+    width: 100%;
+    padding-inline: 0.25rem;
+    letter-spacing: 0.05em;
   }
 
   .room-card-text strong {

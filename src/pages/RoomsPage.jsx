@@ -1,4 +1,4 @@
-import { EXTRA_BED, HOTEL, HOTEL_SERVICES, IN_ROOM, ROOMS, whatsappLink } from '../config/site';
+import { bookRoomLink, EXTRA_BED, HOTEL, HOTEL_SERVICES, IN_ROOM, ROOMS } from '../config/site';
 import Photo from '../components/Photo';
 
 export default function RoomsPage() {
@@ -40,7 +40,7 @@ export default function RoomsPage() {
               <p>{room.summary}</p>
               <a
                 className="btn btn-dark"
-                href={whatsappLink(`Hello ${HOTEL.name}, I would like to check availability for a ${room.name}.`)}
+                href={bookRoomLink(room.name)}
                 target="_blank"
                 rel="noopener noreferrer"
               >

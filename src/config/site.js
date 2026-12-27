@@ -34,6 +34,10 @@ export function whatsappLink(message) {
   return `https://wa.me/${HOTEL.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
 
+export function bookRoomLink(roomName) {
+  return whatsappLink(`Hello ${HOTEL.name}, I would like to check availability for a ${roomName}.`);
+}
+
 // A Google Maps link that finds a place by name.
 export function mapsLink(placeName) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(placeName)}`;
@@ -152,28 +156,12 @@ export const HOTEL_SERVICES = [
 // to search engines as an FAQ.
 export const FAQ = [
   {
-    q: 'Are unmarried couples allowed?',
-    a: 'Yes. Married and unmarried couples are both welcome, as long as each guest is 25 or older and carries a valid photo ID.',
+    q: 'Where is the hotel located?',
+    a: 'In Channapatna Housing Board Colony, Hassan, opposite the new KSRTC bus stand. Hasanamba Temple is about 1 km away.',
   },
   {
-    q: 'What ID do I need at check-in?',
-    a: 'Every adult guest needs an original government photo ID, such as an Aadhaar card, driving licence, voter ID or passport.',
-  },
-  {
-    q: 'What are the check-in and check-out times?',
-    a: `Check-in is from ${HOTEL.checkIn} and check-out is by ${HOTEL.checkOut}. Guests who book direct with the hotel get 24-hour check-in and check-out instead: arrive at any hour and keep the room for a full 24 hours.`,
-  },
-  {
-    q: 'Is breakfast included in the room rate?',
-    a: 'No, breakfast is chargeable. Our family restaurant on the ground floor serves it, and you pay for what you order.',
-  },
-  {
-    q: 'How far is the hotel from the bus stand and the railway station?',
-    a: 'The new KSRTC bus stand, one of the largest in Karnataka, is across the road: a short walk with your bags. Hassan Junction railway station is a short auto ride away.',
-  },
-  {
-    q: 'How far is Hasanamba Temple?',
-    a: 'About 1 km. It is a short auto ride, or a walk if you start early.',
+    q: 'What types of rooms are available?',
+    a: 'Four: Double Room (one king-size bed, sleeps 2), Family Room (two beds, sleeps 3 to 4), Suite Room (a king-size bed, a seating corner and a bathtub, sleeps 2) and Non-AC Room (one queen-size bed, sleeps 2).',
   },
   {
     q: 'Do you have both AC and Non-AC rooms?',
@@ -196,6 +184,38 @@ export const FAQ = [
     a: 'Yes, on request. Tell us when you book, so that we can keep a balcony room for you.',
   },
   {
+    q: 'How far is the hotel from the bus stand and the railway station?',
+    a: 'The new KSRTC bus stand, one of the largest in Karnataka, is across the road: a short walk with your bags. Hassan Junction railway station is a short auto ride away.',
+  },
+  {
+    q: 'How far is Hasanamba Temple?',
+    a: 'About 1 km. It is a short auto ride, or a walk if you start early.',
+  },
+  {
+    q: 'What are the check-in and check-out times?',
+    a: `Check-in is from ${HOTEL.checkIn} and check-out is by ${HOTEL.checkOut}. Guests who book direct with the hotel get 24-hour check-in and check-out instead: arrive at any hour and keep the room for a full 24 hours.`,
+  },
+  {
+    q: 'What ID do I need at check-in?',
+    a: 'Every adult guest needs an original government photo ID, such as an Aadhaar card, driving licence, voter ID or passport.',
+  },
+  {
+    q: 'Are unmarried couples allowed?',
+    a: 'Yes. Married and unmarried couples are both welcome, as long as each guest is 25 or older and carries a valid photo ID.',
+  },
+  {
+    q: 'Is breakfast included in the room rate?',
+    a: 'No, breakfast is chargeable. Our family restaurant on the ground floor serves it, and you pay for what you order.',
+  },
+  {
+    q: 'Is outside food allowed?',
+    a: 'Yes, you can bring in or order food from outside. Our family restaurant is also on the ground floor.',
+  },
+  {
+    q: 'Is smoking allowed inside the room?',
+    a: 'No. All our rooms are non-smoking rooms.',
+  },
+  {
     q: 'What toiletries do you provide?',
     a: 'Soap, shampoo, a dental kit, a shaving kit, a comb and a tissue roll, along with fresh towels.',
   },
@@ -204,24 +224,16 @@ export const FAQ = [
     a: 'Yes. You can call reception from the telephone in your room.',
   },
   {
-    q: 'Is smoking allowed inside the room?',
-    a: 'No. All our rooms are non-smoking rooms.',
-  },
-  {
-    q: 'Is outside food allowed?',
-    a: 'Yes, you can bring in or order food from outside. Our family restaurant is also on the ground floor.',
-  },
-  {
-    q: 'Do you take bulk bookings for a marriage or an event?',
-    a: 'Yes. We take group bookings for marriages and other events, at a special price for the group. Send us your dates and the number of rooms.',
-  },
-  {
     q: 'Is there parking?',
     a: 'Yes, parking at the hotel is free for guests.',
   },
   {
     q: 'How can I pay?',
     a: 'We accept cash, cards and all digital modes of payment. International cards are accepted too.',
+  },
+  {
+    q: 'Do you take bulk bookings for a marriage or an event?',
+    a: 'Yes. We take group bookings for marriages and other events, at a special price for the group. Send us your dates and the number of rooms.',
   },
   {
     q: 'Can you arrange a car for Belur, Halebidu or Sakleshpur?',

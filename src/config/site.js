@@ -26,7 +26,7 @@ export const HOTEL = {
     'https://www.google.com/maps?q=Chamundi+Comforts,+Hassan&ll=12.9964886,76.1011588&z=16&output=embed',
   instagram: 'https://www.instagram.com/chamundicomforts/',
   directOffer:
-    'Book direct with the hotel and get 10% off the room rate, plus 24-hour check-in and check-out: arrive at any hour and keep the room for a full 24 hours.',
+    'Book directly with the hotel to enjoy 10% off the room tariff, along with flexible 24-hour check-in and check-out. Arrive at any hour and enjoy a full 24-hour stay from your check-in time.',
 };
 
 export function whatsappLink(message) {
@@ -46,7 +46,7 @@ export function mapsLink(placeName) {
 export const NAV = [
   { to: '/', label: 'Home' },
   { to: '/rooms', label: 'Rooms' },
-  { to: '/explore', label: 'Hasanamba & nearby' },
+  { to: '/explore', label: 'Places nearby' },
   { to: '/gallery', label: 'Gallery' },
   { to: '/contact', label: 'Contact' },
 ];
@@ -113,7 +113,7 @@ export const ROOMS = [
     sleeps: 'Sleeps 2',
     bed: 'One queen-size bed',
     summary:
-      'The same clean, new room without the air conditioning, and with a queen-size bed. Hassan stays mild for most of the year, so a fan is often all you need.',
+      'The same clean room without the air conditioning, and with a queen-size bed. Hassan stays mild for most of the year, so a fan is often all you need.',
     photos: ['photos/non-ac-room', 'photos/tv-desk', 'photos/bathroom', 'photos/towels'],
     alts: [
       'Queen-size bed with a maroon runner, a ceiling fan, a desk with a kettle and a wall-mounted TV',
@@ -306,7 +306,7 @@ export const PLACES = [
     what: 'Gommateshwara statue',
     distance: '52 km',
     drive: 'about 1 hour',
-    body: 'A 57-foot statue of Bahubali cut from a single rock in the 10th century. It stands at the top of some 600 steps, so start early, before the stone gets hot. Once in 12 years it is bathed in milk, turmeric and sandalwood for the Mahamastakabhisheka, last held in 2018.',
+    body: 'A magnificent 57-foot statue of Bahubali, carved from a single rock in the 10th century, stands atop a hill reached by approximately 600 steps. It is best to start your climb early in the morning before the stone steps become hot. Once in 12 years, the statue is ceremonially bathed in milk, turmeric and sandalwood during the grand Mahamastakabhisheka festival, which was last held in 2018.',
     photo: 'places/mahamastakabhisheka',
     alt: 'The Gommateshwara statue covered in turmeric during the Mahamastakabhisheka',
     photoNote: 'Photo: the Mahamastakabhisheka, held every 12 years',

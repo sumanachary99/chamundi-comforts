@@ -7,7 +7,7 @@ const PAGE_SEO = {
   '/': {
     title: 'Chamundi Comforts | Hotel near Hasanamba Temple and KSRTC Bus Stand, Hassan',
     description:
-      'A new hotel opposite the KSRTC bus stand in Hassan, about 1 km from Hasanamba Temple. Clean air-conditioned rooms, an in-house restaurant, rated 4.6 on Google.',
+      'A hotel opposite the KSRTC bus stand in Hassan, about 1 km from Hasanamba Temple. Clean air-conditioned rooms, an in-house restaurant, rated 4.6 on Google.',
   },
   '/rooms': {
     title: 'Rooms and suites in Hassan | Chamundi Comforts',

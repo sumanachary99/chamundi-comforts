@@ -82,8 +82,9 @@ export default function ExplorePage() {
           <div>
             <h1 id="hasanamba-title">Hasanamba, the goddess Hassan is named after</h1>
             <p className="hasanamba-lede">
-              Most temples you can visit any day. Hasanamba you cannot. Her doors open for a few days each year
-              around Deepavali, and in those days the whole town turns towards one street.
+              Most temples welcome devotees throughout the year, but Hasanamba Temple is truly unique. Its doors open
+              for just a few days each year during Deepavali, attracting devotees from far and wide. During this
+              special period, the whole town turns its attention towards one sacred street.
             </p>
             <ul className="fact-list">
               {HASANAMBA.facts.map((fact) => (

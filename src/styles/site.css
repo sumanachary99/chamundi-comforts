@@ -1504,6 +1504,7 @@ address span {
 /* ── Call and WhatsApp, always on screen ─────────────────── */
 
 .quick-contact {
+  --call: #1769aa;
   --whatsapp: #15803d;
 }
 
@@ -1514,7 +1515,7 @@ address span {
     bottom: 1.5rem;
     z-index: 60;
     display: grid;
-    gap: 0.75rem;
+    gap: 1.1rem;
   }
 
   .quick-contact a {
@@ -1525,7 +1526,7 @@ address span {
     height: 3.5rem;
     border: 2px solid var(--paper);
     border-radius: 50%;
-    background: var(--maroon);
+    background: var(--call);
     color: var(--paper);
     box-shadow: 0 6px 18px rgba(27, 24, 21, 0.28);
   }
@@ -1537,6 +1538,40 @@ address span {
   .quick-contact svg {
     width: 1.5rem;
     height: 1.5rem;
+  }
+
+  /* A ring spreads out from each button, one after the other, to catch the eye. */
+  .quick-contact a::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 50%;
+    background: inherit;
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .quick-contact a::before {
+      animation: contact-ring 2.4s ease-out infinite;
+    }
+
+    .quick-contact .is-whatsapp::before {
+      animation-delay: 1.2s;
+    }
+  }
+
+  @keyframes contact-ring {
+    from {
+      transform: scale(1);
+      opacity: 0.55;
+    }
+
+    70%,
+    to {
+      transform: scale(1.5);
+      opacity: 0;
+    }
   }
 
   /* The name appears beside the button on hover or keyboard focus. */

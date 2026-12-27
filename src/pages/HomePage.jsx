@@ -68,8 +68,9 @@ export default function HomePage() {
             Comfort by night.
           </h1>
           <p className="hero-lede">
-            A new hotel opposite Hassan’s KSRTC bus stand and a short auto ride from the railway station. Hasanamba
-            Temple is about 1 km away; Belur and Halebidu are under an hour.
+            A hotel conveniently located opposite Hassan’s KSRTC Bus Stand and just a short auto ride from the railway
+            station. The famous Hasanamba Temple is approximately 1 km away, while the historic Belur and Halebidu
+            temples are less than an hour’s drive.
           </p>
           <div className="hero-actions">
             <a className="btn btn-dark" href={whatsappLink()} target="_blank" rel="noopener noreferrer">

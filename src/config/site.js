@@ -360,7 +360,7 @@ export const PLACES = [
     what: 'The coffee hills of the Western Ghats',
     distance: '40 km',
     drive: 'about 50 minutes',
-    body: 'Where the plains gradually give way to the majestic Western Ghats, Sakleshpur welcomes visitors with lush coffee plantations, pepper and cardamom estates, rolling green hills and breathtaking landscapes. Mist-covered mornings add to its charm, particularly during the monsoon and winter months. A perfect getaway for nature lovers and those looking to experience the beauty of the hills.',
+    body: 'Where the plains gradually give way to the majestic Western Ghats, Sakleshpur welcomes visitors with lush coffee plantations, pepper and cardamom estates, rolling green hills and breathtaking landscapes. Mist-covered mornings add to its charm, particularly during the monsoon and winter months. A perfect getaway for nature lovers and those looking to experience the beauty of Karnataka’s coffee country.',
     photo: 'places/sakleshpur',
     alt: 'Jenkal Gudda, a green grass peak above forested slopes near Sakleshpur',
   },

@@ -378,7 +378,6 @@ export const PLACES = [
     // From My Holiday Happiness's Bisle Ghat page; which waterfall it is, and permission, not confirmed.
     photo: 'places/bisle-falls',
     alt: 'A wide waterfall in the forest, falling over dark rocks',
-    photoNote: 'Photo: My Holiday Happiness',
   },
   {
     id: 'kaginahare',
@@ -394,7 +393,6 @@ export const PLACES = [
     // From facebook.com/SundaraKarnatakaa/posts/1638350143018285; permission not yet asked.
     photo: 'places/kaginahare',
     alt: 'Kaginahare from the air: the small hill fort, a winding red track and green hills under low cloud',
-    photoNote: 'Photo credit: Sundara Karnataka (Facebook)',
   },
   {
     id: 'haluvagilu',

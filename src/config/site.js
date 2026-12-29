@@ -449,7 +449,7 @@ export const PLACES = [
     map: 'Hemavathi River, Sakleshpur, Karnataka',
     kind: 'water',
     name: 'Hemavathi River',
-    what: 'The river that runs through the district',
+    what: 'The river that flows through the district',
     distance: 'about 40 km',
     drive: 'about 50 minutes',
     body: 'Originating in the Western Ghats, the Hemavathi River flows through Sakleshpur, passes beneath its scenic bridges and widens into the beautiful backwaters around Shettihalli before reaching Gorur Dam. The riverbanks near Sakleshpur offer a peaceful spot to relax and enjoy the natural surroundings. The evening light makes the riverside especially beautiful and well worth the drive.',

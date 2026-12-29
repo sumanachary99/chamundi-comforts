@@ -8,7 +8,7 @@ export default function RoomsPage() {
         <div className="wrap">
           <h1>Rooms</h1>
           <p>
-            Four kinds of room: three air-conditioned and one Non-AC. Check-in is from {HOTEL.checkIn} and
+            Choose from four thoughtfully designed room categories: three air-conditioned and one Non-AC. Check-in is from {HOTEL.checkIn} and
             check-out is by {HOTEL.checkOut}. The restaurant downstairs serves breakfast.{' '}
             {EXTRA_BED}
           </p>
@@ -35,7 +35,7 @@ export default function RoomsPage() {
             <div className="room-copy">
               <h2>{room.name}</h2>
               <p className="room-meta">
-                {room.bed}. {room.sleeps}.
+                {room.bed}, {room.sleeps}.
               </p>
               <p>{room.summary}</p>
               <a
@@ -54,7 +54,7 @@ export default function RoomsPage() {
       <section className="section comforts">
         <div className="wrap list-pair">
           <div>
-            <h2>In every room</h2>
+            <h2>Thoughtful comforts in every room</h2>
             <ul className="tick-list">
               {IN_ROOM.map((item) => (
                 <li key={item}>{item}</li>
@@ -62,7 +62,7 @@ export default function RoomsPage() {
             </ul>
           </div>
           <div>
-            <h2>Around the hotel</h2>
+            <h2>Facilities and guest services</h2>
             <ul className="tick-list">
               {HOTEL_SERVICES.map((item) => (
                 <li key={item}>{item}</li>

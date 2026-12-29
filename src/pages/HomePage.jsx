@@ -8,7 +8,6 @@ import {
   HOTEL,
   HOTEL_SERVICES,
   IN_ROOM,
-  PLACES,
   ROOMS,
   STAY_FACTS,
   whatsappLink,
@@ -22,30 +21,6 @@ import Photo from '../components/Photo';
 import heroWide from '../assets/photos/suite-hero.webp';
 import Reviews from '../components/Reviews';
 import { PinIcon, Stars } from '../components/Icons';
-
-function TripList({ kind, children }) {
-  return (
-    <ol className="trip-list">
-      {PLACES.filter((place) => place.kind === kind && place.photo).map((place) => (
-        <li key={place.id}>
-          <Link to={`/explore#${place.id}`}>
-            <Photo
-              name={place.photo}
-              alt={place.alt}
-              cropFrom={place.cropFrom}
-              sizes="(max-width: 720px) 60vw, 380px"
-            />
-            <strong>{place.name}</strong>
-            <span>{place.what}</span>
-            <span className="trip-km">{place.distance}</span>
-            {place.photoNote ? <span className="photo-note">{place.photoNote}</span> : null}
-          </Link>
-        </li>
-      ))}
-      {children}
-    </ol>
-  );
-}
 
 export default function HomePage() {
   return (
@@ -64,13 +39,12 @@ export default function HomePage() {
             {HOTEL.nameKannada}
           </p>
           <h1>
-            Temples by day. <br />
-            Comfort by night.
+            {HOTEL.tagline[0]} <br />
+            {HOTEL.tagline[1]}
           </h1>
           <p className="hero-lede">
-            A hotel conveniently located opposite Hassan’s KSRTC Bus Stand and just a short auto ride from the railway
-            station. The famous Hasanamba Temple is approximately 1 km away, while the historic Belur and Halebidu
-            temples are less than an hour’s drive.
+            Whether you are travelling with family, exploring nearby destinations or taking a break on a long road
+            journey, {HOTEL.name} offers a comfortable and convenient place to stay in Hassan.
           </p>
           <div className="hero-actions">
             <a className="btn btn-dark" href={whatsappLink()} target="_blank" rel="noopener noreferrer">
@@ -101,9 +75,12 @@ export default function HomePage() {
       <section className="section" aria-labelledby="rooms-title">
         <div className="wrap">
           <div className="section-head">
-            <h2 id="rooms-title">Four ways to stay</h2>
+            <h2 id="rooms-title">Four thoughtfully designed room categories</h2>
             <p>
-              Every room has a smart TV and hot water round the clock, and the restaurant is downstairs. {EXTRA_BED}
+              Choose from Double, Family, Suite and Non-AC rooms to suit your travel needs and budget. Enjoy essential
+              comforts including air conditioning and free Wi-Fi (except in Non-AC rooms), Smart TV, 24-hour hot water,
+              fresh bed linen and towels, tea and coffee facilities, bottled water and complimentary toiletries.{' '}
+              {EXTRA_BED}
             </p>
           </div>
           <div className="room-cards">
@@ -119,7 +96,7 @@ export default function HomePage() {
                   <span className="room-card-text">
                     <strong>{room.name}</strong>
                     <span>
-                      {room.bed}. {room.sleeps}.
+                      {room.bed}, {room.sleeps}.
                     </span>
                   </span>
                 </Link>
@@ -178,7 +155,7 @@ export default function HomePage() {
             </p>
             <div className="list-pair">
               <div>
-                <h3>In every room</h3>
+                <h3>Thoughtful comforts in every room</h3>
                 <ul className="tick-list">
                   {IN_ROOM.map((item) => (
                     <li key={item}>{item}</li>
@@ -186,7 +163,7 @@ export default function HomePage() {
                 </ul>
               </div>
               <div>
-                <h3>Around the hotel</h3>
+                <h3>Facilities and guest services</h3>
                 <ul className="tick-list">
                   {HOTEL_SERVICES.map((item) => (
                     <li key={item}>{item}</li>
@@ -235,62 +212,11 @@ export default function HomePage() {
               >
                 Ask about festival stays
               </a>
-              <Link className="btn btn-ghost" to="/explore">
-                More about Hasanamba
+              <Link className="btn btn-ghost" to="/explore#places">
+                Explore more places around Hassan
               </Link>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="trips-title">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="trips-title">Hoysala country, an hour in any direction</h2>
-            <p>
-              Hassan sits in the middle of it all. Leave in the morning, see a 900-year-old temple, and be back in your
-              room before dinner.
-            </p>
-          </div>
-          <TripList kind="heritage" />
-        </div>
-      </section>
-
-      <section className="section hills" aria-labelledby="hills-title">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="hills-title">And an hour west, the Ghats turn green</h2>
-            <p>
-              Past Sakleshpur the road climbs into coffee estates, grass hills and rainforest. Keep a day for it, and
-              carry a jacket: it is cooler up there than in Hassan.
-            </p>
-          </div>
-          <TripList kind="hills">
-            <li className="trip-ask">
-              <a
-                href={whatsappLink('Hello Chamundi Comforts, I would like to arrange a car and driver for a day trip.')}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <strong>Want a car and driver?</strong>
-                <span>Tell the front desk the evening before and we will arrange one for the day.</span>
-                <span className="trip-ask-cta">Arrange a car</span>
-              </a>
-            </li>
-          </TripList>
-        </div>
-      </section>
-
-      <section className="section hills" aria-labelledby="water-title">
-        <div className="wrap">
-          <div className="section-head">
-            <h2 id="water-title">Dams, falls and an island temple, all within the hour</h2>
-            <p>
-              The Hemavathi and the Yagachi both run through this district. Go when the monsoon has filled them, from
-              July to September, and you will see the dam gates open.
-            </p>
-          </div>
-          <TripList kind="water" />
         </div>
       </section>
 
@@ -299,8 +225,11 @@ export default function HomePage() {
       <section className="section faq" aria-labelledby="faq-title">
         <div className="wrap faq-grid">
           <div>
-            <h2 id="faq-title">Before you book</h2>
-            <p>The questions guests ask us most. For anything else, message the front desk on WhatsApp.</p>
+            <h2 id="faq-title">Planning your stay</h2>
+            <p>
+              Find answers to common questions about your stay at {HOTEL.name}. Need more information? Our front desk
+              team is just a WhatsApp message away and will be happy to help.
+            </p>
           </div>
           <div className="faq-list">
             {FAQ.map((item) => (

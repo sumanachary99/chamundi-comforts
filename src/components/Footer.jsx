@@ -12,7 +12,7 @@ export default function Footer() {
           <p className="kannada" lang="kn">
             {HOTEL.nameKannada}
           </p>
-          <p className="footer-tag">{HOTEL.tagline}</p>
+          <p className="footer-tag">{HOTEL.tagline.join(' ')}</p>
         </div>
 
         <div>

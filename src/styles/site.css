@@ -144,10 +144,6 @@ address span {
   top: 1rem;
 }
 
-.route-fallback {
-  min-height: 70vh;
-}
-
 .jaali {
   background-image: var(--jaali);
   background-size: 44px 44px;
@@ -614,64 +610,25 @@ address span {
 
 /* ── Day trips ───────────────────────────────────────────── */
 
-.trip-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  gap: clamp(0.75rem, 1.6vw, 1.25rem);
-}
-
-.trip-list a {
-  display: grid;
-  gap: 0.1rem;
-  color: var(--ink);
-  text-decoration: none;
-}
-
-.trip-list img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  margin-bottom: 0.75rem;
-}
-
-.trip-list strong {
-  font: 400 1.35rem/1.2 var(--display);
-}
-
-.trip-list a > span {
-  color: var(--ink-soft);
-  font-size: 0.95rem;
-}
-
-.trip-list a > .trip-km {
-  color: var(--gold-deep);
-}
-
-.trip-list a > .photo-note,
 .photo-note {
   color: var(--ink-soft);
   font-size: 0.85rem;
 }
 
-.trip-km::first-letter,
 .place-km::first-letter {
   text-transform: uppercase;
 }
 
-.trip-list a:hover strong {
-  text-decoration: underline;
-  text-decoration-color: var(--gold);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
+.places-car {
+  padding-top: 0;
 }
 
-/* The hills follow the temples as one run of day trips. */
-.hills {
-  padding-top: 0;
+.places-car .offer {
+  margin-top: 0;
+}
+
+.places-car h2 {
+  margin-bottom: 0.5rem;
 }
 
 /* ── Auto-scrolling rows ─────────────────────────────────── */
@@ -802,32 +759,6 @@ address span {
 }
 
 /* The last tile of the hills row: an offer in place of a photo. */
-.trip-ask a {
-  height: 100%;
-  align-content: center;
-  gap: 0.6rem;
-  padding: 1.25rem;
-  background: var(--night);
-  color: var(--paper);
-}
-
-.trip-ask strong {
-  font: 400 1.5rem/1.2 var(--display);
-}
-
-.trip-list .trip-ask a > span {
-  color: rgba(255, 253, 250, 0.85);
-}
-
-.trip-list .trip-ask .trip-ask-cta {
-  margin-top: 0.6rem;
-  color: var(--gold);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
 /* ── Comforts ────────────────────────────────────────────── */
 
 .comforts {
@@ -1618,21 +1549,6 @@ address span {
 @media (max-width: 1100px) {
   .header-phone span {
     display: none;
-  }
-
-  .trip-list {
-    grid-auto-flow: column;
-    grid-template-columns: none;
-    grid-auto-columns: min(15rem, 62vw);
-    overflow-x: auto;
-    margin-inline: calc(-1 * var(--gutter));
-    padding: 0 var(--gutter) 1rem;
-    scroll-padding-inline: var(--gutter);
-    scroll-snap-type: x proximity;
-  }
-
-  .trip-list li {
-    scroll-snap-align: start;
   }
 
   .footer-grid {

@@ -107,21 +107,40 @@ export default function ExplorePage() {
         </div>
       </section>
 
-      <PlaceSection
-        kind="heritage"
-        title="Temples and old stone"
-        intro="Distances are by road from Hassan town. The front desk can arrange a car and driver for any of these; tell us the evening before."
-      />
+      <div id="places">
+        <PlaceSection
+          kind="heritage"
+          title="Historic places around Hassan"
+          intro="Hassan is surrounded by centuries-old temples, a star-shaped fort and a church that rises from the water. Each one is about an hour or less from the hotel, so you can set out in the morning and return in time for dinner."
+        />
+      </div>
       <PlaceSection
         kind="water"
-        title="Dams and the Hemavathi"
-        intro="The closest outings on this page. All three are at their best from July to September, when the monsoon has filled the reservoirs."
+        title="Dams, waterfalls and rivers"
+        intro="The Hemavathi and Yagachi rivers both flow through Hassan district, and most of these places are less than an hour away. Visit between July and September, when the monsoon has filled the reservoirs, to see them at their best."
       />
       <PlaceSection
         kind="hills"
         title="Hills, forest and coffee country"
-        intro="West of Hassan the Western Ghats begin. These are full-day outings on winding roads, so leave early and plan to be back before dark."
+        intro="West of Hassan, the landscape gradually gives way to the scenic Western Ghats, with lush green hills, dense forests, winding roads and sprawling coffee plantations. These destinations are ideal for full-day excursions. Start early to make the most of your journey and plan your return before sunset."
       />
+
+      <section className="section places-car" aria-labelledby="car-title">
+        <div className="wrap offer">
+          <div>
+            <h2 id="car-title">Want a car and driver?</h2>
+            <p>Let the front desk know the evening before, and we will arrange one for the day.</p>
+          </div>
+          <a
+            className="btn btn-dark"
+            href={whatsappLink('Hello Chamundi Comforts, I would like to arrange a car and driver for a day trip.')}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Arrange a car
+          </a>
+        </div>
+      </section>
     </>
   );
 }

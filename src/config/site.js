@@ -5,7 +5,7 @@
 export const HOTEL = {
   name: 'Chamundi Comforts',
   nameKannada: 'ಚಾಮುಂಡಿ ಕಂಫರ್ಟ್ಸ್',
-  tagline: 'Temples by day. Comfort by night.',
+  tagline: ['Comfort for every journey.', 'Convenience for every stay.'],
   phoneDisplay: '+91 99801 53700',
   phoneHref: 'tel:+919980153700',
   landlineDisplay: '08172 200017',
@@ -63,10 +63,10 @@ export const ROOMS = [
   {
     id: 'double',
     name: 'Double Room',
-    sleeps: 'Sleeps 2',
-    bed: 'One king-size bed',
+    sleeps: 'sleeps 2',
+    bed: 'A king-size bed',
     summary:
-      'A quiet, air-conditioned room with a king-size bed, a full wardrobe and a writing desk by the window.',
+      'Enjoy a relaxing stay in our Double Room, thoughtfully arranged for couples, friends and individual travellers who appreciate comfort and convenience. The inviting interiors, comfortable bedding and essential in-room facilities create a pleasant environment to unwind after a busy day or a long journey.',
     // A tall photo in a wide frame: keep the whole bed in view, not the ceiling.
     cropFrom: '50% 88%',
     photos: ['photos/double-wardrobe', 'photos/double-bed', 'photos/room-tv', 'photos/bathroom'],
@@ -80,10 +80,10 @@ export const ROOMS = [
   {
     id: 'family',
     name: 'Family Room',
-    sleeps: 'Sleeps 3 to 4',
-    bed: 'Two beds, side by side',
+    sleeps: 'sleeps 3 to 4',
+    bed: 'Two beds side by side',
     summary:
-      'Two beds in one room, so parents and children, or friends travelling together, stay under one roof without booking twice.',
+      'Travelling with family? Our Family Room offers additional sleeping space and a welcoming atmosphere, making it easier for everyone to enjoy their stay together. Whether you are visiting Hassan for sightseeing, attending a family function or stopping overnight during a road trip, everyone can rest comfortably in one room.',
     photos: ['photos/twin-front', 'photos/family-room', 'photos/twin-room', 'photos/bathroom'],
     alts: [
       'Family room with two beds side by side under a lit feature wall',
@@ -95,10 +95,10 @@ export const ROOMS = [
   {
     id: 'suite',
     name: 'Suite Room',
-    sleeps: 'Sleeps 2',
-    bed: 'One king-size bed, a seating corner and a bathtub',
+    sleeps: 'sleeps 2',
+    bed: 'A king-size bed, a seating corner and a bathtub',
     summary:
-      'Our largest room, and the one with a bathtub. There is space to sit and talk, a long desk for the kettle and your laptop, and a hot soak waiting after a day of temples.',
+      'Our largest room, and the one with a bathtub. Relax in the seating corner, work comfortably at the long desk, and end the day with a warm soak. It is a lovely choice for a special occasion, or whenever you would like a little more space.',
     photos: ['photos/suite-wide', 'photos/suite-bath', 'photos/work-desk', 'photos/tea-corner'],
     alts: [
       'Suite room with a king-size bed, two armchairs, wardrobe and wall-mounted TV',
@@ -110,10 +110,10 @@ export const ROOMS = [
   {
     id: 'non-ac',
     name: 'Non-AC Room',
-    sleeps: 'Sleeps 2',
-    bed: 'One queen-size bed',
+    sleeps: 'sleeps 2',
+    bed: 'A queen-size bed',
     summary:
-      'The same clean room without the air conditioning, and with a queen-size bed. Hassan stays mild for most of the year, so a fan is often all you need.',
+      'A comfortable, budget-friendly choice with a queen-size bed and a ceiling fan. It has the same clean interiors as our other rooms, without the air conditioning, and suits Hassan’s mild weather for most of the year.',
     photos: ['photos/non-ac-room', 'photos/tv-desk', 'photos/bathroom', 'photos/towels'],
     alts: [
       'Queen-size bed with a maroon runner, a ceiling fan, a desk with a kettle and a wall-mounted TV',
@@ -124,7 +124,7 @@ export const ROOMS = [
   },
 ];
 
-export const EXTRA_BED = 'An extra bed can be added to any room on request, at an extra charge.';
+export const EXTRA_BED = 'An extra bed can be added to any room on request, at an additional charge.';
 
 export const IN_ROOM = [
   'Air conditioning (except Non-AC rooms)',
@@ -161,7 +161,7 @@ export const FAQ = [
   },
   {
     q: 'What types of rooms are available?',
-    a: 'Four: Double Room (one king-size bed, sleeps 2), Family Room (two beds, sleeps 3 to 4), Suite Room (a king-size bed, a seating corner and a bathtub, sleeps 2) and Non-AC Room (one queen-size bed, sleeps 2).',
+    a: 'Four: Double Room (a king-size bed, sleeps 2), Family Room (two beds, sleeps 3 to 4), Suite Room (a king-size bed, a seating corner and a bathtub, sleeps 2) and Non-AC Room (a queen-size bed, sleeps 2).',
   },
   {
     q: 'Do you have both AC and Non-AC rooms?',
@@ -192,8 +192,8 @@ export const FAQ = [
     a: 'About 1 km. It is a short auto ride, or a walk if you start early.',
   },
   {
-    q: 'What are the check-in and check-out times?',
-    a: `Check-in is from ${HOTEL.checkIn} and check-out is by ${HOTEL.checkOut}. Guests who book direct with the hotel get 24-hour check-in and check-out instead: arrive at any hour and keep the room for a full 24 hours.`,
+    q: 'What are the check-in and check-out timings?',
+    a: `Our standard check-in time is ${HOTEL.checkIn}, and check-out is by ${HOTEL.checkOut} the following day. Enjoy added flexibility when you book directly with ${HOTEL.name}! Benefit from our exclusive 24-hour stay policy: check in at any time and enjoy your room for a full 24 hours from your arrival time.`,
   },
   {
     q: 'What ID do I need at check-in?',
@@ -220,12 +220,12 @@ export const FAQ = [
     a: 'Soap, shampoo, a dental kit, a shaving kit, a comb and a tissue roll, along with fresh towels.',
   },
   {
-    q: 'Is there a telephone in the room?',
-    a: 'Yes. You can call reception from the telephone in your room.',
+    q: 'Is a telephone available in every room?',
+    a: 'Yes. Every room is equipped with a telephone, allowing you to conveniently contact our reception whenever you need assistance.',
   },
   {
-    q: 'Is there parking?',
-    a: 'Yes, parking at the hotel is free for guests.',
+    q: 'Does the hotel offer free parking?',
+    a: 'Yes. Complimentary parking is available for all our guests, making your stay convenient and hassle-free.',
   },
   {
     q: 'How can I pay?',
@@ -344,7 +344,7 @@ export const PLACES = [
     what: 'Windmill hill and Shiva temple',
     distance: 'about 15 km',
     drive: 'about 30 minutes',
-    body: 'A grass hill just outside Hassan, with wind turbines along the ridge and a Shiva temple at the top. Kannada film fans know it from Premada Oorali, which was shot here. Go for sunrise or sunset, and ask at the front desk first: entry is sometimes restricted when the crowds get large.',
+    body: 'A scenic grassy hill just outside Hassan, featuring wind turbines along its ridge and a Shiva temple at the summit. The location is also popular among Kannada film enthusiasts, as it was featured in the movie Premada Oorali. Visit during sunrise or sunset to enjoy beautiful views of the surrounding landscape. Before planning your visit, check with the hotel reception, as entry may occasionally be restricted during peak periods or when visitor numbers are high.',
     map: 'Seege Gudda, Hassan, Karnataka',
     // Supplied as a screenshot, photographer not known, so it is not in PHOTO_CREDITS.
     photo: 'places/seege-gudda',
@@ -357,10 +357,10 @@ export const PLACES = [
     map: 'Sakleshpur, Karnataka',
     kind: 'hills',
     name: 'Sakleshpur',
-    what: 'Coffee hills of the Western Ghats',
+    what: 'The coffee hills of the Western Ghats',
     distance: '40 km',
     drive: 'about 50 minutes',
-    body: 'Where the plains end and the Ghats begin. Coffee, pepper and cardamom estates, open grass hills, and mist most mornings from June to January.',
+    body: 'Where the plains gradually give way to the majestic Western Ghats, Sakleshpur welcomes visitors with lush coffee plantations, pepper and cardamom estates, rolling green hills and breathtaking landscapes. Mist-covered mornings add to its charm, particularly during the monsoon and winter months. A perfect getaway for nature lovers and those looking to experience the beauty of the hills.',
     photo: 'places/sakleshpur',
     alt: 'Jenkal Gudda, a green grass peak above forested slopes near Sakleshpur',
   },
@@ -371,10 +371,10 @@ export const PLACES = [
     map: 'Bisle Ghat View Point',
     kind: 'hills',
     name: 'Bisle Ghat',
-    what: 'Rainforest viewpoint',
+    what: 'A spectacular rainforest viewpoint',
     distance: 'about 95 km',
     drive: 'about 2½ hours',
-    body: 'A forest road through some of the thickest rainforest in the Ghats, ending at a viewpoint that looks across the hills of three districts. Go between October and February; in the monsoon the leeches get there first.',
+    body: 'Experience a scenic drive through one of the Western Ghats’ lushest rainforest stretches, leading to a breathtaking viewpoint overlooking the rolling hills across three districts. The best time to visit is between October and February, when the weather is generally pleasant and visibility is better. During the monsoon, the region receives heavy rainfall, and leeches are common along forest trails, so visitors should take extra precautions.',
     // From My Holiday Happiness's Bisle Ghat page; which waterfall it is, and permission, not confirmed.
     photo: 'places/bisle-falls',
     alt: 'A wide waterfall in the forest, falling over dark rocks',
@@ -387,24 +387,24 @@ export const PLACES = [
     map: 'Kaginahare, Karnataka',
     kind: 'hills',
     name: 'Kaginahare',
-    what: 'Forest village and hill fort',
+    what: 'Forest village and historic hill fort',
     distance: 'about 75 km',
     drive: 'about 2 hours',
-    body: 'A quiet village deep in the Kagenari forest beyond Sakleshpur. A short climb leads to the ruins of a hill fort and a view of unbroken green. The road is narrow, so keep a full day for it.',
+    body: 'A peaceful forest village nestled deep within the Kaginahare forest, beyond Sakleshpur. A short uphill climb takes you to the ruins of an old hill fort, offering beautiful panoramic views of the surrounding lush green landscape. With its tranquil atmosphere, scenic forest surroundings and historic charm, Kaginahare is an ideal destination for nature lovers and adventure seekers. As the approach road is narrow and winding, it is best to plan this as a full-day excursion.',
     // From facebook.com/SundaraKarnatakaa/posts/1638350143018285; permission not yet asked.
     photo: 'places/kaginahare',
     alt: 'Kaginahare from the air: the small hill fort, a winding red track and green hills under low cloud',
-    photoNote: 'Photo: Sundara Karnataka, Facebook',
+    photoNote: 'Photo credit: Sundara Karnataka (Facebook)',
   },
   {
     id: 'haluvagilu',
     map: 'Haluvagilu Waterfalls, Hassan, Karnataka',
     kind: 'water',
     name: 'Haluvagilu Falls',
-    what: 'River weir close to town',
+    what: 'A riverside weir near town',
     distance: 'about 7 km',
     drive: 'about 15 minutes',
-    body: 'The closest water to the hotel. A long, curved weir crosses the river here, and after good rain the whole width of it turns white. It is best in and just after the monsoon, when the flow is strong. Enjoy it from the bank: the stone is slippery.',
+    body: 'One of the closest riverside attractions to the hotel. A long, curved weir stretches across the river, creating a beautiful sight as water cascades over it after good rainfall. The falls are at their best during and just after the monsoon, when the water flow is strong. Enjoy the view safely from the riverbank, as the stone surfaces can be slippery.',
     // Forwarded by the client, photographer not known, so it is not in PHOTO_CREDITS.
     photo: 'places/haluvagilu',
     alt: 'The river spilling over the long curved weir at Haluvagilu under monsoon clouds',
@@ -429,7 +429,7 @@ export const PLACES = [
     what: 'Sri Ranganatha Swamy island temple',
     distance: 'about 22 km',
     drive: 'about 35 minutes',
-    body: 'A small temple to Sri Ranganatha on a wooded island in the Hemavathi backwaters, close to Gorur Dam. A single narrow road runs out to it with water on both sides, and steps lead up through the trees. Google lists it as open from 11 AM to 5 PM, so see it on the same trip as the dam.',
+    body: 'A charming temple dedicated to Sri Ranganatha, nestled on a tree-covered island in the Hemavathi backwaters, near Gorur Dam. A narrow road leads to the temple, with beautiful stretches of water on either side. From there, steps wind through the trees towards the temple. The listed visiting hours are 11 AM to 5 PM, making it a convenient stop to combine with your visit to Gorur Dam.',
     // Forwarded by the client, photographer not known, so it is not in PHOTO_CREDITS.
     photo: 'places/konapura',
     alt: 'Sri Ranganatha Swamy Temple on its wooded island near Gorur, with one straight road across the water',
@@ -442,7 +442,7 @@ export const PLACES = [
     what: 'Boating and water sports near Belur',
     distance: 'about 37 km',
     drive: 'about 50 minutes',
-    body: 'A wide, calm reservoir a few minutes from the Belur temple, with speed boats, kayaks and jet skis for hire. It pairs well with Belur: temple in the morning, water in the afternoon, back in Hassan by evening.',
+    body: 'A beautiful reservoir located just a few minutes from the famous Belur Temple. Visitors can enjoy a range of water activities, including speed boating, kayaking and jet skiing. Yagachi Dam makes a great addition to a Belur sightseeing trip: explore the temple in the morning, enjoy water activities in the afternoon and return to Hassan by evening.',
     photo: 'places/yagachi',
     alt: 'A speed boat moored at the edge of the Yagachi reservoir under a wide sky',
   },
@@ -454,7 +454,7 @@ export const PLACES = [
     what: 'The river that runs through the district',
     distance: 'about 40 km',
     drive: 'about 50 minutes',
-    body: 'The Hemavathi rises in the Western Ghats, passes under the bridge at Sakleshpur and widens into the backwaters around Shettihalli before it reaches Gorur. The riverbank at Sakleshpur is the easiest place to sit beside it, and the evening light there is worth the drive.',
+    body: 'Originating in the Western Ghats, the Hemavathi River flows through Sakleshpur, passes beneath its scenic bridges and widens into the beautiful backwaters around Shettihalli before reaching Gorur Dam. The riverbanks near Sakleshpur offer a peaceful spot to relax and enjoy the natural surroundings. The evening light makes the riverside especially beautiful and well worth the drive.',
     photo: 'places/hemavathi',
     alt: 'The Hemavathi river rushing over rocks between thickly wooded banks',
   },

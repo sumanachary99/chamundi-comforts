@@ -63,10 +63,10 @@ export const ROOMS = [
   {
     id: 'double',
     name: 'Double Room',
-    sleeps: 'sleeps 2',
-    bed: 'A king-size bed',
-    summary:
-      'Enjoy a relaxing stay in our Double Room, thoughtfully arranged for couples, friends and individual travellers who appreciate comfort and convenience. The inviting interiors, comfortable bedding and essential in-room facilities create a pleasant environment to unwind after a busy day or a long journey.',
+    facts: ['King-size bed', 'Ideal for 2 guests'],
+    summary: [
+      'Relax and recharge in our comfortable Double Room, ideal for couples, friends or solo travellers. Featuring a spacious king-size bed, inviting interiors and essential modern amenities, it offers a pleasant and restful environment after a long journey or a busy day.',
+    ],
     // A tall photo in a wide frame: keep the whole bed in view, not the ceiling.
     cropFrom: '50% 88%',
     photos: ['photos/double-wardrobe', 'photos/double-bed', 'photos/room-tv', 'photos/bathroom'],
@@ -80,10 +80,11 @@ export const ROOMS = [
   {
     id: 'family',
     name: 'Family Room',
-    sleeps: 'sleeps 3 to 4',
-    bed: 'Two beds side by side',
-    summary:
-      'Travelling with family? Our Family Room offers additional sleeping space and a welcoming atmosphere, making it easier for everyone to enjoy their stay together. Whether you are visiting Hassan for sightseeing, attending a family function or stopping overnight during a road trip, everyone can rest comfortably in one room.',
+    facts: ['Two beds', 'Ideal for 3–4 guests'],
+    summary: [
+      'Enjoy quality time together in our spacious Family Room, designed to comfortably accommodate families and small groups. With two beds and ample sleeping space, it is an ideal choice for family holidays, sightseeing trips, family functions or an overnight stop during your journey.',
+      'Everyone can relax and enjoy a comfortable stay under one roof.',
+    ],
     photos: ['photos/twin-front', 'photos/family-room', 'photos/twin-room', 'photos/bathroom'],
     alts: [
       'Family room with two beds side by side under a lit feature wall',
@@ -95,10 +96,11 @@ export const ROOMS = [
   {
     id: 'suite',
     name: 'Suite Room',
-    sleeps: 'sleeps 2',
-    bed: 'A king-size bed, a seating corner and a bathtub',
-    summary:
-      'Our largest room, and the one with a bathtub. Relax in the seating corner, work comfortably at the long desk, and end the day with a warm soak. It is a lovely choice for a special occasion, or whenever you would like a little more space.',
+    facts: ['King-size bed', 'Seating area', 'Bathtub', 'Ideal for 2 guests'],
+    summary: [
+      'Experience extra comfort and space in our Suite Room, the largest of our room categories. Featuring a king-size bed, a separate seating corner, a long work desk and a bathtub, it is perfect for guests looking for a little extra relaxation.',
+      'Whether you are celebrating a special occasion or simply want a more spacious stay, our Suite Room offers a comfortable retreat.',
+    ],
     photos: ['photos/suite-wide', 'photos/suite-bath', 'photos/work-desk', 'photos/tea-corner'],
     alts: [
       'Suite room with a king-size bed, two armchairs, wardrobe and wall-mounted TV',
@@ -110,10 +112,10 @@ export const ROOMS = [
   {
     id: 'non-ac',
     name: 'Non-AC Room',
-    sleeps: 'sleeps 2',
-    bed: 'A queen-size bed',
-    summary:
-      'A comfortable, budget-friendly choice with a queen-size bed and a ceiling fan. It has the same clean interiors as our other rooms, without the air conditioning, and suits Hassan’s mild weather for most of the year.',
+    facts: ['Queen-size bed', 'Ideal for 2 guests'],
+    summary: [
+      'Looking for a comfortable stay at an affordable price? Our Non-AC Room offers a clean and relaxing space with a queen-size bed and ceiling fan. Enjoy the same welcoming ambience and essential comforts as our other rooms, making it a practical choice for budget-conscious travellers.',
+    ],
     photos: ['photos/non-ac-room', 'photos/tv-desk', 'photos/bathroom', 'photos/towels'],
     alts: [
       'Queen-size bed with a maroon runner, a ceiling fan, a desk with a kettle and a wall-mounted TV',
@@ -124,13 +126,13 @@ export const ROOMS = [
   },
 ];
 
-export const EXTRA_BED = 'An extra bed can be added to any room on request, at an additional charge.';
+export const EXTRA_BED = 'An extra bed can also be arranged in any room upon request, at an additional charge.';
 
 export const IN_ROOM = [
   'Air conditioning (except Non-AC rooms)',
   'Free Wi-Fi (except Non-AC rooms)',
   'Smart TV',
-  'Hot water, 24 hours',
+  '24-hour hot water',
   'Electric kettle with tea and coffee',
   'Bottled water and biscuits',
   'Fresh towels and fresh bed linen',
@@ -142,7 +144,7 @@ export const IN_ROOM = [
 export const HOTEL_SERVICES = [
   'In-house family restaurant',
   'Room service',
-  'Front desk, 24 hours',
+  '24-hour front desk',
   'Lift to every floor',
   'Power backup',
   'Laundry service',
@@ -161,15 +163,15 @@ export const FAQ = [
   },
   {
     q: 'What types of rooms are available?',
-    a: 'Four: Double Room (a king-size bed, sleeps 2), Family Room (two beds, sleeps 3 to 4), Suite Room (a king-size bed, a seating corner and a bathtub, sleeps 2) and Non-AC Room (a queen-size bed, sleeps 2).',
+    a: 'We have four room categories: Double Room (king-size bed, for 2 guests), Family Room (two beds, for 3–4 guests), Suite Room (king-size bed, seating area and bathtub, for 2 guests) and Non-AC Room (queen-size bed, for 2 guests).',
   },
   {
     q: 'Do you have both AC and Non-AC rooms?',
-    a: 'Yes. Double, family and suite rooms are air-conditioned. We also have Non-AC rooms with a queen-size bed.',
+    a: 'Yes. Our Double, Family and Suite rooms are air-conditioned. We also have Non-AC rooms with a queen-size bed.',
   },
   {
     q: 'Do you have a room for a family or group of four?',
-    a: 'Yes. Our Family Room has two beds side by side and sleeps up to 4 people in one room.',
+    a: 'Yes. Our Family Room has two beds side by side and is ideal for 3–4 guests.',
   },
   {
     q: 'Can an extra person stay in the room?',
@@ -185,7 +187,7 @@ export const FAQ = [
   },
   {
     q: 'How far is the hotel from the bus stand and the railway station?',
-    a: 'The new KSRTC bus stand, one of the largest in Karnataka, is across the road: a short walk with your bags. Hassan Junction railway station is a short auto ride away.',
+    a: 'The new KSRTC bus stand, one of the largest in Karnataka, is just across the road, a short walk with your bags. Hassan Junction railway station is a short auto ride away.',
   },
   {
     q: 'How far is Hasanamba Temple?',
@@ -240,16 +242,16 @@ export const FAQ = [
     a: 'Yes. Tell the front desk the evening before and we will arrange a car and driver for the day.',
   },
   {
-    q: 'Is the hotel a good stop on the way to Dharmasthala or Subrahmanya?',
+    q: 'Is the hotel a good stop on the way to Dharmasthala or Kukke Subramanya?',
     a: 'Yes, it is a good place to break the journey. The highway is close, about a 2-minute drive from the hotel, so you can rest the night here and leave early in the morning.',
   },
   {
-    q: 'What do I get for booking direct?',
-    a: 'Book by phone or WhatsApp instead of through a travel site and you get 10% off the room rate, plus 24-hour check-in and check-out: arrive at any hour and keep the room for a full 24 hours.',
+    q: 'What do I get for booking directly?',
+    a: 'When you book by phone or WhatsApp instead of through a travel site, you get 10% off the room rate, plus flexible 24-hour check-in and check-out. Arrive at any hour and keep the room for a full 24 hours.',
   },
   {
     q: 'How do I book?',
-    a: `Message us on WhatsApp or call ${HOTEL.phoneDisplay}. Tell us your dates and how many guests, and we will reply with availability and the rate.`,
+    a: `Message us on WhatsApp or call ${HOTEL.phoneDisplay}. Tell us your dates and the number of guests, and we will reply with availability and the rate.`,
   },
 ];
 
@@ -319,7 +321,7 @@ export const PLACES = [
     what: 'Rosary Church',
     distance: '22 km',
     drive: 'about 35 minutes',
-    body: 'A Gothic church from the 1860s that goes half under the Hemavathi backwaters every monsoon and stands on dry land again by summer.',
+    body: 'A Gothic church from the 1860s that is partly submerged in the Hemavathi backwaters every monsoon and stands on dry land again by summer.',
     photo: 'places/shettihalli',
     alt: 'The ruined Shettihalli Rosary Church beside the Hemavathi reservoir in the evening',
   },
@@ -333,7 +335,7 @@ export const PLACES = [
     what: 'Star fort above Sakleshpur',
     distance: '45 km',
     drive: 'about 1 hour',
-    body: 'An eight-pointed star fort built by Tipu Sultan above the coffee estates. Best on a clear morning, before the mist the fort is named after rolls in.',
+    body: 'An eight-pointed star fort built by Tipu Sultan above the coffee estates. It is best visited on a clear morning, before the mist that gives the fort its name rolls in.',
     photo: 'places/manjarabad',
     alt: 'The star-shaped Manjarabad Fort near Sakleshpur seen from above',
   },

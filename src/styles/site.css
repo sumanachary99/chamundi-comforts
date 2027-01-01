@@ -977,7 +977,7 @@ address span {
   align-items: center;
 }
 
-.location-grid h2 + p {
+.location-grid h2 ~ p {
   margin-top: 1.25rem;
   color: var(--ink-soft);
 }

@@ -95,9 +95,7 @@ export default function HomePage() {
                   />
                   <span className="room-card-text">
                     <strong>{room.name}</strong>
-                    <span>
-                      {room.bed}, {room.sleeps}.
-                    </span>
+                    <span>{room.facts.join(' | ')}</span>
                   </span>
                 </Link>
                 <a className="btn btn-dark" href={bookRoomLink(room.name)} target="_blank" rel="noopener noreferrer">
@@ -175,6 +173,67 @@ export default function HomePage() {
         </div>
       </section>
 
+      <Reviews />
+
+      <section className="section faq" aria-labelledby="faq-title">
+        <div className="wrap faq-grid">
+          <div>
+            <h2 id="faq-title">Planning your stay</h2>
+            <p>
+              Find answers to common questions about your stay at {HOTEL.name}. Need more information? Our front desk
+              team is just a WhatsApp message away and will be happy to help.
+            </p>
+          </div>
+          <div className="faq-list">
+            {FAQ.map((item) => (
+              <details key={item.q}>
+                <summary>{item.q}</summary>
+                <p>{item.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section location" aria-labelledby="location-title">
+        <div className="wrap location-grid">
+          <div>
+            <h2 id="location-title">Right opposite the KSRTC bus stand</h2>
+            <p>
+              We are in Channapatna Housing Board Colony, close enough to the bus stand to walk with your bags. Hassan
+              Junction railway station is a short auto ride away, and our street is quiet, so you can sleep well.
+            </p>
+            <p>
+              We are an ideal overnight stop for travellers on the Bengaluru–Mangaluru route and those heading towards
+              Chikkamagaluru, Dharmasthala or Kukke Subramanya. Rest comfortably, recharge and continue your journey
+              refreshed.
+            </p>
+            <address>
+              {HOTEL.addressLines.map((line) => (
+                <span key={line}>{line}</span>
+              ))}
+            </address>
+            <div className="hero-actions">
+              <a className="btn btn-dark" href={HOTEL.mapsUrl} target="_blank" rel="noopener noreferrer">
+                Get directions
+              </a>
+              <Link className="btn btn-outline" to="#book">
+                Book a room
+              </Link>
+            </div>
+          </div>
+          <div className="location-visual">
+            <HeroFilm />
+            <iframe
+              title="Map showing Chamundi Comforts in Hassan"
+              src={HOTEL.mapsEmbed}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
+        </div>
+      </section>
+
       <section className="hasanamba" aria-labelledby="hasanamba-title">
         <div className="wrap hasanamba-grid">
           <div className="hasanamba-photo">
@@ -203,6 +262,10 @@ export default function HomePage() {
               ))}
             </ul>
             <p className="hasanamba-note">{HASANAMBA.note}</p>
+            <p className="hasanamba-note">
+              {HOTEL.name} also makes a great base for exploring the region: the historic temples of Belur and Halebidu
+              are less than an hour’s drive away. Stay comfortable. Travel happy. Explore more.
+            </p>
             <div className="hero-actions">
               <a
                 className="btn btn-dark"
@@ -216,63 +279,6 @@ export default function HomePage() {
                 Explore more places around Hassan
               </Link>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <Reviews />
-
-      <section className="section faq" aria-labelledby="faq-title">
-        <div className="wrap faq-grid">
-          <div>
-            <h2 id="faq-title">Planning your stay</h2>
-            <p>
-              Find answers to common questions about your stay at {HOTEL.name}. Need more information? Our front desk
-              team is just a WhatsApp message away and will be happy to help.
-            </p>
-          </div>
-          <div className="faq-list">
-            {FAQ.map((item) => (
-              <details key={item.q}>
-                <summary>{item.q}</summary>
-                <p>{item.a}</p>
-              </details>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section location" aria-labelledby="location-title">
-        <div className="wrap location-grid">
-          <div>
-            <h2 id="location-title">Step off the bus or the train and you are here</h2>
-            <p>
-              We are opposite the new KSRTC bus stand, in Channapatna Housing Board Colony: close enough to walk with
-              your bags. Hassan Junction railway station is a short auto ride away. And the street is quiet enough to
-              sleep.
-            </p>
-            <address>
-              {HOTEL.addressLines.map((line) => (
-                <span key={line}>{line}</span>
-              ))}
-            </address>
-            <div className="hero-actions">
-              <a className="btn btn-dark" href={HOTEL.mapsUrl} target="_blank" rel="noopener noreferrer">
-                Get directions
-              </a>
-              <Link className="btn btn-outline" to="#book">
-                Book a room
-              </Link>
-            </div>
-          </div>
-          <div className="location-visual">
-            <HeroFilm />
-            <iframe
-              title="Map showing Chamundi Comforts in Hassan"
-              src={HOTEL.mapsEmbed}
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
           </div>
         </div>
       </section>

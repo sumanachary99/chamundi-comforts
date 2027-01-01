@@ -6,11 +6,17 @@ export default function RoomsPage() {
     <>
       <section className="page-head">
         <div className="wrap">
-          <h1>Rooms</h1>
+          <h1>Find the room that suits your stay</h1>
           <p>
-            Choose from four thoughtfully designed room categories: three air-conditioned and one Non-AC. Check-in is from {HOTEL.checkIn} and
-            check-out is by {HOTEL.checkOut}. The restaurant downstairs serves breakfast.{' '}
-            {EXTRA_BED}
+            Explore our four comfortable room categories, thoughtfully designed to suit different travel needs and
+            budgets. Choose from three air-conditioned options or our Non-AC room, each offering a clean, relaxing space
+            to unwind.
+          </p>
+          <p>
+            Check-in: {HOTEL.checkIn} | Check-out: {HOTEL.checkOut}
+          </p>
+          <p>
+            Enjoy the convenience of a restaurant downstairs serving breakfast. {EXTRA_BED}
           </p>
         </div>
       </section>
@@ -34,10 +40,10 @@ export default function RoomsPage() {
             </div>
             <div className="room-copy">
               <h2>{room.name}</h2>
-              <p className="room-meta">
-                {room.bed}, {room.sleeps}.
-              </p>
-              <p>{room.summary}</p>
+              <p className="room-meta">{room.facts.join(' | ')}</p>
+              {room.summary.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
               <a
                 className="btn btn-dark"
                 href={bookRoomLink(room.name)}

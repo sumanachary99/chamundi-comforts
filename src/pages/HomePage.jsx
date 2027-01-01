@@ -251,7 +251,7 @@ export default function HomePage() {
             <h2 id="hasanamba-title">The temple that opens once a year is our neighbour</h2>
             <p className="hasanamba-lede">
               For a few days around Deepavali, lakhs of devotees come to Hassan for one darshan of Hasanamba. From our
-              door it is a short auto ride, or a walk if you start before the queues do.
+              door, it is a short auto ride, or a walk if you start before the queues do.
             </p>
             <ul className="fact-list">
               {HASANAMBA.facts.map((fact) => (

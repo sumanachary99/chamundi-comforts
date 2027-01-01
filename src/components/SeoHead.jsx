@@ -17,7 +17,7 @@ const PAGE_SEO = {
   '/explore': {
     title: 'Hasanamba Temple, Belur and Halebidu from Hassan | Chamundi Comforts',
     description:
-      'Stay about 1 km from Hasanamba Temple. Belur, Halebidu, Shravanabelagola and Shettihalli are all within an hour of the hotel.',
+      'Stay about 1 km from Hasanamba Temple. Belur, Halebidu, Shravanabelagola and Shettihalli are all about an hour or less from the hotel.',
   },
   '/gallery': {
     title: 'Photos of Chamundi Comforts, Hassan',

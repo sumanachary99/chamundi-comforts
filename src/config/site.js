@@ -239,7 +239,7 @@ export const FAQ = [
   },
   {
     q: 'Can you arrange a car for Belur, Halebidu or Sakleshpur?',
-    a: 'Yes. Tell the front desk the evening before and we will arrange a car and driver for the day.',
+    a: 'Yes. Tell the front desk the evening before, and we will arrange a car and driver for the day.',
   },
   {
     q: 'Is the hotel a good stop on the way to Dharmasthala or Kukke Subramanya?',
@@ -260,7 +260,7 @@ export const HASANAMBA = {
   facts: [
     {
       title: 'Open only once a year',
-      body: 'The doors of Hasanamba Temple open for a few days around Deepavali, in October or November. For the rest of the year the sanctum stays closed.',
+      body: 'The doors of Hasanamba Temple open for a few days around Deepavali, in October or November. For the rest of the year, the sanctum stays closed.',
     },
     {
       title: 'The lamp that waits',
@@ -284,7 +284,7 @@ export const PLACES = [
     what: 'Chennakeshava Temple',
     distance: '38 km',
     drive: 'about 50 minutes',
-    body: 'A Hoysala temple that took over a century to finish. Every bracket figure on the outer wall is different. Give it two hours and a guide.',
+    body: 'A Hoysala temple that took over a century to finish. Every bracket figure on the outer wall is different. Allow about two hours, and consider hiring a guide.',
     photo: 'places/belur',
     alt: 'Chennakeshava Temple at Belur, a Hoysala temple with a carved stone tower',
   },
@@ -296,7 +296,7 @@ export const PLACES = [
     what: 'Hoysaleswara Temple',
     distance: '31 km',
     drive: 'about 45 minutes',
-    body: 'The old Hoysala capital. The temple walls carry band after band of elephants, horses and scenes from the epics, all cut from soapstone.',
+    body: 'Halebidu was the old Hoysala capital. The temple walls carry band after band of elephants, horses and scenes from the epics, all cut from soapstone.',
     photo: 'places/halebidu',
     alt: 'Hoysaleswara Temple at Halebidu with its star-shaped carved stone walls',
   },
@@ -308,7 +308,7 @@ export const PLACES = [
     what: 'Gommateshwara statue',
     distance: '52 km',
     drive: 'about 1 hour',
-    body: 'A magnificent 57-foot statue of Bahubali, carved from a single rock in the 10th century, stands atop a hill reached by approximately 600 steps. It is best to start your climb early in the morning before the stone steps become hot. Once in 12 years, the statue is ceremonially bathed in milk, turmeric and sandalwood during the grand Mahamastakabhisheka festival, which was last held in 2018.',
+    body: 'A magnificent 57-foot statue of Bahubali, carved from a single rock in the 10th century, stands atop a hill reached by approximately 600 steps. It is best to start your climb early in the morning before the stone steps become hot. Once every 12 years, the statue is ceremonially bathed in milk, turmeric and sandalwood during the grand Mahamastakabhisheka festival, which was last held in 2018.',
     photo: 'places/mahamastakabhisheka',
     alt: 'The Gommateshwara statue covered in turmeric during the Mahamastakabhisheka',
     photoNote: 'Photo: the Mahamastakabhisheka, held every 12 years',
